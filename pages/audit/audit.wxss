@@ -1,0 +1,1782 @@
+page {
+  min-height: 100%;
+  background: #f5ecdd;
+  color: #214b37;
+}
+
+.page {
+  --theme-accent: #466d56;
+  --theme-deep: #28513e;
+  --theme-soft: #e9efe6;
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #f2e7d5 0,
+      #faf5eb 420rpx,
+      #f5eee3 100%
+    );
+}
+
+.page-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.17;
+}
+
+.page-mask {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(250, 244, 233, 0.48),
+      rgba(255, 253, 248, 0.72) 420rpx,
+      rgba(247, 241, 232, 0.87)
+    );
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  padding:
+    calc(env(safe-area-inset-top) + 70rpx)
+    28rpx
+    180rpx;
+}
+
+/* 品牌 */
+.brand-row {
+  display: flex;
+  align-items: center;
+  min-height: 82rpx;
+  padding: 0 10rpx 14rpx;
+}
+
+.brand-name {
+  font-family:
+    "STXingkai",
+    "Xingkai SC",
+    "华文行楷",
+    "FZShuTi",
+    "方正舒体",
+    cursive;
+  font-size: 48rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  color: #214f3b;
+}
+
+.brand-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36rpx;
+  height: 43rpx;
+  margin-left: 9rpx;
+  border: 2rpx solid #ad5945;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #ad5945;
+}
+
+/* 卡片 */
+.paper-card {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(169, 137, 88, 0.18);
+  border-radius: 22rpx;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(254, 251, 244, 0.91),
+      rgba(248, 242, 232, 0.84)
+    );
+  box-shadow:
+    0 7rpx 20rpx
+    rgba(88, 68, 42, 0.055);
+}
+
+/* 轻量烫金边饰 */
+.paper-card::before,
+.paper-card::after {
+  content: "";
+  position: absolute;
+  width: 62rpx;
+  height: 1rpx;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(196, 151, 73, 0),
+      rgba(196, 151, 73, 0.58),
+      rgba(196, 151, 73, 0)
+    );
+}
+
+.paper-card::before {
+  top: 11rpx;
+  left: 24rpx;
+}
+
+.paper-card::after {
+  right: 24rpx;
+  bottom: 11rpx;
+}
+
+/* 当前体质 */
+.profile-card {
+  min-height: 156rpx;
+}
+
+.profile-heading {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.profile-person {
+  position: relative;
+  width: 38rpx;
+  height: 38rpx;
+  margin-right: 12rpx;
+}
+
+.profile-person-head {
+  position: absolute;
+  top: 1rpx;
+  left: 12rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border: 3rpx solid #b8893e;
+  border-radius: 50%;
+}
+
+.profile-person-body {
+  position: absolute;
+  left: 5rpx;
+  bottom: 1rpx;
+  width: 26rpx;
+  height: 17rpx;
+  border: 3rpx solid #b8893e;
+  border-bottom: none;
+  border-radius: 18rpx 18rpx 0 0;
+}
+
+.profile-title {
+  flex: 1;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #244b37;
+}
+
+.profile-action {
+  display: flex;
+  align-items: center;
+  font-size: 21rpx;
+  color: #557d61;
+}
+
+.profile-arrow {
+  margin-left: 4rpx;
+  font-size: 27rpx;
+}
+
+.profile-tags {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 18rpx;
+  padding-right: 112rpx;
+}
+
+.profile-tag {
+  display: flex;
+  align-items: center;
+  min-height: 48rpx;
+  padding: 0 18rpx;
+  border: 1rpx solid rgba(190, 151, 91, 0.42);
+  border-radius: 999rpx;
+  background: rgba(255, 250, 240, 0.82);
+  font-size: 21rpx;
+  color: #436a4e;
+}
+
+.mini-herb-leaf {
+  width: 13rpx;
+  height: 8rpx;
+  margin-right: 7rpx;
+  border-radius: 90% 10% 90% 10%;
+  background: #688a68;
+  transform: rotate(-28deg);
+}
+
+.profile-empty {
+  position: relative;
+  z-index: 2;
+  margin-top: 17rpx;
+  padding-right: 112rpx;
+  font-size: 22rpx;
+  line-height: 1.65;
+  color: #88867d;
+}
+
+.profile-herb {
+  position: absolute;
+  right: 18rpx;
+  bottom: 0;
+  width: 132rpx;
+  height: 114rpx;
+  opacity: 0.64;
+}
+
+.profile-herb-stem {
+  position: absolute;
+  right: 44rpx;
+  bottom: 2rpx;
+  width: 4rpx;
+  height: 102rpx;
+  border-radius: 999rpx;
+  background: #89966c;
+  transform: rotate(35deg);
+}
+
+.profile-herb-leaf {
+  position: absolute;
+  width: 32rpx;
+  height: 17rpx;
+  border-radius: 90% 10% 90% 10%;
+  background: #8d9b72;
+}
+
+.herb-leaf-1 {
+  right: 55rpx;
+  top: 21rpx;
+  transform: rotate(16deg);
+}
+
+.herb-leaf-2 {
+  right: 20rpx;
+  top: 44rpx;
+  transform: rotate(128deg);
+}
+
+.herb-leaf-3 {
+  right: 73rpx;
+  top: 61rpx;
+  transform: rotate(-4deg);
+}
+
+.profile-herb-berry {
+  position: absolute;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #a8583d;
+}
+
+.herb-berry-1 {
+  right: 16rpx;
+  top: 66rpx;
+}
+
+.herb-berry-2 {
+  right: 38rpx;
+  top: 86rpx;
+}
+
+/* 录入方式 */
+.input-card {
+  padding: 19rpx 20rpx 24rpx;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9rpx;
+  margin-bottom: 16rpx;
+}
+
+.mode-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70rpx;
+  border: 1rpx solid transparent;
+  border-radius: 15rpx;
+  color: #6e5b39;
+}
+
+.mode-tab-active {
+  border-color: rgba(191, 145, 58, 0.58);
+  background:
+    linear-gradient(
+      145deg,
+      var(--theme-accent),
+      var(--theme-deep)
+    );
+  box-shadow:
+    0 7rpx 18rpx
+    rgba(30, 78, 57, 0.17);
+  color: #fff0c4;
+}
+
+.mode-label {
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 23rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tab-camera,
+.tab-brush,
+.tab-scroll {
+  position: relative;
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 7rpx;
+}
+
+.tab-camera-top {
+  position: absolute;
+  top: 3rpx;
+  left: 8rpx;
+  width: 15rpx;
+  height: 7rpx;
+  border: 2rpx solid currentColor;
+  border-bottom: none;
+  border-radius: 4rpx 4rpx 0 0;
+}
+
+.tab-camera-body {
+  position: absolute;
+  left: 1rpx;
+  bottom: 2rpx;
+  width: 28rpx;
+  height: 21rpx;
+  border: 2rpx solid currentColor;
+  border-radius: 5rpx;
+}
+
+.tab-camera-lens {
+  position: absolute;
+  top: 5rpx;
+  left: 9rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border: 2rpx solid currentColor;
+  border-radius: 50%;
+}
+
+.brush-handle {
+  position: absolute;
+  top: 3rpx;
+  left: 15rpx;
+  width: 5rpx;
+  height: 22rpx;
+  border-radius: 999rpx;
+  background: currentColor;
+  transform: rotate(40deg);
+}
+
+.brush-tip {
+  position: absolute;
+  left: 3rpx;
+  bottom: 1rpx;
+  width: 9rpx;
+  height: 12rpx;
+  border-radius: 70% 20% 70% 20%;
+  border: 2rpx solid currentColor;
+  transform: rotate(40deg);
+}
+
+.scroll-paper {
+  position: absolute;
+  top: 5rpx;
+  left: 6rpx;
+  width: 20rpx;
+  height: 22rpx;
+  border: 2rpx solid currentColor;
+  border-radius: 3rpx;
+}
+
+.scroll-top,
+.scroll-bottom {
+  position: absolute;
+  left: 3rpx;
+  width: 26rpx;
+  height: 5rpx;
+  border: 2rpx solid currentColor;
+  border-radius: 999rpx;
+}
+
+.scroll-top {
+  top: 2rpx;
+}
+
+.scroll-bottom {
+  bottom: 1rpx;
+}
+
+.image-preview-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+  padding: 13rpx;
+  border: 1rpx dashed rgba(180, 140, 77, 0.52);
+  border-radius: 15rpx;
+  background: rgba(255, 250, 240, 0.72);
+}
+
+.image-preview {
+  width: 112rpx;
+  height: 90rpx;
+  border-radius: 11rpx;
+}
+
+.image-preview-copy {
+  flex: 1;
+  min-width: 0;
+  padding-left: 14rpx;
+}
+
+.image-preview-title {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #30563f;
+}
+
+.image-preview-desc {
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  line-height: 1.45;
+  color: #8a857a;
+}
+
+.image-reset {
+  padding: 9rpx 10rpx;
+  font-size: 20rpx;
+  color: #4c7d5e;
+}
+
+.prescription-box {
+  position: relative;
+  overflow: hidden;
+  border: 1rpx solid rgba(190, 151, 91, 0.36);
+  border-radius: 18rpx;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 253, 247, 0.97),
+      rgba(249, 241, 226, 0.84)
+    );
+}
+
+.prescription-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 268rpx;
+  padding: 24rpx 26rpx 54rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 27rpx;
+  line-height: 1.8;
+  color: #393d36;
+}
+
+.textarea-placeholder {
+  color: #aaa296;
+}
+
+.textarea-count {
+  position: absolute;
+  right: 22rpx;
+  bottom: 15rpx;
+  font-size: 19rpx;
+  color: #978f82;
+}
+
+.prescription-herbs {
+  position: absolute;
+  right: 4rpx;
+  bottom: -2rpx;
+  width: 176rpx;
+  height: 122rpx;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.root-slice {
+  position: absolute;
+  width: 54rpx;
+  height: 32rpx;
+  border: 6rpx solid #aa8d63;
+  border-radius: 50%;
+  background: #e2cfaa;
+}
+
+.root-slice-1 {
+  right: 16rpx;
+  bottom: 26rpx;
+  transform: rotate(-18deg);
+}
+
+.root-slice-2 {
+  right: 71rpx;
+  bottom: 10rpx;
+  transform: rotate(12deg);
+}
+
+.root-stick {
+  position: absolute;
+  width: 91rpx;
+  height: 18rpx;
+  border-radius: 70% 20% 70% 20%;
+  background: #b59a73;
+}
+
+.root-stick-1 {
+  right: 7rpx;
+  bottom: 66rpx;
+  transform: rotate(-16deg);
+}
+
+.root-stick-2 {
+  right: 53rpx;
+  bottom: 82rpx;
+  transform: rotate(18deg);
+}
+
+.red-date {
+  position: absolute;
+  width: 22rpx;
+  height: 28rpx;
+  border-radius: 55%;
+  background: #a6543d;
+}
+
+.red-date-1 {
+  right: 31rpx;
+  bottom: 5rpx;
+  transform: rotate(14deg);
+}
+
+.red-date-2 {
+  right: 58rpx;
+  bottom: 32rpx;
+  transform: rotate(-13deg);
+}
+
+.red-date-3 {
+  right: 4rpx;
+  bottom: 43rpx;
+  transform: rotate(20deg);
+}
+
+.audit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 370rpx;
+  height: 80rpx;
+  margin: 22rpx auto 0;
+  border: 2rpx solid #c09242;
+  border-radius: 999rpx;
+  background:
+    linear-gradient(
+      145deg,
+      var(--theme-accent),
+      var(--theme-deep)
+    );
+  box-shadow:
+    0 8rpx 20rpx
+    rgba(39, 79, 59, 0.16);
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 29rpx;
+  font-weight: 500;
+  letter-spacing: 4rpx;
+  color: #fff1c8;
+}
+
+.audit-button::after,
+.primary-button::after,
+.secondary-button::after {
+  border: none;
+}
+
+/* 标题与烫金如意纹 */
+.section-heading {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-height: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.gold-ruyi {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25rpx;
+  height: 25rpx;
+  margin-right: 11rpx;
+  border: 2rpx solid #c09547;
+  border-radius: 7rpx 12rpx 7rpx 12rpx;
+  transform: rotate(45deg);
+}
+
+.ruyi-core {
+  width: 7rpx;
+  height: 7rpx;
+  border: 2rpx solid #c09547;
+  border-radius: 50%;
+}
+
+.section-title {
+  flex-shrink: 0;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 29rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: #174d36;
+}
+
+.section-gold-line {
+  flex: 1;
+  height: 1rpx;
+  margin-left: 15rpx;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(194, 149, 72, 0.52),
+      rgba(194, 149, 72, 0)
+    );
+}
+
+/* 审查结果 */
+.result-board {
+  display: grid;
+  grid-template-columns: 164rpx 166rpx 1fr;
+  column-gap: 17rpx;
+  align-items: center;
+  min-height: 190rpx;
+}
+
+.result-status {
+  box-sizing: border-box;
+  min-height: 174rpx;
+  padding: 17rpx 10rpx 14rpx;
+  border: 1rpx solid rgba(190, 151, 91, 0.3);
+  border-radius: 17rpx;
+  text-align: center;
+  background: rgba(250, 246, 234, 0.86);
+}
+
+.medicine-gourd {
+  position: relative;
+  width: 57rpx;
+  height: 66rpx;
+  margin: 0 auto 7rpx;
+}
+
+.gourd-mouth {
+  position: absolute;
+  top: 0;
+  left: 23rpx;
+  width: 12rpx;
+  height: 7rpx;
+  border-radius: 4rpx 4rpx 1rpx 1rpx;
+  background: var(--theme-deep);
+}
+
+.gourd-neck {
+  position: absolute;
+  top: 6rpx;
+  left: 25rpx;
+  width: 8rpx;
+  height: 11rpx;
+  background: var(--theme-deep);
+}
+
+.gourd-upper {
+  position: absolute;
+  top: 13rpx;
+  left: 16rpx;
+  width: 27rpx;
+  height: 25rpx;
+  border-radius: 50%;
+  background: var(--theme-accent);
+}
+
+.gourd-lower {
+  position: absolute;
+  left: 8rpx;
+  bottom: 0;
+  width: 43rpx;
+  height: 39rpx;
+  border-radius: 48% 48% 43% 43%;
+  background:
+    linear-gradient(
+      145deg,
+      var(--theme-accent),
+      var(--theme-deep)
+    );
+}
+
+.gourd-mark {
+  position: absolute;
+  z-index: 2;
+  left: 19rpx;
+  bottom: 9rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.status-title {
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #20513a;
+}
+
+.status-desc {
+  margin-top: 5rpx;
+  font-size: 18rpx;
+  line-height: 1.4;
+  color: #7b7f76;
+}
+
+.status-warning .gourd-mouth,
+.status-warning .gourd-neck,
+.status-warning .gourd-upper,
+.status-warning .gourd-lower {
+  background: #a97e2d;
+}
+
+.status-danger .gourd-mouth,
+.status-danger .gourd-neck,
+.status-danger .gourd-upper,
+.status-danger .gourd-lower {
+  background: #9a493b;
+}
+
+.score-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 158rpx;
+  height: 158rpx;
+  border-radius: 50%;
+}
+
+.score-circle-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 130rpx;
+  height: 130rpx;
+  border: 1rpx solid rgba(191, 151, 88, 0.17);
+  border-radius: 50%;
+  background: rgba(255, 251, 241, 0.97);
+}
+
+.score-number {
+  font-family:
+    Georgia,
+    serif;
+  font-size: 49rpx;
+  line-height: 1;
+  color: var(--theme-deep);
+}
+
+.score-label {
+  margin-top: 6rpx;
+  font-size: 18rpx;
+  color: #607563;
+}
+
+.score-gold-dot {
+  position: absolute;
+  width: 7rpx;
+  height: 7rpx;
+  border-radius: 50%;
+  background: #c39a4c;
+}
+
+.score-dot-left {
+  left: 1rpx;
+}
+
+.score-dot-right {
+  right: 1rpx;
+}
+
+.result-brief {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.brief-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.brief-herb {
+  position: relative;
+  flex-shrink: 0;
+  width: 19rpx;
+  height: 22rpx;
+  margin-right: 8rpx;
+}
+
+.brief-herb-stem {
+  position: absolute;
+  left: 9rpx;
+  top: 3rpx;
+  width: 2rpx;
+  height: 17rpx;
+  background: #73906d;
+  transform: rotate(17deg);
+}
+
+.brief-herb-leaf {
+  position: absolute;
+  top: 4rpx;
+  left: 1rpx;
+  width: 10rpx;
+  height: 7rpx;
+  border: 2rpx solid #73906d;
+  border-radius: 80% 20% 80% 20%;
+  transform: rotate(-20deg);
+}
+
+.brief-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 20rpx;
+  line-height: 1.55;
+  white-space: normal;
+  word-break: break-word;
+  color: #506053;
+}
+
+/* 风险提示 */
+.risk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 10rpx;
+}
+
+.risk-item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 90rpx;
+  padding: 12rpx;
+  border: 1rpx solid rgba(190, 151, 91, 0.2);
+  border-radius: 15rpx;
+  background: rgba(255, 251, 243, 0.67);
+}
+
+.risk-tcm-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 51rpx;
+  height: 51rpx;
+  margin-right: 9rpx;
+  border-radius: 50%;
+  background: var(--theme-soft);
+}
+
+.risk-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.risk-title {
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #244d39;
+}
+
+.risk-value {
+  margin-top: 4rpx;
+  font-size: 17rpx;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+  color: #746f65;
+}
+
+.risk-value-wrap {
+  font-size: 16rpx;
+}
+
+/* 小药葫芦 */
+.mini-gourd {
+  position: relative;
+  width: 29rpx;
+  height: 36rpx;
+}
+
+.mini-gourd-top {
+  position: absolute;
+  top: 3rpx;
+  left: 8rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: var(--theme-accent);
+}
+
+.mini-gourd-bottom {
+  position: absolute;
+  left: 3rpx;
+  bottom: 1rpx;
+  width: 24rpx;
+  height: 23rpx;
+  border-radius: 48%;
+  background: var(--theme-deep);
+}
+
+/* 药臼 */
+.mortar-icon {
+  position: relative;
+  width: 35rpx;
+  height: 35rpx;
+}
+
+.mortar-stick {
+  position: absolute;
+  top: 0;
+  right: 5rpx;
+  width: 5rpx;
+  height: 24rpx;
+  border-radius: 999rpx;
+  background: var(--theme-deep);
+  transform: rotate(35deg);
+}
+
+.mortar-bowl {
+  position: absolute;
+  left: 3rpx;
+  bottom: 1rpx;
+  width: 28rpx;
+  height: 17rpx;
+  border: 4rpx solid var(--theme-accent);
+  border-top: none;
+  border-radius: 0 0 20rpx 20rpx;
+}
+
+/* 处方笺 */
+.prescription-scroll {
+  position: relative;
+  width: 31rpx;
+  height: 38rpx;
+  border: 3rpx solid var(--theme-accent);
+  border-radius: 4rpx;
+}
+
+.prescription-line {
+  position: absolute;
+  left: 5rpx;
+  height: 2rpx;
+  background: var(--theme-accent);
+}
+
+.line-1 {
+  top: 8rpx;
+  width: 15rpx;
+}
+
+.line-2 {
+  top: 15rpx;
+  width: 11rpx;
+}
+
+.prescription-seal {
+  position: absolute;
+  right: 2rpx;
+  bottom: 2rpx;
+  width: 13rpx;
+  height: 13rpx;
+  border: 1rpx solid #ae5a45;
+  font-size: 8rpx;
+  color: #ae5a45;
+  text-align: center;
+  line-height: 13rpx;
+}
+
+.compact-findings {
+  margin-top: 13rpx;
+}
+
+.compact-finding {
+  display: flex;
+  align-items: center;
+  min-height: 50rpx;
+  padding: 0 8rpx;
+  border-bottom: 1rpx dashed rgba(190, 151, 91, 0.25);
+}
+
+.compact-finding:last-child {
+  border-bottom: none;
+}
+
+.finding-herb-seal {
+  flex-shrink: 0;
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 8rpx;
+  border: 1rpx solid #ba8a3b;
+  border-radius: 50%;
+  font-size: 14rpx;
+  line-height: 28rpx;
+  text-align: center;
+  color: #8b682e;
+}
+
+.compact-finding-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 10rpx;
+  font-size: 19rpx;
+  line-height: 1.5;
+  color: #5a6059;
+}
+
+.severity-pill {
+  flex-shrink: 0;
+  padding: 5rpx 10rpx;
+  border-radius: 999rpx;
+  font-size: 16rpx;
+}
+
+.severity-critical,
+.severity-high {
+  background: #f2ddd5;
+  color: #984638;
+}
+
+.severity-medium {
+  background: #f2e8ca;
+  color: #947126;
+}
+
+.severity-low {
+  background: #e3eedf;
+  color: #4d7b57;
+}
+
+.severity-unknown {
+  background: #e9e6dd;
+  color: #716d64;
+}
+
+/* 配伍分析 */
+.analysis-card {
+  min-height: 326rpx;
+}
+
+.analysis-mountain {
+  position: absolute;
+  z-index: 1;
+  right: -26rpx;
+  bottom: -46rpx;
+  width: 320rpx;
+  height: 235rpx;
+  opacity: 0.1;
+}
+
+.analysis-board {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1rpx 222rpx;
+  column-gap: 18rpx;
+  align-items: center;
+  min-height: 215rpx;
+}
+
+.analysis-row {
+  display: grid;
+  grid-template-columns: 38rpx 118rpx 1fr;
+  align-items: center;
+  min-height: 52rpx;
+  margin-bottom: 9rpx;
+}
+
+.analysis-herb-medallion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35rpx;
+  height: 35rpx;
+  border: 1rpx solid rgba(185, 143, 76, 0.44);
+  border-radius: 50%;
+  background: var(--theme-soft);
+  font-size: 16rpx;
+  color: var(--theme-deep);
+}
+
+.analysis-row-label {
+  padding-left: 9rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #31523d;
+}
+
+.analysis-row-value {
+  min-width: 0;
+  font-size: 19rpx;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: break-word;
+  color: #766f63;
+}
+
+.herb-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7rpx;
+  margin-top: 10rpx;
+}
+
+.herb-chip {
+  display: flex;
+  align-items: center;
+  padding: 5rpx 10rpx;
+  border-radius: 999rpx;
+  background: var(--theme-soft);
+  font-size: 17rpx;
+  color: var(--theme-deep);
+}
+
+.chip-leaf {
+  width: 10rpx;
+  height: 6rpx;
+  margin-right: 5rpx;
+  border-radius: 90% 10% 90% 10%;
+  background: var(--theme-accent);
+  transform: rotate(-24deg);
+}
+
+.analysis-divider {
+  width: 1rpx;
+  height: 184rpx;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(190, 151, 91, 0),
+      rgba(190, 151, 91, 0.38),
+      rgba(190, 151, 91, 0)
+    );
+}
+
+.theme-graph {
+  position: relative;
+  width: 222rpx;
+  height: 202rpx;
+}
+
+.theme-graph-ring {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  width: 178rpx;
+  height: 178rpx;
+  border: 2rpx dashed rgba(190, 151, 82, 0.48);
+  border-radius: 50%;
+}
+
+.theme-center {
+  position: absolute;
+  top: 57rpx;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 108rpx;
+  height: 108rpx;
+  margin-left: -54rpx;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      145deg,
+      var(--theme-accent),
+      var(--theme-deep)
+    );
+  box-shadow:
+    0 7rpx 16rpx
+    rgba(30, 78, 57, 0.16);
+  color: #fff0c9;
+}
+
+.theme-center-herb {
+  position: relative;
+  width: 35rpx;
+  height: 31rpx;
+}
+
+.center-herb-stem {
+  position: absolute;
+  left: 17rpx;
+  bottom: 2rpx;
+  width: 3rpx;
+  height: 27rpx;
+  background: #fff0c9;
+  transform: rotate(7deg);
+}
+
+.center-herb-leaf {
+  position: absolute;
+  width: 17rpx;
+  height: 10rpx;
+  border: 2rpx solid #fff0c9;
+  border-radius: 80% 20% 80% 20%;
+}
+
+.center-leaf-left {
+  left: 1rpx;
+  top: 7rpx;
+  transform: rotate(-26deg);
+}
+
+.center-leaf-right {
+  right: 0;
+  top: 13rpx;
+  transform: rotate(116deg);
+}
+
+.theme-center-label {
+  margin-top: 5rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 18rpx;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.theme-node {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  border: 1rpx solid rgba(194, 151, 82, 0.6);
+  border-radius: 50%;
+  background: rgba(255, 250, 242, 0.97);
+  font-size: 19rpx;
+  color: var(--theme-deep);
+}
+
+.theme-node-top {
+  top: 0;
+  left: 50%;
+  margin-left: -24rpx;
+}
+
+.theme-node-left {
+  left: 0;
+  bottom: 0;
+}
+
+.theme-node-right {
+  right: 0;
+  bottom: 0;
+}
+
+.theme-link {
+  position: absolute;
+  z-index: 2;
+  height: 2rpx;
+  background: rgba(194, 151, 82, 0.5);
+  transform-origin: left center;
+}
+
+.theme-link-top {
+  top: 50rpx;
+  left: 111rpx;
+  width: 58rpx;
+  transform: rotate(90deg);
+}
+
+.theme-link-left {
+  left: 45rpx;
+  top: 155rpx;
+  width: 71rpx;
+  transform: rotate(-31deg);
+}
+
+.theme-link-right {
+  left: 109rpx;
+  top: 130rpx;
+  width: 71rpx;
+  transform: rotate(31deg);
+}
+
+/* 调理建议：中医药图形元素 */
+.advice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10rpx;
+}
+
+.advice-item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 98rpx;
+  padding: 13rpx;
+  border: 1rpx solid rgba(190, 151, 91, 0.2);
+  border-radius: 15rpx;
+  background: rgba(255, 251, 243, 0.68);
+}
+
+.advice-tcm-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 54rpx;
+  height: 54rpx;
+  margin-right: 9rpx;
+}
+
+.advice-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.advice-title {
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 21rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #244d39;
+}
+
+.advice-desc {
+  margin-top: 4rpx;
+  font-size: 17rpx;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+  color: #746f65;
+}
+
+/* 药膳盅 */
+.medicinal-bowl {
+  position: relative;
+  width: 51rpx;
+  height: 50rpx;
+}
+
+.bowl-steam {
+  position: absolute;
+  top: 0;
+  width: 3rpx;
+  height: 17rpx;
+  border-radius: 999rpx;
+  background: var(--theme-accent);
+}
+
+.steam-1 {
+  left: 18rpx;
+  transform: rotate(-10deg);
+}
+
+.steam-2 {
+  right: 17rpx;
+  transform: rotate(10deg);
+}
+
+.bowl-rim {
+  position: absolute;
+  top: 20rpx;
+  left: 4rpx;
+  width: 43rpx;
+  height: 5rpx;
+  border-radius: 999rpx;
+  background: var(--theme-deep);
+}
+
+.bowl-body {
+  position: absolute;
+  top: 27rpx;
+  left: 9rpx;
+  width: 33rpx;
+  height: 19rpx;
+  border: 4rpx solid var(--theme-accent);
+  border-top: none;
+  border-radius: 0 0 22rpx 22rpx;
+}
+
+/* 煎药壶 */
+.decoction-pot {
+  position: relative;
+  width: 54rpx;
+  height: 49rpx;
+}
+
+.pot-lid {
+  position: absolute;
+  top: 3rpx;
+  left: 16rpx;
+  width: 24rpx;
+  height: 5rpx;
+  border-radius: 999rpx;
+  background: var(--theme-deep);
+}
+
+.pot-body {
+  position: absolute;
+  left: 10rpx;
+  top: 12rpx;
+  width: 34rpx;
+  height: 29rpx;
+  border-radius: 8rpx 8rpx 15rpx 15rpx;
+  background: var(--theme-accent);
+}
+
+.pot-handle {
+  position: absolute;
+  right: 0;
+  top: 17rpx;
+  width: 17rpx;
+  height: 19rpx;
+  border: 4rpx solid var(--theme-deep);
+  border-left: none;
+  border-radius: 0 16rpx 16rpx 0;
+}
+
+.pot-spout {
+  position: absolute;
+  left: 1rpx;
+  top: 18rpx;
+  width: 17rpx;
+  height: 7rpx;
+  background: var(--theme-deep);
+  transform: rotate(-22deg);
+  transform-origin: right center;
+}
+
+/* 本草枝 */
+.herbal-sprig {
+  position: relative;
+  width: 45rpx;
+  height: 49rpx;
+}
+
+.sprig-stem {
+  position: absolute;
+  left: 22rpx;
+  top: 4rpx;
+  width: 3rpx;
+  height: 42rpx;
+  border-radius: 999rpx;
+  background: var(--theme-deep);
+  transform: rotate(17deg);
+}
+
+.sprig-leaf {
+  position: absolute;
+  width: 20rpx;
+  height: 11rpx;
+  border: 3rpx solid var(--theme-accent);
+  border-radius: 80% 20% 80% 20%;
+}
+
+.sprig-leaf-a {
+  left: 2rpx;
+  top: 8rpx;
+  transform: rotate(-25deg);
+}
+
+.sprig-leaf-b {
+  right: 1rpx;
+  top: 19rpx;
+  transform: rotate(116deg);
+}
+
+.sprig-leaf-c {
+  left: 3rpx;
+  bottom: 5rpx;
+  transform: rotate(-9deg);
+}
+
+/* 体质参考 */
+.reference-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10rpx;
+}
+
+.reference-item {
+  min-width: 0;
+  padding: 14rpx 10rpx;
+  border: 1rpx solid rgba(190, 151, 91, 0.2);
+  border-radius: 14rpx;
+  text-align: center;
+  background: rgba(255, 251, 243, 0.66);
+}
+
+.reference-label {
+  font-size: 18rpx;
+  color: #8a7a61;
+}
+
+.reference-value {
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: break-word;
+  color: #355944;
+}
+
+.medical-note {
+  margin-top: 14rpx;
+  padding: 14rpx;
+  border-radius: 13rpx;
+  background: rgba(244, 234, 214, 0.78);
+  font-size: 17rpx;
+  line-height: 1.6;
+  color: #857356;
+}
+
+/* 底部按钮 */
+.bottom-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.secondary-button,
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 82rpx;
+  border-radius: 999rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 27rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.secondary-button {
+  border: 2rpx solid #bd8b3d;
+  background: rgba(255, 250, 240, 0.93);
+  color: #896227;
+}
+
+.primary-button {
+  border: 2rpx solid #bd8b3d;
+  background:
+    linear-gradient(
+      145deg,
+      var(--theme-accent),
+      var(--theme-deep)
+    );
+  box-shadow:
+    0 8rpx 20rpx
+    rgba(33, 83, 61, 0.16);
+  color: #fff1c7;
+}
+
+
+/* =========================================
+   无闪烁加载状态
+   使用页面内提示，避免 wx.showLoading 全屏遮罩重绘
+   ========================================= */
+
+.inline-status {
+  display: flex;
+  align-items: center;
+  min-height: 54rpx;
+  margin-bottom: 14rpx;
+  padding: 0 16rpx;
+  border: 1rpx solid rgba(188, 149, 87, 0.22);
+  border-radius: 14rpx;
+  background: rgba(247, 243, 232, 0.82);
+}
+
+.inline-status-running {
+  background: rgba(232, 240, 228, 0.82);
+}
+
+.inline-status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34rpx;
+  height: 34rpx;
+  margin-right: 10rpx;
+}
+
+.inline-status-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 20rpx;
+  line-height: 1.5;
+  color: #607064;
+}
+
+.status-spinner {
+  box-sizing: border-box;
+  width: 25rpx;
+  height: 25rpx;
+  border: 3rpx solid rgba(52, 105, 76, 0.18);
+  border-top-color: #47765a;
+  border-radius: 50%;
+  animation: status-spin 0.85s linear infinite;
+}
+
+.status-herb-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29rpx;
+  height: 29rpx;
+  border: 1rpx solid rgba(174, 128, 59, 0.5);
+  border-radius: 50%;
+  font-size: 15rpx;
+  color: #8a672f;
+}
+
+.audit-button-loading {
+  opacity: 0.92;
+}
+
+.audit-process {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48rpx;
+  margin-top: 12rpx;
+}
+
+.audit-process-dots {
+  display: flex;
+  align-items: center;
+  margin-right: 10rpx;
+}
+
+.process-dot {
+  width: 7rpx;
+  height: 7rpx;
+  margin-right: 6rpx;
+  border-radius: 50%;
+  background: #557b60;
+  animation: process-pulse 1.2s ease-in-out infinite;
+}
+
+.dot-two {
+  animation-delay: 0.16s;
+}
+
+.dot-three {
+  margin-right: 0;
+  animation-delay: 0.32s;
+}
+
+.audit-process-text {
+  font-size: 19rpx;
+  line-height: 1.45;
+  color: #6d766d;
+}
+
+@keyframes status-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes process-pulse {
+  0%,
+  70%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateY(-3rpx);
+  }
+}

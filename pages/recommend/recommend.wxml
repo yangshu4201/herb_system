@@ -1,0 +1,793 @@
+<page-meta
+  page-style="{{detailVisible || recordSheetVisible ? 'overflow: hidden;' : ''}}"
+></page-meta>
+
+<view class="page">
+  <image
+    class="page-background"
+    src="/images/index/home-bg.png"
+    mode="aspectFill"
+  />
+
+  <view class="page-mask"></view>
+
+  <view class="content">
+    <!-- 品牌 -->
+    <view class="brand-row">
+      <view>
+        <view class="brand-line">
+          <view class="brand-name">
+            膳安录
+          </view>
+
+          <view class="brand-seal">
+            荐
+          </view>
+        </view>
+
+      </view>
+
+      <view class="season-badge">
+        <view class="season-leaf">
+          <view class="season-leaf-main"></view>
+          <view class="season-leaf-stem"></view>
+        </view>
+
+        <view class="season-copy">
+          <text class="season-main">
+            {{seasonInfo.season}}
+          </text>
+
+          <text class="season-term">
+            {{seasonInfo.solarTerm}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 当前依据 -->
+    <view class="context-grid">
+      <view class="paper-card context-card">
+        <view class="context-heading">
+          <view class="context-heading-main">
+            <view class="person-mark">
+              <view class="person-head"></view>
+              <view class="person-body"></view>
+            </view>
+
+            <text class="context-title">
+              当前体质
+            </text>
+          </view>
+
+          <view
+            class="context-link"
+            bindtap="goProfile"
+          >
+            {{profileCompleted ? '修改' : '完善'}}
+          </view>
+        </view>
+
+        <view class="mini-tags">
+          <view
+            wx:for="{{profileTags}}"
+            wx:key="*this"
+            class="mini-tag"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+
+      <view class="paper-card context-card">
+        <view class="context-heading">
+          <view class="context-heading-main">
+            <view class="scroll-mark">
+              <view class="scroll-sheet"></view>
+              <view class="scroll-top"></view>
+              <view class="scroll-bottom"></view>
+            </view>
+
+            <text class="context-title">
+              当前药方
+            </text>
+          </view>
+
+          <view
+            class="context-link"
+            bindtap="goAudit"
+          >
+            {{currentPlan.exists ? '更换' : '去审查'}}
+          </view>
+        </view>
+
+        <view
+          wx:if="{{currentPlan.exists}}"
+          class="plan-mini"
+        >
+          <view class="plan-mini-name">
+            {{currentPlan.name}}
+          </view>
+
+          <view class="plan-mini-herbs">
+            {{currentPlan.herbText}}
+          </view>
+        </view>
+
+        <view
+          wx:else
+          class="context-empty"
+        >
+          保存审查方案后生成
+        </view>
+      </view>
+    </view>
+
+    <!-- 推荐摘要 -->
+    <view
+      wx:if="{{summary}}"
+      class="paper-card summary-card"
+    >
+      <view class="summary-mark">
+        <view class="summary-mark-core">
+          方
+        </view>
+      </view>
+
+      <view class="summary-copy">
+        <view class="summary-title">
+          本次食养思路
+        </view>
+
+        <view class="summary-text">
+          {{summary}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 初始状态 -->
+    <view
+      wx:if="{{!currentRecipe && !generating}}"
+      class="paper-card empty-card"
+    >
+      <view class="empty-illustration">
+        <view class="empty-steam steam-left"></view>
+        <view class="empty-steam steam-right"></view>
+
+        <view class="empty-lid">
+          <view class="empty-lid-handle"></view>
+        </view>
+
+        <view class="empty-pot">
+          <view class="empty-pot-foot foot-left"></view>
+          <view class="empty-pot-foot foot-right"></view>
+        </view>
+
+        <view class="empty-herb herb-a"></view>
+        <view class="empty-herb herb-b"></view>
+        <view class="empty-herb herb-c"></view>
+      </view>
+
+      <view class="empty-title">
+        一次生成一膳
+      </view>
+
+      <view class="empty-desc">
+        Agent 将依据当前药方、体质、季节与天气，生成一份完整药膳和对应成图
+      </view>
+    </view>
+
+    <!-- 首次生成加载 -->
+    <view
+      wx:if="{{!currentRecipe && generating}}"
+      class="paper-card loading-card"
+    >
+      <view class="loading-pot">
+        <view class="loading-steam steam-one"></view>
+        <view class="loading-steam steam-two"></view>
+        <view class="loading-steam steam-three"></view>
+
+        <view class="loading-pot-lid">
+          <view class="loading-pot-knob"></view>
+        </view>
+
+        <view class="loading-pot-body">
+          <view class="loading-pot-handle handle-left"></view>
+          <view class="loading-pot-handle handle-right"></view>
+        </view>
+      </view>
+
+      <view class="loading-title">
+        {{loadingStage}}
+      </view>
+
+      <view class="loading-dots">
+        <view class="loading-dot dot-one"></view>
+        <view class="loading-dot dot-two"></view>
+        <view class="loading-dot dot-three"></view>
+      </view>
+
+      <view class="loading-desc">
+        一膳一图正在生成，请稍候
+      </view>
+    </view>
+
+    <!-- 当前动态药膳 -->
+    <view
+      wx:if="{{currentRecipe}}"
+      class="paper-card recipe-card"
+    >
+      <view
+        class="recipe-image-wrap"
+        bindtap="openDetail"
+      >
+        <image
+          wx:if="{{currentRecipe.imageVisible}}"
+          class="recipe-image"
+          src="{{currentRecipe.imageUrl}}"
+          mode="aspectFill"
+          binderror="handleImageError"
+        />
+
+        <view
+          wx:else
+          class="recipe-image-fallback"
+        >
+          <view class="fallback-bowl">
+            <view class="fallback-bowl-rim"></view>
+            <view class="fallback-food food-one"></view>
+            <view class="fallback-food food-two"></view>
+            <view class="fallback-food food-three"></view>
+          </view>
+
+          <view class="fallback-steam fallback-steam-one"></view>
+          <view class="fallback-steam fallback-steam-two"></view>
+
+          <view class="fallback-copy">
+            药膳成图暂未加载
+          </view>
+        </view>
+
+        <view class="recipe-image-shade"></view>
+
+        <view class="recipe-origin-badge">
+          本方化膳
+        </view>
+
+        <view class="recipe-image-title">
+          <view class="recipe-title">
+            {{currentRecipe.title}}
+          </view>
+
+          <view class="recipe-subtitle">
+            {{currentRecipe.subtitle}}
+          </view>
+        </view>
+      </view>
+
+      <view class="recipe-body">
+        <view class="match-row">
+          <view class="match-label">
+            药方食材
+          </view>
+
+          <view class="match-chips">
+            <view
+              wx:for="{{currentRecipe.matchingIngredients}}"
+              wx:key="*this"
+              class="match-chip"
+            >
+              {{item}}
+            </view>
+          </view>
+        </view>
+
+        <view class="recipe-meta-grid">
+          <view class="recipe-meta">
+            <view class="meta-name">
+              适宜体质
+            </view>
+
+            <view class="meta-value">
+              {{currentRecipe.constitutionText}}
+            </view>
+          </view>
+
+          <view class="meta-divider"></view>
+
+          <view class="recipe-meta">
+            <view class="meta-name">
+              适宜季节
+            </view>
+
+            <view class="meta-value">
+              {{currentRecipe.seasonText}}
+            </view>
+          </view>
+
+          <view class="meta-divider"></view>
+
+          <view class="recipe-meta">
+            <view class="meta-name">
+              烹调时间
+            </view>
+
+            <view class="meta-value">
+              {{currentRecipe.cookTime}}
+            </view>
+          </view>
+        </view>
+
+        <view class="reason-box">
+          <view class="reason-leaf">
+            <view class="reason-leaf-one"></view>
+            <view class="reason-leaf-two"></view>
+            <view class="reason-stem"></view>
+          </view>
+
+          <view class="reason-copy">
+            <view class="reason-title">
+              推荐缘由
+            </view>
+
+            <view class="reason-text">
+              {{currentRecipe.whyRecommended}}
+            </view>
+          </view>
+        </view>
+
+        <view
+          class="detail-entry"
+          bindtap="openDetail"
+        >
+          <view>
+            <view class="detail-entry-title">
+              查看完整配料与做法
+            </view>
+
+            <view class="detail-entry-desc">
+              含食材用量、步骤和食用提醒
+            </view>
+          </view>
+
+          <view class="detail-arrow">
+            <view class="detail-arrow-line"></view>
+          </view>
+        </view>
+
+        <view
+          class="record-entry"
+          bindtap="openRecordSheet"
+        >
+          <view>
+            <view class="record-entry-title">
+              记入今日食养
+            </view>
+
+            <view class="record-entry-desc">
+              记录食用场景、份量与食后感受
+            </view>
+          </view>
+
+          <view class="record-entry-seal">
+            记
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 换一膳时保留原卡片 -->
+    <view
+      wx:if="{{currentRecipe && generating}}"
+      class="regenerate-status"
+    >
+      <view class="regenerate-pot">
+        <view class="regenerate-steam"></view>
+        <view class="regenerate-lid"></view>
+        <view class="regenerate-body"></view>
+      </view>
+
+      <view class="regenerate-copy">
+        <view class="regenerate-title">
+          {{loadingStage}}
+        </view>
+
+        <view class="regenerate-desc">
+          当前方案会保留，新方案生成后再替换
+        </view>
+      </view>
+    </view>
+
+    <!-- 错误提示 -->
+    <view
+      wx:if="{{errorText}}"
+      class="error-note"
+    >
+      <view class="error-seal">
+        提
+      </view>
+
+      <view class="error-copy">
+        {{errorText}}
+      </view>
+    </view>
+
+    <!-- 唯一生成按钮 -->
+    <button
+      class="generate-button {{generating ? 'generate-button-loading' : ''}}"
+      disabled="{{generating}}"
+      bindtap="generateRecipe"
+    >
+      <view class="button-ornament ornament-left">
+        <view class="ornament-leaf leaf-one"></view>
+        <view class="ornament-leaf leaf-two"></view>
+        <view class="ornament-stem"></view>
+      </view>
+
+      <text>
+        {{
+          generating
+            ? '正在生成'
+            : currentRecipe
+              ? '换一膳'
+              : currentPlan.exists
+                ? '生成药膳'
+                : '先去审查药方'
+        }}
+      </text>
+
+      <view class="button-ornament ornament-right">
+        <view class="ornament-leaf leaf-one"></view>
+        <view class="ornament-leaf leaf-two"></view>
+        <view class="ornament-stem"></view>
+      </view>
+    </button>
+
+
+    <view class="disclaimer">
+      {{disclaimer}}
+    </view>
+  </view>
+
+  <!-- 详情弹层 -->
+  <view
+    wx:if="{{detailVisible && currentRecipe}}"
+    class="detail-mask"
+    bindtap="closeDetail"
+  >
+    <view
+      class="detail-sheet"
+      catchtap="stopModalTap"
+    >
+      <view class="sheet-handle"></view>
+
+      <view class="sheet-header">
+        <view>
+          <view class="sheet-kicker">
+            本方化膳 · 完整方案
+          </view>
+
+          <view class="sheet-title">
+            {{currentRecipe.title}}
+          </view>
+        </view>
+
+        <view
+          class="sheet-close"
+          bindtap="closeDetail"
+        >
+          <view class="close-line close-line-one"></view>
+          <view class="close-line close-line-two"></view>
+        </view>
+      </view>
+
+      <scroll-view
+        class="detail-scroll"
+        scroll-y
+        enhanced
+        show-scrollbar="{{false}}"
+      >
+        <image
+          wx:if="{{currentRecipe.imageVisible}}"
+          class="sheet-image"
+          src="{{currentRecipe.imageUrl}}"
+          mode="aspectFill"
+          binderror="handleImageError"
+        />
+
+        <view class="sheet-effect-row">
+          <view
+            wx:for="{{currentRecipe.effects}}"
+            wx:key="*this"
+            class="sheet-effect"
+          >
+            {{item}}
+          </view>
+        </view>
+
+        <view class="detail-section">
+          <view class="detail-section-heading">
+            <view class="heading-mark">
+              料
+            </view>
+
+            <view>
+              <view class="heading-title">
+                食材与用量
+              </view>
+
+              <view class="heading-subtitle">
+                matching ingredients and portions
+              </view>
+            </view>
+          </view>
+
+          <view class="ingredient-grid">
+            <view
+              wx:for="{{currentRecipe.ingredients}}"
+              wx:key="index"
+              class="ingredient-item"
+            >
+              <view class="ingredient-name">
+                {{item.name}}
+              </view>
+
+              <view class="ingredient-amount">
+                {{item.amount}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="detail-section">
+          <view class="detail-section-heading">
+            <view class="heading-mark">
+              法
+            </view>
+
+            <view>
+              <view class="heading-title">
+                烹调步骤
+              </view>
+
+              <view class="heading-subtitle">
+                preparation steps
+              </view>
+            </view>
+          </view>
+
+          <view class="step-list">
+            <view
+              wx:for="{{currentRecipe.steps}}"
+              wx:key="index"
+              class="step-item"
+            >
+              <view class="step-number">
+                {{index + 1}}
+              </view>
+
+              <view class="step-text">
+                {{item}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view
+          wx:if="{{currentRecipe.cautions.length}}"
+          class="caution-box"
+        >
+          <view class="caution-heading">
+            <view class="caution-seal">
+              慎
+            </view>
+
+            <view class="caution-heading-copy">
+              <view class="caution-title">
+                食用提醒
+              </view>
+
+              <view class="caution-subtitle">
+                dietary cautions
+              </view>
+            </view>
+          </view>
+
+          <view
+            wx:for="{{currentRecipe.cautions}}"
+            wx:key="index"
+            class="caution-item"
+          >
+            <view class="caution-dot"></view>
+            <text>{{item}}</text>
+          </view>
+        </view>
+
+        <view class="sheet-bottom-space"></view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 记入食养记录 -->
+  <view
+    wx:if="{{recordSheetVisible && currentRecipe}}"
+    class="record-mask"
+    bindtap="closeRecordSheet"
+  >
+    <view
+      class="record-sheet"
+      catchtap="stopModalTap"
+    >
+      <view class="sheet-handle"></view>
+
+      <view class="record-sheet-header">
+        <view>
+          <view class="record-sheet-kicker">
+            本方化膳 · 轻记录
+          </view>
+
+          <view class="record-sheet-title">
+            记入今日食养
+          </view>
+        </view>
+
+        <view
+          class="sheet-close"
+          bindtap="closeRecordSheet"
+        >
+          <view class="close-line close-line-one"></view>
+          <view class="close-line close-line-two"></view>
+        </view>
+      </view>
+
+      <view class="record-recipe-row">
+        <image
+          wx:if="{{currentRecipe.imageVisible}}"
+          class="record-recipe-image"
+          src="{{currentRecipe.imageUrl}}"
+          mode="aspectFill"
+        />
+
+        <view
+          wx:else
+          class="record-recipe-image record-recipe-fallback"
+        >
+          膳
+        </view>
+
+        <view class="record-recipe-copy">
+          <view class="record-recipe-title">
+            {{currentRecipe.title}}
+          </view>
+
+          <view class="record-recipe-desc">
+            {{currentRecipe.primaryEffect}} · {{currentRecipe.cookTime}}
+          </view>
+        </view>
+      </view>
+
+      <view class="record-form">
+        <view class="record-field">
+          <view class="record-field-title">
+            食用场景
+          </view>
+
+          <view class="record-segment">
+            <view
+              class="record-segment-item {{recordDraft.mealScene === '早餐' ? 'record-segment-active' : ''}}"
+              data-group="mealScene"
+              data-value="早餐"
+              bindtap="selectRecordOption"
+            >
+              早餐
+            </view>
+
+            <view
+              class="record-segment-item {{recordDraft.mealScene === '午餐' ? 'record-segment-active' : ''}}"
+              data-group="mealScene"
+              data-value="午餐"
+              bindtap="selectRecordOption"
+            >
+              午餐
+            </view>
+
+            <view
+              class="record-segment-item {{recordDraft.mealScene === '晚餐' ? 'record-segment-active' : ''}}"
+              data-group="mealScene"
+              data-value="晚餐"
+              bindtap="selectRecordOption"
+            >
+              晚餐
+            </view>
+          </view>
+        </view>
+
+        <view class="record-field">
+          <view class="record-field-title">
+            份量
+          </view>
+
+          <view class="record-segment">
+            <view
+              class="record-segment-item {{recordDraft.portion === '少量' ? 'record-segment-active' : ''}}"
+              data-group="portion"
+              data-value="少量"
+              bindtap="selectRecordOption"
+            >
+              少量
+            </view>
+
+            <view
+              class="record-segment-item {{recordDraft.portion === '适量' ? 'record-segment-active' : ''}}"
+              data-group="portion"
+              data-value="适量"
+              bindtap="selectRecordOption"
+            >
+              适量
+            </view>
+
+            <view
+              class="record-segment-item {{recordDraft.portion === '偏多' ? 'record-segment-active' : ''}}"
+              data-group="portion"
+              data-value="偏多"
+              bindtap="selectRecordOption"
+            >
+              偏多
+            </view>
+          </view>
+        </view>
+
+        <view class="record-field">
+          <view class="record-field-title">
+            感受
+          </view>
+
+          <view class="record-segment">
+            <view
+              class="record-segment-item {{recordDraft.feeling === '舒服' ? 'record-segment-active' : ''}}"
+              data-group="feeling"
+              data-value="舒服"
+              bindtap="selectRecordOption"
+            >
+              舒服
+            </view>
+
+            <view
+              class="record-segment-item {{recordDraft.feeling === '一般' ? 'record-segment-active' : ''}}"
+              data-group="feeling"
+              data-value="一般"
+              bindtap="selectRecordOption"
+            >
+              一般
+            </view>
+
+            <view
+              class="record-segment-item {{recordDraft.feeling === '不适' ? 'record-segment-active' : ''}}"
+              data-group="feeling"
+              data-value="不适"
+              bindtap="selectRecordOption"
+            >
+              不适
+            </view>
+          </view>
+        </view>
+
+        <textarea
+          class="record-note"
+          value="{{recordDraft.note}}"
+          maxlength="80"
+          placeholder="可补充口味、饱腹感或身体反应"
+          placeholder-class="record-note-placeholder"
+          bindinput="onRecordNoteInput"
+        />
+      </view>
+
+      <button
+        class="record-save-button"
+        bindtap="saveCurrentFoodRecord"
+      >
+        保存记录
+      </button>
+    </view>
+  </view>
+</view>

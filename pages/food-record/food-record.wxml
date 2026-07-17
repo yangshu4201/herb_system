@@ -1,0 +1,315 @@
+<page-meta
+  page-style="{{detailVisible ? 'overflow: hidden;' : ''}}"
+></page-meta>
+
+<view class="page">
+  <image
+    class="page-background"
+    src="/images/index/home-bg.png"
+    mode="aspectFill"
+  />
+
+  <view class="page-mask"></view>
+
+  <view class="nav-row">
+    <view
+      class="nav-button"
+      catchtap="goBack"
+    >
+      <view class="nav-back"></view>
+    </view>
+
+    <view class="page-title">
+      食养记录
+    </view>
+
+    <view
+      class="nav-add"
+      bindtap="goRecommend"
+    >
+      <text class="nav-add-plus">+</text>
+      <text class="nav-add-text">新增</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="summary-card">
+      <view class="summary-item">
+        <view class="summary-icon">
+          记
+        </view>
+
+        <view class="summary-copy">
+          <text class="summary-label">
+            本月已记录
+          </text>
+
+          <text class="summary-number">
+            {{monthCount}}
+          </text>
+
+          <text class="summary-label">
+            次
+          </text>
+        </view>
+      </view>
+
+      <view class="summary-divider"></view>
+
+      <view class="summary-item">
+        <view class="summary-icon">
+          养
+        </view>
+
+        <view class="summary-copy">
+          <text class="summary-label">
+            连续食养
+          </text>
+
+          <text class="summary-number">
+            {{streak}}
+          </text>
+
+          <text class="summary-label">
+            天
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <view class="calendar-card">
+      <view
+        wx:for="{{weekDays}}"
+        wx:key="dateKey"
+        class="day-item {{item.active ? 'day-active' : ''}}"
+        data-date-key="{{item.dateKey}}"
+        bindtap="selectDate"
+      >
+        <view class="day-week">
+          {{item.week}}
+        </view>
+
+        <view class="day-number">
+          {{item.day}}
+        </view>
+
+        <view class="day-dot {{item.hasRecord ? 'day-dot-on' : ''}}"></view>
+      </view>
+    </view>
+
+    <scroll-view
+      class="record-scroll"
+      scroll-y
+      enhanced
+      show-scrollbar="{{false}}"
+    >
+      <view
+        wx:if="{{selectedRecords.length}}"
+        class="timeline"
+      >
+        <view
+          wx:for="{{selectedRecords}}"
+          wx:key="id"
+          class="record-row"
+          data-id="{{item.id}}"
+          bindtap="openDetail"
+        >
+          <view class="time-column">
+            <view class="time-icon">
+              {{item.mealScene === '晚餐' ? '月' : '日'}}
+            </view>
+
+            <view class="meal-name">
+              {{item.mealScene}}
+            </view>
+
+            <view class="meal-time">
+              {{item.timeText}}
+            </view>
+          </view>
+
+          <view class="record-card">
+            <image
+              wx:if="{{item.imageVisible}}"
+              class="record-image"
+              src="{{item.imageUrl}}"
+              mode="aspectFill"
+              data-id="{{item.id}}"
+              binderror="handleImageError"
+            />
+
+            <view
+              wx:else
+              class="record-image record-image-fallback"
+            >
+              <view class="fallback-bowl"></view>
+            </view>
+
+            <view class="record-main">
+              <view class="record-title-row">
+                <view class="record-title">
+                  {{item.title}}
+                </view>
+
+                <view class="record-arrow">
+                  ›
+                </view>
+              </view>
+
+              <view class="record-meta">
+                {{item.mealText}}
+              </view>
+
+              <view class="tag-row">
+                <view class="effect-tag">
+                  {{item.primaryEffect}}
+                </view>
+
+                <view class="origin-seal">
+                  本方化膳
+                </view>
+              </view>
+
+              <view class="feeling-box">
+                {{item.feelingText}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view
+        wx:else
+        class="empty-card"
+      >
+        <view class="empty-mark">
+          养
+        </view>
+
+        <view class="empty-title">
+          今日尚未记录
+        </view>
+
+        <view class="empty-desc">
+          在膳荐页生成药膳后，点击“记入今日食养”即可沉淀到这里。
+        </view>
+
+        <button
+          class="empty-button"
+          bindtap="goRecommend"
+        >
+          去膳荐记录
+        </button>
+      </view>
+
+      <view class="bottom-space"></view>
+    </scroll-view>
+  </view>
+
+  <view
+    class="floating-add"
+    bindtap="goRecommend"
+  >
+    <text class="floating-add-plus">+</text>
+    <text>新增食养记录</text>
+  </view>
+
+  <view
+    wx:if="{{detailVisible && currentRecord}}"
+    class="detail-mask"
+    bindtap="closeDetail"
+  >
+    <view
+      class="detail-sheet"
+      catchtap="stopTap"
+    >
+      <view class="sheet-handle"></view>
+
+      <view class="sheet-header">
+        <view>
+          <view class="sheet-kicker">
+            食养记录 · {{currentRecord.mealText}}
+          </view>
+
+          <view class="sheet-title">
+            {{currentRecord.title}}
+          </view>
+        </view>
+
+        <view
+          class="sheet-close"
+          bindtap="closeDetail"
+        >
+          <view class="close-line close-line-one"></view>
+          <view class="close-line close-line-two"></view>
+        </view>
+      </view>
+
+      <scroll-view
+        class="sheet-scroll"
+        scroll-y
+        enhanced
+        show-scrollbar="{{false}}"
+      >
+        <image
+          wx:if="{{currentRecord.imageVisible}}"
+          class="sheet-image"
+          src="{{currentRecord.imageUrl}}"
+          mode="aspectFill"
+        />
+
+        <view class="detail-block">
+          <view class="block-title">
+            食后感受
+          </view>
+
+          <view class="block-text">
+            {{currentRecord.feelingText}}
+          </view>
+        </view>
+
+        <view class="detail-block">
+          <view class="block-title">
+            食养功效
+          </view>
+
+          <view class="block-text">
+            {{currentRecord.effectText}}
+          </view>
+        </view>
+
+        <view class="detail-block">
+          <view class="block-title">
+            推荐来源
+          </view>
+
+          <view class="block-text">
+            {{currentRecord.sourceText}}
+          </view>
+        </view>
+
+        <view
+          wx:if="{{currentRecord.note}}"
+          class="detail-block"
+        >
+          <view class="block-title">
+            备注
+          </view>
+
+          <view class="block-text">
+            {{currentRecord.note}}
+          </view>
+        </view>
+
+        <button
+          class="delete-button"
+          bindtap="deleteRecord"
+        >
+          删除记录
+        </button>
+
+        <view class="sheet-bottom-space"></view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

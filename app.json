@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/index/index",
+    "pages/search-result/search-result",
+    "pages/herb-book/herb-book",
+    "pages/profile/profile",
+    "pages/audit/audit",
+    "pages/recommend/recommend",
+    "pages/food-record/food-record",
+    "pages/about/about",
+    "pages/help/help",
+    "pages/season-network/season-network",
+    "pages/mine/mine"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于结合当地天气生成今日食养推荐"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "window": {
+    "navigationBarTitleText": "膳安录",
+    "navigationBarBackgroundColor": "#F8F1E6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5EDE0"
+  },
+  "tabBar": {
+    "color": "#8A857C",
+    "selectedColor": "#1F5A43",
+    "backgroundColor": "#FCF8F1",
+    "borderStyle": "white",
+    "position": "bottom",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/audit/audit",
+        "text": "药审",
+        "iconPath": "images/tabbar/audit.png",
+        "selectedIconPath": "images/tabbar/audit-active.png"
+      },
+      {
+        "pagePath": "pages/recommend/recommend",
+        "text": "膳荐",
+        "iconPath": "images/tabbar/recommend.png",
+        "selectedIconPath": "images/tabbar/recommend-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine-active.png"
+      }
+    ]
+  }
+}

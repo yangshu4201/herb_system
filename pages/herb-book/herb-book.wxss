@@ -1,0 +1,464 @@
+page {
+  background-color: #f5eddf;
+  min-height: 100vh;
+  font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.background-layers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-paper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #f5eddf 0%, #f0e8d5 50%, #e8decc 100%);
+}
+
+.bg-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
+
+.bg-book-pattern {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='100' y='50' font-size='4' fill='%23c4a87c' opacity='0.15' text-anchor='middle'%3E本草纲目%3C/text%3E%3Ctext x='100' y='70' font-size='3' fill='%23c4a87c' opacity='0.1' text-anchor='middle'%3E神农本草经%3C/text%3E%3Ctext x='100' y='90' font-size='3' fill='%23c4a87c' opacity='0.1' text-anchor='middle'%3E黄帝内经%3C/text%3E%3Ctext x='100' y='110' font-size='3' fill='%23c4a87c' opacity='0.1' text-anchor='middle'%3E伤寒论%3C/text%3E%3Ctext x='100' y='130' font-size='3' fill='%23c4a87c' opacity='0.1' text-anchor='middle'%3E金匮要略%3C/text%3E%3Ctext x='100' y='150' font-size='3' fill='%23c4a87c' opacity='0.1' text-anchor='middle'%3E千金方%3C/text%3E%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.bg-plants {
+  position: absolute;
+  bottom: 10%;
+  left: -20%;
+  right: -20%;
+  height: 30%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(196, 168, 124, 0.1) 0%, transparent 70%);
+}
+
+.bg-mountain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200rpx;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 750 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,200 L0,150 Q100,100 200,130 Q300,80 400,120 Q500,70 600,110 Q700,60 750,100 L750,200 Z' fill='%23c4b8a0' opacity='0.3'/%3E%3Cpath d='M50,200 L50,160 Q150,120 250,140 Q350,100 450,130 Q550,90 650,120 Q720,100 750,130 L750,200 Z' fill='%23d4c8b0' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: top center;
+}
+
+.bg-crane {
+  position: absolute;
+  top: 80rpx;
+  right: 50rpx;
+  width: 120rpx;
+  height: 80rpx;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10,40 Q30,20 50,30 Q70,10 90,25 Q110,20 120,10' stroke='%232f6f52' stroke-width='1.5' fill='none' opacity='0.3'/%3E%3Cpath d='M50,30 Q55,50 60,70' stroke='%232f6f52' stroke-width='1.5' fill='none' opacity='0.3'/%3E%3Cpath d='M60,70 Q50,65 45,75' stroke='%232f6f52' stroke-width='1' fill='none' opacity='0.3'/%3E%3Cpath d='M60,70 Q70,65 75,75' stroke='%232f6f52' stroke-width='1' fill='none' opacity='0.3'/%3E%3Ccircle cx='95' cy='22' r='3' fill='%232f6f52' opacity='0.3'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  padding: 80rpx 30rpx 120rpx;
+}
+
+.back-btn {
+  position: absolute;
+  top: 40rpx;
+  left: 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  background: rgba(245, 237, 223, 0.9);
+  border: 2rpx solid #c4a87c;
+  border-radius: 40rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+
+.back-btn:active {
+  background: rgba(240, 232, 213, 0.95);
+  transform: scale(0.96);
+}
+
+.back-icon {
+  font-size: 40rpx;
+  color: #2f6f52;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.back-text {
+  font-size: 26rpx;
+  color: #2f6f52;
+  font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.title-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.title-decoration {
+  width: 24rpx;
+  height: 24rpx;
+  border: 3rpx solid #2f6f52;
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
+
+.main-title {
+  font-family: 'STXingkai', 'Xingkai', serif;
+  font-size: 68rpx;
+  color: #2f6f52;
+  font-weight: bold;
+  letter-spacing: 16rpx;
+  text-shadow: 2rpx 2rpx 4rpx rgba(47, 111, 82, 0.1);
+}
+
+.search-section {
+  margin-bottom: 40rpx;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #fffef8;
+  border-radius: 60rpx;
+  border: 2rpx solid #c4a87c;
+  padding: 8rpx 8rpx 8rpx 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.search-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  opacity: 0.5;
+}
+
+.search-input {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+  color: #333;
+  placeholder-color: #999;
+  font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+.search-btn {
+  background: #2f6f52;
+  color: #f5eddf;
+  font-size: 26rpx;
+  padding: 20rpx 40rpx;
+  border-radius: 40rpx;
+  font-family: 'STKaiti', 'KaiTi', serif;
+  border: none;
+  margin: 0;
+  line-height: 1;
+}
+
+.search-btn::after {
+  border: none;
+}
+
+.content-section {
+  padding-top: 10rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-left: 10rpx;
+}
+
+.section-decoration {
+  width: 16rpx;
+  height: 16rpx;
+  border: 2rpx solid #2f6f52;
+  transform: rotate(45deg);
+  opacity: 0.7;
+  margin-right: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  color: #2f6f52;
+  font-family: 'STKaiti', 'KaiTi', serif;
+  font-weight: bold;
+}
+
+.section-line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(90deg, #c4a87c 0%, transparent 100%);
+  margin-left: 20rpx;
+}
+
+.waterfall-container {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 10rpx;
+}
+
+.waterfall-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.herb-card {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.herb-card:active {
+  transform: scale(0.96);
+}
+
+.card-hole {
+  position: absolute;
+  top: -12rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.hole-inner {
+  width: 24rpx;
+  height: 24rpx;
+  background: #f5eddf;
+  border: 4rpx solid #8b7355;
+  border-radius: 50%;
+}
+
+.hole-rope {
+  position: absolute;
+  top: -30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4rpx;
+  height: 40rpx;
+  background: #8b7355;
+}
+
+.card-body {
+  position: relative;
+  background: linear-gradient(135deg, #f5eddf 0%, #f0e8d5 100%);
+  border-radius: 8rpx;
+  padding: 20rpx 16rpx 24rpx;
+  box-shadow: 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.08),
+    0 1rpx 0 rgba(255, 255, 255, 0.5) inset,
+    0 -1rpx 0 rgba(0, 0, 0, 0.05) inset;
+  border: 1rpx solid rgba(196, 168, 124, 0.3);
+  overflow: hidden;
+}
+
+.card-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='80' viewBox='0 0 60 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='30' y='15' font-size='4' fill='%23c4a87c' opacity='0.08' text-anchor='middle'%3E天地玄黄%3C/text%3E%3Ctext x='30' y='25' font-size='4' fill='%23c4a87c' opacity='0.08' text-anchor='middle'%3E宇宙洪荒%3C/text%3E%3Ctext x='30' y='35' font-size='4' fill='%23c4a87c' opacity='0.08' text-anchor='middle'%3E日月盈昃%3C/text%3E%3Ctext x='30' y='45' font-size='4' fill='%23c4a87c' opacity='0.08' text-anchor='middle'%3E辰宿列张%3C/text%3E%3Ctext x='30' y='55' font-size='4' fill='%23c4a87c' opacity='0.08' text-anchor='middle'%3E寒来暑往%3C/text%3E%3Ctext x='30' y='65' font-size='4' fill='%23c4a87c' opacity='0.08' text-anchor='middle'%3E秋收冬藏%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+.herb-image {
+  width: 100%;
+  height: 180rpx;
+  border-radius: 4rpx;
+  margin-bottom: 16rpx;
+  object-fit: cover;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.card-info {
+  text-align: center;
+}
+
+.herb-name {
+  display: block;
+  font-size: 28rpx;
+  color: #2f6f52;
+  font-family: 'STKaiti', 'KaiTi', serif;
+  font-weight: bold;
+  margin-bottom: 6rpx;
+}
+
+.herb-pinyin {
+  display: block;
+  font-size: 20rpx;
+  color: #8b7355;
+  font-family: 'STKaiti', 'KaiTi', serif;
+  opacity: 0.7;
+}
+
+.card-tassel {
+  position: absolute;
+  bottom: -30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.tassel-knot {
+  width: 16rpx;
+  height: 16rpx;
+  background: #8b7355;
+  border-radius: 50%;
+  margin-bottom: 2rpx;
+}
+
+.tassel-thread {
+  width: 8rpx;
+  height: 30rpx;
+  background: linear-gradient(180deg, #8b7355 0%, #a68a5b 100%);
+  border-radius: 4rpx;
+  opacity: 0.8;
+}
+
+.herb-detail-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 60rpx;
+}
+
+.modal-content {
+  background: #f5eddf;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  width: 100%;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  font-size: 48rpx;
+  color: #8b7355;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-image {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 12rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.modal-info {
+  padding: 0 10rpx;
+}
+
+.modal-title-row {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.modal-name {
+  display: block;
+  font-size: 48rpx;
+  color: #2f6f52;
+  font-family: 'STXingkai', 'Xingkai', serif;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.modal-pinyin {
+  display: block;
+  font-size: 24rpx;
+  color: #8b7355;
+  font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+.modal-property {
+  display: flex;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid rgba(196, 168, 124, 0.3);
+}
+
+.property-label {
+  font-size: 26rpx;
+  color: #8b7355;
+  width: 120rpx;
+  font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+.property-value {
+  font-size: 26rpx;
+  color: #333;
+  flex: 1;
+  font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+.modal-description {
+  margin-top: 20rpx;
+}
+
+.description-label {
+  display: block;
+  font-size: 26rpx;
+  color: #8b7355;
+  margin-bottom: 12rpx;
+  font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+.description-text {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.8;
+  font-family: 'STKaiti', 'KaiTi', serif;
+}

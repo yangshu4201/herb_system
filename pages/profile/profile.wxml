@@ -1,0 +1,314 @@
+<view class="page">
+  <view class="top-decoration"></view>
+
+  <view class="page-content">
+    <view class="intro-card">
+      <view class="intro-icon">
+        <view class="intro-icon-text">
+          体
+        </view>
+      </view>
+
+      <view class="intro-main">
+        <view class="intro-title">
+          完善个人体质档案
+        </view>
+
+        <view class="intro-desc">
+          体质档案将用于生成更适合您的食养推荐和药方审查提示
+        </view>
+      </view>
+    </view>
+
+    <view class="privacy-tip">
+      <view class="privacy-icon">
+        ✓
+      </view>
+
+      <view class="privacy-text">
+        当前信息仅保存在您的设备本地，不会自动上传
+      </view>
+    </view>
+
+    <!-- 主要体质 -->
+    <view class="form-card">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-flower">
+            ✿
+          </text>
+
+          <text class="section-title">
+            主要体质
+          </text>
+
+          <text class="required-mark">
+            必填
+          </text>
+        </view>
+
+        <view class="section-desc">
+          请选择最符合您当前状态的一种体质
+        </view>
+      </view>
+
+      <view class="option-grid">
+        <view
+          wx:for="{{constitutionOptions}}"
+          wx:key="label"
+          class="option-chip {{item.selected ? 'option-chip-active' : ''}}"
+          data-group="constitutionOptions"
+          data-field="constitution"
+          data-value="{{item.label}}"
+          data-optionkey="label"
+          bindtap="selectSingleOption"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="form-card">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-flower">
+            ✿
+          </text>
+
+          <text class="section-title">
+            基本信息
+          </text>
+        </view>
+
+        <view class="section-desc">
+          用于识别特殊人群的食养和用药风险
+        </view>
+      </view>
+
+      <view class="field-label">
+        性别
+      </view>
+
+      <view class="option-row">
+        <view
+          wx:for="{{genderOptions}}"
+          wx:key="value"
+          class="option-chip option-chip-wide {{item.selected ? 'option-chip-active' : ''}}"
+          data-group="genderOptions"
+          data-field="gender"
+          data-value="{{item.value}}"
+          data-optionkey="value"
+          bindtap="selectSingleOption"
+        >
+          {{item.label}}
+        </view>
+      </view>
+
+      <view class="field-label field-label-gap">
+        年龄范围
+      </view>
+
+      <view class="option-grid option-grid-two">
+        <view
+          wx:for="{{ageRangeOptions}}"
+          wx:key="value"
+          class="option-chip {{item.selected ? 'option-chip-active' : ''}}"
+          data-group="ageRangeOptions"
+          data-field="ageRange"
+          data-value="{{item.value}}"
+          data-optionkey="value"
+          bindtap="selectSingleOption"
+        >
+          {{item.label}}
+        </view>
+      </view>
+
+      <view
+        wx:if="{{formData.gender === 'female'}}"
+        class="female-extra"
+      >
+        <view class="field-label">
+          女性状态
+        </view>
+
+        <view class="option-grid option-grid-two">
+          <view
+            wx:for="{{pregnancyOptions}}"
+            wx:key="value"
+            class="option-chip {{item.selected ? 'option-chip-active' : ''}}"
+            data-group="pregnancyOptions"
+            data-field="pregnancyStatus"
+            data-value="{{item.value}}"
+            data-optionkey="value"
+            bindtap="selectSingleOption"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 当前状态 -->
+    <view class="form-card">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-flower">
+            ✿
+          </text>
+
+          <text class="section-title">
+            当前状态
+          </text>
+        </view>
+
+        <view class="section-desc">
+          可多选，帮助系统了解您近期的身体感受
+        </view>
+      </view>
+
+      <view class="option-grid option-grid-two">
+        <view
+          wx:for="{{symptomOptions}}"
+          wx:key="label"
+          class="option-chip {{item.selected ? 'option-chip-active' : ''}}"
+          data-group="symptomOptions"
+          data-field="symptoms"
+          data-value="{{item.label}}"
+          bindtap="toggleMultipleOption"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 饮食偏好 -->
+    <view class="form-card">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-flower">
+            ✿
+          </text>
+
+          <text class="section-title">
+            饮食偏好
+          </text>
+        </view>
+
+        <view class="section-desc">
+          可多选，推荐内容会优先匹配您的饮食习惯
+        </view>
+      </view>
+
+      <view class="option-grid option-grid-two">
+        <view
+          wx:for="{{preferenceOptions}}"
+          wx:key="label"
+          class="option-chip {{item.selected ? 'option-chip-active' : ''}}"
+          data-group="preferenceOptions"
+          data-field="foodPreferences"
+          data-value="{{item.label}}"
+          bindtap="toggleMultipleOption"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 健康补充信息 -->
+    <view class="form-card">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-flower">
+            ✿
+          </text>
+
+          <text class="section-title">
+            健康补充信息
+          </text>
+        </view>
+
+        <view class="section-desc">
+          多项内容可使用顿号、逗号或换行分隔
+        </view>
+      </view>
+
+      <view class="textarea-field">
+        <view class="field-label">
+          过敏信息
+        </view>
+
+        <textarea
+          class="profile-textarea"
+          value="{{allergiesText}}"
+          placeholder="例如：花生、海鲜、青霉素"
+          maxlength="300"
+          auto-height
+          data-key="allergiesText"
+          bindinput="onTextInput"
+        />
+      </view>
+
+      <view class="textarea-field">
+        <view class="field-label">
+          慢性疾病或既往病史
+        </view>
+
+        <textarea
+          class="profile-textarea"
+          value="{{chronicDiseasesText}}"
+          placeholder="例如：高血压、糖尿病；没有可不填写"
+          maxlength="500"
+          auto-height
+          data-key="chronicDiseasesText"
+          bindinput="onTextInput"
+        />
+      </view>
+
+      <view class="textarea-field">
+        <view class="field-label">
+          正在服用的药物
+        </view>
+
+        <textarea
+          class="profile-textarea"
+          value="{{medicationsText}}"
+          placeholder="例如：降压药、抗凝药；没有可不填写"
+          maxlength="500"
+          auto-height
+          data-key="medicationsText"
+          bindinput="onTextInput"
+        />
+      </view>
+
+      <view class="textarea-field">
+        <view class="field-label">
+          忌口或不喜欢的食材
+        </view>
+
+        <textarea
+          class="profile-textarea"
+          value="{{foodAvoidancesText}}"
+          placeholder="例如：辛辣、生冷、香菜"
+          maxlength="300"
+          auto-height
+          data-key="foodAvoidancesText"
+          bindinput="onTextInput"
+        />
+      </view>
+    </view>
+
+    <button
+      class="save-button"
+      loading="{{saving}}"
+      disabled="{{saving}}"
+      bindtap="saveProfile"
+    >
+      {{saving ? '正在保存' : '保存体质档案'}}
+    </button>
+
+    <view class="bottom-note">
+      档案仅用于个性化食养参考和安全提示，不能替代专业医疗诊断
+    </view>
+  </view>
+</view>

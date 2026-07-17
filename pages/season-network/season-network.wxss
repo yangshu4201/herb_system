@@ -1,0 +1,971 @@
+.season-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #f3e5c9;
+}
+
+.paper-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 14% 6%, rgba(255, 255, 255, 0.78), transparent 26%),
+    radial-gradient(circle at 84% 18%, rgba(209, 171, 105, 0.26), transparent 34%),
+    radial-gradient(circle at 42% 84%, rgba(66, 112, 80, 0.12), transparent 30%),
+    linear-gradient(180deg, #f9efda 0%, #f2dfbe 54%, #e7ca97 100%);
+}
+
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.72;
+  background-image:
+    linear-gradient(rgba(122, 88, 45, 0.035) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(122, 88, 45, 0.026) 1rpx, transparent 1rpx),
+    radial-gradient(circle at 20% 20%, rgba(122, 88, 45, 0.04) 0, rgba(122, 88, 45, 0.04) 2rpx, transparent 3rpx);
+  background-size: 36rpx 36rpx, 36rpx 36rpx, 48rpx 48rpx;
+}
+
+.ink-cloud {
+  position: fixed;
+  z-index: 2;
+  width: 250rpx;
+  height: 82rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid rgba(154, 118, 66, 0.12);
+  opacity: 0.48;
+}
+
+.ink-cloud::before,
+.ink-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 2rpx solid rgba(154, 118, 66, 0.12);
+  background: rgba(252, 243, 224, 0.28);
+}
+
+.ink-cloud::before {
+  left: 44rpx;
+  top: -32rpx;
+  width: 92rpx;
+  height: 92rpx;
+}
+
+.ink-cloud::after {
+  right: 42rpx;
+  top: -22rpx;
+  width: 74rpx;
+  height: 74rpx;
+}
+
+.cloud-one {
+  left: -92rpx;
+  top: 168rpx;
+}
+
+.cloud-two {
+  right: -108rpx;
+  top: 510rpx;
+  transform: scale(0.82);
+}
+
+.cloud-three {
+  left: 245rpx;
+  top: 308rpx;
+  transform: scale(0.52);
+  opacity: 0.24;
+}
+
+.mountain {
+  position: fixed;
+  z-index: 2;
+  border-radius: 50%;
+  background: rgba(45, 85, 63, 0.075);
+}
+
+.mountain-left {
+  left: -220rpx;
+  top: 300rpx;
+  width: 700rpx;
+  height: 265rpx;
+  transform: rotate(-8deg);
+}
+
+.mountain-right {
+  right: -230rpx;
+  top: 590rpx;
+  width: 760rpx;
+  height: 292rpx;
+  transform: rotate(9deg);
+}
+
+.bamboo {
+  position: fixed;
+  z-index: 2;
+  width: 190rpx;
+  height: 250rpx;
+  opacity: 0.28;
+}
+
+.bamboo-left {
+  left: -46rpx;
+  top: 700rpx;
+  transform: rotate(-9deg);
+}
+
+.bamboo-right {
+  right: -46rpx;
+  top: 210rpx;
+  transform: rotate(11deg) scale(0.88);
+}
+
+.bamboo-stem {
+  position: absolute;
+  left: 84rpx;
+  top: 0;
+  width: 12rpx;
+  height: 250rpx;
+  border-radius: 999rpx;
+  background: rgba(36, 91, 63, 0.42);
+}
+
+.bamboo-leaf {
+  position: absolute;
+  width: 92rpx;
+  height: 24rpx;
+  border-radius: 100% 0 100% 0;
+  background: rgba(36, 91, 63, 0.42);
+}
+
+.leaf-a {
+  left: 18rpx;
+  top: 52rpx;
+  transform: rotate(-28deg);
+}
+
+.leaf-b {
+  left: 84rpx;
+  top: 92rpx;
+  transform: rotate(22deg);
+}
+
+.leaf-c {
+  left: 20rpx;
+  top: 142rpx;
+  transform: rotate(-16deg);
+}
+
+.custom-nav {
+  position: relative;
+  z-index: 10;
+  height: 180rpx;
+  padding: 94rpx 30rpx 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.nav-back {
+  position: relative;
+  z-index: 12;
+  width: 64rpx;
+  height: 64rpx;
+  line-height: 58rpx;
+  text-align: center;
+  border-radius: 50%;
+  color: #1f5a43;
+  background: rgba(255, 250, 239, 0.90);
+  border: 1rpx solid rgba(186, 146, 80, 0.34);
+  font-size: 56rpx;
+  box-shadow: 0 8rpx 18rpx rgba(91, 61, 30, 0.10);
+}
+
+.nav-title-wrap {
+  position: absolute;
+  left: 120rpx;
+  right: 120rpx;
+  top: 96rpx;
+  height: 62rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-title {
+  margin: 0 18rpx;
+  color: #1f5a43;
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: 6rpx;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.nav-title-line {
+  width: 82rpx;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(142, 103, 50, 0.56), transparent);
+}
+
+.season-bar {
+  position: relative;
+  z-index: 9;
+  margin: -8rpx 32rpx 0;
+  min-height: 72rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border-radius: 999rpx;
+  background: rgba(255, 250, 239, 0.76);
+  border: 1rpx solid rgba(182, 143, 78, 0.26);
+  box-shadow: 0 8rpx 22rpx rgba(91, 61, 30, 0.08);
+}
+
+.season-text {
+  flex: 1;
+  color: #1f5a43;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.season-switch {
+  width: 88rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  color: #fffaf0;
+  background: #1f5a43;
+  font-size: 23rpx;
+}
+
+.season-panel {
+  position: fixed;
+  right: 36rpx;
+  top: 238rpx;
+  z-index: 40;
+  display: flex;
+  gap: 10rpx;
+  padding: 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 250, 240, 0.96);
+  border: 1rpx solid rgba(173, 133, 73, 0.34);
+  box-shadow: 0 12rpx 26rpx rgba(91, 61, 30, 0.13);
+}
+
+.season-chip {
+  width: 54rpx;
+  height: 54rpx;
+  line-height: 54rpx;
+  text-align: center;
+  border-radius: 50%;
+  color: #7b6b58;
+  background: rgba(139, 102, 56, 0.10);
+  font-size: 24rpx;
+}
+
+.season-chip-active {
+  color: #fffaf0;
+  background: #1f5a43;
+}
+
+.season-intro {
+  position: relative;
+  z-index: 7;
+  margin: 18rpx 32rpx 0;
+  padding: 18rpx 22rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border-radius: 28rpx;
+  background: rgba(255, 250, 239, 0.66);
+  border: 1rpx solid rgba(182, 143, 78, 0.23);
+  box-shadow: 0 8rpx 22rpx rgba(91, 61, 30, 0.07);
+}
+
+.intro-seal {
+  width: 54rpx;
+  height: 54rpx;
+  line-height: 54rpx;
+  margin-right: 18rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  color: #8c3e32;
+  border: 2rpx solid rgba(140, 62, 50, 0.55);
+  font-size: 27rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.intro-main {
+  flex: 1;
+}
+
+.intro-title {
+  color: #1f5a43;
+  font-size: 29rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.intro-desc {
+  margin-top: 5rpx;
+  color: #756a5b;
+  font-size: 22rpx;
+  line-height: 1.45;
+}
+
+.network-frame {
+  position: relative;
+  z-index: 5;
+  margin: 16rpx 20rpx 0;
+  height: 765rpx;
+  border-radius: 34rpx;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(255, 250, 230, 0.42), transparent 42%),
+    rgba(255, 246, 226, 0.16);
+  border: 1rpx solid rgba(174, 135, 73, 0.16);
+}
+
+.frame-corner {
+  position: absolute;
+  width: 44rpx;
+  height: 44rpx;
+  z-index: 6;
+  opacity: 0.46;
+}
+
+.corner-lt {
+  left: 14rpx;
+  top: 14rpx;
+  border-left: 4rpx solid #a77c43;
+  border-top: 4rpx solid #a77c43;
+  border-radius: 16rpx 0 0 0;
+}
+
+.corner-rt {
+  right: 14rpx;
+  top: 14rpx;
+  border-right: 4rpx solid #a77c43;
+  border-top: 4rpx solid #a77c43;
+  border-radius: 0 16rpx 0 0;
+}
+
+.corner-lb {
+  left: 14rpx;
+  bottom: 14rpx;
+  border-left: 4rpx solid #a77c43;
+  border-bottom: 4rpx solid #a77c43;
+  border-radius: 0 0 0 16rpx;
+}
+
+.corner-rb {
+  right: 14rpx;
+  bottom: 14rpx;
+  border-right: 4rpx solid #a77c43;
+  border-bottom: 4rpx solid #a77c43;
+  border-radius: 0 0 16rpx 0;
+}
+
+.network-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.network-switching {
+  animation: networkSwitch 0.62s ease-out;
+}
+
+.edge-line {
+  position: absolute;
+  z-index: 1;
+  height: 5rpx;
+  transform-origin: 0 50%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, rgba(34, 95, 72, 0.12), rgba(34, 95, 72, 0.86), rgba(185, 139, 58, 0.18));
+  box-shadow:
+    0 0 14rpx rgba(34, 95, 72, 0.18),
+    0 2rpx 4rpx rgba(91, 61, 30, 0.12);
+  animation: edgeGrow 0.55s ease-out both;
+}
+
+.edge-line::after {
+  content: "";
+  position: absolute;
+  right: -4rpx;
+  top: -3rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: rgba(34, 95, 72, 0.76);
+}
+
+.edge-weak {
+  height: 3rpx;
+  opacity: 0.42;
+  background: linear-gradient(90deg, rgba(148, 116, 62, 0.14), rgba(148, 116, 62, 0.48), rgba(148, 116, 62, 0.14));
+  box-shadow: none;
+}
+
+.edge-label {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  color: #245b43;
+  background: rgba(255, 250, 239, 0.92);
+  border: 1rpx solid rgba(191, 153, 82, 0.24);
+  font-size: 19rpx;
+  white-space: nowrap;
+  animation: labelPop 0.48s ease-out both;
+}
+
+.label-weak {
+  color: rgba(128, 96, 51, 0.66);
+  opacity: 0.74;
+}
+
+.node {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: nodeIn 0.58s ease-out both;
+}
+
+.node-ripple {
+  position: absolute;
+  inset: -16rpx;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 220, 0.74), transparent 70%);
+  opacity: 0.45;
+  animation: softBreath 2.6s ease-in-out infinite;
+}
+
+.node-ring {
+  position: absolute;
+  inset: -8rpx;
+  z-index: 1;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 239, 190, 0.54);
+}
+
+.node-core {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-weight: 700;
+}
+
+.node-center {
+  width: 152rpx;
+  height: 152rpx;
+  padding: 9rpx;
+  box-shadow:
+    0 16rpx 34rpx rgba(31, 90, 67, 0.30),
+    0 0 0 9rpx rgba(255, 250, 230, 0.23);
+}
+
+.node-center .node-core {
+  color: #fff8df;
+  font-size: 43rpx;
+  border: 6rpx solid rgba(238, 214, 154, 0.80);
+  background: radial-gradient(circle at 28% 20%, #4f9d74, #124d3b 74%);
+}
+
+.node-medium {
+  width: 114rpx;
+  height: 114rpx;
+  padding: 7rpx;
+}
+
+.node-small {
+  width: 94rpx;
+  height: 94rpx;
+  padding: 6rpx;
+}
+
+.node-medium .node-core {
+  font-size: 31rpx;
+}
+
+.node-small .node-core {
+  font-size: 24rpx;
+}
+
+.node-herb .node-core {
+  color: #fff8df;
+  border: 4rpx solid rgba(250, 230, 184, 0.72);
+}
+
+.node-state .node-core {
+  color: #6b6258;
+  border: 3rpx solid rgba(180, 154, 112, 0.50);
+  background: linear-gradient(135deg, #f8f2e8, #ded0b9);
+}
+
+.color-green .node-core {
+  background: radial-gradient(circle at 30% 22%, #4f9d74, #14513d 76%);
+}
+
+.color-gold .node-core {
+  background: radial-gradient(circle at 30% 22%, #d8aa47, #956111 76%);
+}
+
+.color-red .node-core {
+  background: radial-gradient(circle at 30% 22%, #bc6751, #8c332d 76%);
+}
+
+.color-rose .node-core {
+  background: radial-gradient(circle at 30% 22%, #bd6e6b, #8f3e45 76%);
+}
+
+.color-teal .node-core {
+  background: radial-gradient(circle at 30% 22%, #4d9584, #1d5d55 76%);
+}
+
+.color-ivory .node-core {
+  color: #7c5a25;
+  background: radial-gradient(circle at 30% 22%, #fff5cf, #d8b36a 76%);
+}
+
+.color-dark .node-core {
+  background: radial-gradient(circle at 30% 22%, #62645d, #252b27 76%);
+}
+
+.color-gray .node-core {
+  color: #6b6258;
+  background: linear-gradient(135deg, #f8f2e8, #ded0b9);
+}
+
+.node-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -16rpx;
+  z-index: 5;
+  transform: translateX(-50%);
+  height: 31rpx;
+  line-height: 31rpx;
+  padding: 0 12rpx;
+  border-radius: 999rpx;
+  color: #7b5b28;
+  background: rgba(255, 250, 239, 0.94);
+  border: 1rpx solid rgba(190, 152, 78, 0.30);
+  font-size: 18rpx;
+  white-space: nowrap;
+  box-shadow: 0 4rpx 10rpx rgba(91, 61, 30, 0.10);
+}
+
+.node-selected::after {
+  content: "";
+  position: absolute;
+  inset: -16rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(31, 90, 67, 0.36);
+  animation: ringPulse 1.3s ease-out infinite;
+}
+
+.legend-bar {
+  position: fixed;
+  left: 34rpx;
+  right: 34rpx;
+  bottom: 548rpx;
+  z-index: 12;
+  height: 56rpx;
+  padding: 0 18rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 999rpx;
+  background: rgba(255, 250, 239, 0.86);
+  border: 1rpx solid rgba(182, 143, 78, 0.26);
+  color: #7b6b58;
+  font-size: 21rpx;
+  box-shadow: 0 8rpx 20rpx rgba(91, 61, 30, 0.08);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-dot {
+  width: 18rpx;
+  height: 18rpx;
+  margin-right: 8rpx;
+  border-radius: 50%;
+}
+
+.legend-main {
+  background: #1f5a43;
+}
+
+.legend-herb {
+  background: #b98228;
+}
+
+.legend-state {
+  background: #d8cab4;
+}
+
+.legend-line {
+  width: 34rpx;
+  height: 4rpx;
+  margin-right: 8rpx;
+  border-radius: 999rpx;
+  background: #3a7b5b;
+}
+
+.info-card {
+  position: fixed;
+  left: 28rpx;
+  right: 28rpx;
+  bottom: 72rpx;
+  z-index: 20;
+  max-height: 488rpx;
+  overflow-y: auto;
+  padding: 38rpx 28rpx 30rpx;
+  box-sizing: border-box;
+  border-radius: 34rpx;
+  background:
+    linear-gradient(90deg, rgba(128, 83, 38, 0.07), transparent 9%, transparent 91%, rgba(128, 83, 38, 0.07)),
+    linear-gradient(135deg, rgba(255, 252, 243, 0.985), rgba(244, 229, 202, 0.975));
+  border: 2rpx solid rgba(174, 135, 73, 0.38);
+  box-shadow:
+    0 18rpx 42rpx rgba(91, 61, 30, 0.20),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.75);
+}
+
+.info-changing {
+  animation: infoSwitch 0.48s ease-out;
+}
+
+.scroll-stick {
+  position: absolute;
+  left: 28rpx;
+  right: 28rpx;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #8b5a31, #c6944f, #8b5a31);
+  opacity: 0.72;
+}
+
+.stick-top {
+  top: 14rpx;
+}
+
+.stick-bottom {
+  bottom: 14rpx;
+}
+
+.info-head {
+  display: flex;
+  align-items: flex-start;
+}
+
+.info-art {
+  position: relative;
+  width: 146rpx;
+  height: 146rpx;
+  border-radius: 24rpx;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.74), transparent 30%),
+    linear-gradient(135deg, #f6e6c7, #e6cb9d);
+  border: 1rpx solid rgba(174, 135, 73, 0.34);
+  overflow: hidden;
+}
+
+.art-bg {
+  position: absolute;
+  left: 34rpx;
+  top: 28rpx;
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 50%;
+  background: rgba(255, 248, 224, 0.76);
+  border: 2rpx solid rgba(165, 122, 58, 0.22);
+}
+
+.art-leaf {
+  position: absolute;
+  width: 48rpx;
+  height: 22rpx;
+  border-radius: 100% 0 100% 0;
+  background: rgba(31, 90, 67, 0.36);
+}
+
+.leaf-one {
+  left: 30rpx;
+  top: 44rpx;
+  transform: rotate(-28deg);
+}
+
+.leaf-two {
+  right: 28rpx;
+  top: 58rpx;
+  transform: rotate(24deg);
+}
+
+.leaf-three {
+  left: 48rpx;
+  top: 80rpx;
+  transform: rotate(-8deg);
+}
+
+.art-seal {
+  position: absolute;
+  left: 0;
+  bottom: 14rpx;
+  width: 100%;
+  text-align: center;
+  color: #7c5b25;
+  font-size: 23rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.info-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.info-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.info-title {
+  color: #2f2b22;
+  font-size: 38rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.info-badge {
+  margin-left: 12rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  color: #1f5a43;
+  background: rgba(31, 90, 67, 0.12);
+  font-size: 20rpx;
+}
+
+.nature-text {
+  margin-top: 10rpx;
+  color: #8a6a36;
+  font-size: 23rpx;
+  line-height: 1.45;
+}
+
+.brief-text {
+  margin-top: 10rpx;
+  color: #5e5548;
+  font-size: 25rpx;
+  line-height: 1.62;
+}
+
+.info-section {
+  margin-top: 22rpx;
+}
+
+.section-title {
+  margin-bottom: 12rpx;
+  color: #2f2b22;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.info-tag {
+  padding: 9rpx 18rpx;
+  border-radius: 999rpx;
+  color: #1f5a43;
+  background: rgba(31, 90, 67, 0.10);
+  font-size: 23rpx;
+}
+
+.fit-tag {
+  color: #8a6a36;
+  background: rgba(139, 102, 56, 0.12);
+}
+
+.caution-text {
+  margin-top: 20rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  color: #8c4a36;
+  background: rgba(154, 62, 52, 0.09);
+  font-size: 23rpx;
+  line-height: 1.55;
+}
+
+@keyframes networkSwitch {
+  0% {
+    opacity: 0.36;
+    transform: scale(0.92) rotate(-1.5deg);
+  }
+
+  45% {
+    opacity: 0.80;
+    transform: scale(1.04) rotate(0.7deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes nodeIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.48);
+  }
+
+  58% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.16);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes edgeGrow {
+  0% {
+    opacity: 0;
+    width: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes labelPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.70);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.10);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    opacity: 0.74;
+    transform: scale(0.90);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes softBreath {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 0.54;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes infoSwitch {
+  0% {
+    opacity: 0.45;
+    transform: translateY(26rpx) scale(0.96);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-4rpx) scale(1.01);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stick-bottom {
+  display: none !important;
+}
+
+.herb-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 24rpx;
+}
+
+.art-seal {
+  position: absolute;
+  left: 14rpx;
+  right: 14rpx;
+  bottom: 24rpx;
+}
+
+.art-seal {
+  position: absolute;
+  left: 14rpx;
+  right: 14rpx;
+  bottom: 12rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  color: #7c5b25;
+  background: rgba(255, 250, 239, 0.86);
+  border: 1rpx solid rgba(165, 122, 58, 0.22);
+  font-size: 22rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+  box-shadow: 0 4rpx 10rpx rgba(91, 61, 30, 0.10);
+}
+
+.info-art .art-seal {
+  display: none !important;
+}

@@ -1,0 +1,105 @@
+<view class="page-container">
+  <view class="background-layers">
+    <view class="bg-paper"></view>
+    <view class="bg-book-pattern"></view>
+    <view class="bg-plants"></view>
+    <view class="bg-mountain"></view>
+    <view class="bg-crane"></view>
+  </view>
+
+  <view class="content-wrapper">
+    <view class="back-btn" bindtap="goHome">
+      <text class="back-icon">‹</text>
+      <text class="back-text">返回首页</text>
+    </view>
+
+    <view class="header-section">
+      <view class="title-wrapper">
+        <view class="title-decoration"></view>
+        <text class="main-title">本草图鉴</text>
+      </view>
+    </view>
+
+    <view class="search-section">
+      <view class="search-bar">
+        <text class="search-icon">🔍</text>
+        <input 
+          class="search-input" 
+          placeholder="搜索药材、食谱、功效等" 
+          value="{{searchText}}"
+          bindinput="onSearchInput"
+          confirm-type="search"
+          bindconfirm="onSearch"
+        />
+        <button class="search-btn" bindtap="onSearch">搜索</button>
+      </view>
+    </view>
+
+    <view class="content-section">
+      <view class="section-header">
+        <view class="section-decoration"></view>
+        <text class="section-title">药材瀑布流</text>
+        <view class="section-line"></view>
+      </view>
+      
+      <view class="waterfall-container">
+        <view class="waterfall-column" wx:for="{{columns}}" wx:key="index">
+          <view 
+            class="herb-card" 
+            wx:for="{{item}}" 
+            wx:for-item="herb" 
+            wx:key="id"
+            bindtap="onHerbTap"
+            data-herb="{{herb}}"
+          >
+            <view class="card-hole">
+              <view class="hole-inner"></view>
+              <view class="hole-rope"></view>
+            </view>
+            <view class="card-body">
+              <view class="card-pattern"></view>
+              <image class="herb-image" src="{{herb.image}}" mode="aspectFill" />
+              <view class="card-info">
+                <text class="herb-name">{{herb.name}}</text>
+                <text class="herb-pinyin">{{herb.pinyin}}</text>
+              </view>
+            </view>
+            <view class="card-tassel">
+              <view class="tassel-knot"></view>
+              <view class="tassel-thread"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="herb-detail-modal" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal-content" bindtap="stopPropagation">
+      <view class="modal-close" bindtap="closeModal">×</view>
+      <image class="modal-image" src="{{selectedHerb.image}}" mode="aspectFit" />
+      <view class="modal-info">
+        <view class="modal-title-row">
+          <text class="modal-name">{{selectedHerb.name}}</text>
+          <text class="modal-pinyin">{{selectedHerb.pinyin}}</text>
+        </view>
+        <view class="modal-property">
+          <text class="property-label">性味</text>
+          <text class="property-value">{{selectedHerb.nature}} · {{selectedHerb.flavor}}</text>
+        </view>
+        <view class="modal-property">
+          <text class="property-label">归经</text>
+          <text class="property-value">{{selectedHerb.meridian}}</text>
+        </view>
+        <view class="modal-property">
+          <text class="property-label">功效</text>
+          <text class="property-value">{{selectedHerb.effects}}</text>
+        </view>
+        <view class="modal-description">
+          <text class="description-label">简介</text>
+          <text class="description-text">{{selectedHerb.description}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

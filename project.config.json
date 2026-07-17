@@ -1,0 +1,136 @@
+{
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "backend",
+        "type": "folder"
+      },
+      {
+        "value": "venv",
+        "type": "folder"
+      },
+      {
+        "value": ".venv",
+        "type": "folder"
+      },
+      {
+        "value": "__pycache__",
+        "type": "folder"
+      },
+      {
+        "value": ".git",
+        "type": "folder"
+      },
+      {
+        "value": "node_modules",
+        "type": "folder"
+      },
+      {
+        "value": "*.zip",
+        "type": "file"
+      },
+      {
+        "value": "*.docx",
+        "type": "file"
+      },
+      {
+        "value": "*.pptx",
+        "type": "file"
+      },
+      {
+        "value": "*.psd",
+        "type": "file"
+      },
+      {
+        "value": "*.py",
+        "type": "file"
+      },
+      {
+        "value": "*.pyc",
+        "type": "file"
+      },
+      {
+        "value": "*.pkl",
+        "type": "file"
+      },
+      {
+        "value": "*.index",
+        "type": "file"
+      },
+      {
+        "value": "*.bin",
+        "type": "file"
+      },
+      {
+        "value": "*.onnx",
+        "type": "file"
+      },
+      {
+        "value": "*.pt",
+        "type": "file"
+      },
+      {
+        "value": "*.pth",
+        "type": "file"
+      },
+      {
+        "value": "cloudfunctions",
+        "type": "folder"
+      },
+      {
+        "value": ".bak",
+        "type": "suffix"
+      },
+      {
+        "value": ".zip",
+        "type": "suffix"
+      },
+      {
+        "value": ".py",
+        "type": "suffix"
+      },
+      {
+        "value": ".ps1",
+        "type": "suffix"
+      },
+      {
+        "value": ".log",
+        "type": "suffix"
+      },
+      {
+        "value": "miniprogram_npm",
+        "type": "folder"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": true,
+    "compileWorklet": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "appid": "wx19e6fef8d85f796e",
+  "editorSetting": {},
+  "libVersion": "3.16.1"
+}

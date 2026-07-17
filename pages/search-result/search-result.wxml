@@ -1,0 +1,444 @@
+<view class="page">
+
+<image
+  class="page-background"
+  src="/images/index/home-bg.jpg"
+  mode="aspectFill"
+></image>
+
+<view class="page-mask"></view>
+
+<!-- 顶部搜索框 -->
+<view class="search-panel">
+
+  <view class="search-bar">
+
+    <view class="search-icon-box">
+      <view class="search-icon-circle"></view>
+      <view class="search-icon-handle"></view>
+    </view>
+
+    <input
+      class="search-input"
+      value="{{inputValue}}"
+      placeholder="继续搜索药材、食谱、功效"
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="onSearchConfirm"
+    />
+
+    <view
+      class="search-button"
+      bindtap="onSearchTap"
+    >
+      查询
+    </view>
+
+  </view>
+
+</view>
+
+<scroll-view
+  class="content"
+  scroll-y="{{true}}"
+  enhanced="{{true}}"
+  show-scrollbar="{{false}}"
+>
+
+  <!-- 加载状态 -->
+  <view
+    wx:if="{{status === 'loading'}}"
+    class="loading-card"
+  >
+
+    <view class="loading-flower">
+      ✿
+    </view>
+
+    <view class="loading-title">
+      正在为你查阅食养资料
+    </view>
+
+    <view class="loading-query">
+      “{{query}}”
+    </view>
+
+    <view class="loading-dots">
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+    </view>
+
+    <view class="loading-tip">
+      AI 正在整理功效、适宜人群与注意事项
+    </view>
+
+  </view>
+
+  <!-- 错误状态 -->
+  <view
+    wx:elif="{{status === 'error'}}"
+    class="error-card"
+  >
+
+    <view class="error-symbol">
+      !
+    </view>
+
+    <view class="error-title">
+      查询没有成功
+    </view>
+
+    <view class="error-message">
+      {{errorMessage}}
+    </view>
+
+    <view
+      class="retry-button"
+      bindtap="retrySearch"
+    >
+      重新查询
+    </view>
+
+  </view>
+
+  <!-- 查询结果 -->
+  <block
+    wx:elif="{{status === 'success'}}"
+  >
+
+    <!-- 主结果 -->
+    <view class="hero-card">
+
+      <view class="hero-top">
+
+        <view class="ai-badge">
+          AI 食养解读
+        </view>
+
+        <view class="category-badge">
+          {{result.category}}
+        </view>
+
+      </view>
+
+      <view class="result-title">
+        {{result.title}}
+      </view>
+
+      <view class="result-summary">
+        {{result.summary}}
+      </view>
+
+      <view
+        wx:if="{{result.keywords.length}}"
+        class="keyword-list"
+      >
+
+        <block
+          wx:for="{{result.keywords}}"
+          wx:key="*this"
+        >
+          <view class="keyword-tag">
+            {{item}}
+          </view>
+        </block>
+
+      </view>
+
+    </view>
+
+    <!-- 主要功效 -->
+    <view
+      wx:if="{{result.benefits.length}}"
+      class="result-card"
+    >
+
+      <view class="card-header">
+
+        <view class="card-mark">
+          效
+        </view>
+
+        <view class="card-title">
+          主要食养作用
+        </view>
+
+        <view class="card-line"></view>
+
+      </view>
+
+      <view class="benefit-grid">
+
+        <block
+          wx:for="{{result.benefits}}"
+          wx:key="*this"
+        >
+
+          <view class="benefit-item">
+
+            <view class="benefit-dot">
+              ✦
+            </view>
+
+            <view class="benefit-text">
+              {{item}}
+            </view>
+
+          </view>
+
+        </block>
+
+      </view>
+
+    </view>
+
+    <!-- 适宜参考 -->
+    <view
+      wx:if="{{result.suitable.length}}"
+      class="result-card"
+    >
+
+      <view class="card-header">
+
+        <view class="card-mark">
+          宜
+        </view>
+
+        <view class="card-title">
+          适宜参考
+        </view>
+
+        <view class="card-line"></view>
+
+      </view>
+
+      <view class="suitable-list">
+
+        <block
+          wx:for="{{result.suitable}}"
+          wx:key="*this"
+        >
+
+          <view class="suitable-tag">
+            {{item}}
+          </view>
+
+        </block>
+
+      </view>
+
+    </view>
+
+    <!-- 所需食材 -->
+    <view
+      wx:if="{{result.ingredients.length}}"
+      class="result-card"
+    >
+
+      <view class="card-header">
+
+        <view class="card-mark">
+          材
+        </view>
+
+        <view class="card-title">
+          建议食材
+        </view>
+
+        <view class="card-line"></view>
+
+      </view>
+
+      <view class="ingredient-list">
+
+        <block
+          wx:for="{{result.ingredients}}"
+          wx:key="index"
+        >
+
+          <view class="ingredient-row">
+
+            <view class="ingredient-name">
+              {{item.name}}
+            </view>
+
+            <view
+              wx:if="{{item.amount}}"
+              class="ingredient-amount"
+            >
+              {{item.amount}}
+            </view>
+
+          </view>
+
+        </block>
+
+      </view>
+
+    </view>
+
+    <!-- 制作步骤 -->
+    <view
+      wx:if="{{result.steps.length}}"
+      class="result-card"
+    >
+
+      <view class="card-header">
+
+        <view class="card-mark">
+          方
+        </view>
+
+        <view class="card-title">
+          制作方法
+        </view>
+
+        <view class="card-line"></view>
+
+      </view>
+
+      <view class="step-list">
+
+        <block
+          wx:for="{{result.steps}}"
+          wx:for-index="stepIndex"
+          wx:key="index"
+        >
+
+          <view class="step-item">
+
+            <view class="step-number">
+              {{stepIndex + 1}}
+            </view>
+
+            <view class="step-text">
+              {{item}}
+            </view>
+
+          </view>
+
+        </block>
+
+      </view>
+
+    </view>
+
+    <!-- 推荐方案 -->
+    <view
+      wx:if="{{result.recommendations.length}}"
+      class="result-card"
+    >
+
+      <view class="card-header">
+
+        <view class="card-mark">
+          膳
+        </view>
+
+        <view class="card-title">
+          食养方案
+        </view>
+
+        <view class="card-line"></view>
+
+      </view>
+
+      <view class="recommendation-list">
+
+        <block
+          wx:for="{{result.recommendations}}"
+          wx:key="index"
+        >
+
+          <view class="recommendation-item">
+
+            <view class="recommendation-title">
+              {{item.title}}
+            </view>
+
+            <view
+              wx:if="{{item.description}}"
+              class="recommendation-description"
+            >
+              {{item.description}}
+            </view>
+
+          </view>
+
+        </block>
+
+      </view>
+
+    </view>
+
+    <!-- 注意事项 -->
+    <view
+      wx:if="{{result.cautions.length}}"
+      class="result-card caution-card"
+    >
+
+      <view class="card-header">
+
+        <view class="card-mark caution-mark">
+          慎
+        </view>
+
+        <view class="card-title caution-title">
+          注意事项
+        </view>
+
+        <view class="card-line caution-line"></view>
+
+      </view>
+
+      <view class="caution-list">
+
+        <block
+          wx:for="{{result.cautions}}"
+          wx:key="*this"
+        >
+
+          <view class="caution-item">
+
+            <view class="caution-dot"></view>
+
+            <view class="caution-text">
+              {{item}}
+            </view>
+
+          </view>
+
+        </block>
+
+      </view>
+
+    </view>
+
+    <!-- 医疗提示 -->
+    <view class="notice-card">
+
+      <view class="notice-title">
+        温馨提示
+      </view>
+
+      <view class="notice-text">
+        {{result.medicalNotice}}
+      </view>
+
+    </view>
+
+    <view
+      class="copy-button"
+      bindtap="copySummary"
+    >
+      复制查询结果
+    </view>
+
+  </block>
+
+  <view class="bottom-space"></view>
+
+</scroll-view>
+
+</view>

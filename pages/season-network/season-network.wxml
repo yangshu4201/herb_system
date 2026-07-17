@@ -1,0 +1,254 @@
+<view class="season-page">
+
+  <view class="paper-bg"></view>
+  <view class="paper-grain"></view>
+
+  <view class="ink-cloud cloud-one"></view>
+  <view class="ink-cloud cloud-two"></view>
+  <view class="ink-cloud cloud-three"></view>
+
+  <view class="mountain mountain-left"></view>
+  <view class="mountain mountain-right"></view>
+
+  <view class="bamboo bamboo-left">
+    <view class="bamboo-stem"></view>
+    <view class="bamboo-leaf leaf-a"></view>
+    <view class="bamboo-leaf leaf-b"></view>
+    <view class="bamboo-leaf leaf-c"></view>
+  </view>
+
+  <view class="bamboo bamboo-right">
+    <view class="bamboo-stem"></view>
+    <view class="bamboo-leaf leaf-a"></view>
+    <view class="bamboo-leaf leaf-b"></view>
+    <view class="bamboo-leaf leaf-c"></view>
+  </view>
+
+  <view class="custom-nav">
+
+    <view
+      class="nav-back"
+      bindtap="goBack"
+    >
+      ‹
+    </view>
+
+    <view class="nav-title-wrap">
+      <view class="nav-title-line"></view>
+      <view class="nav-title">
+        四时安养
+      </view>
+      <view class="nav-title-line"></view>
+    </view>
+
+  </view>
+
+  <view class="season-bar">
+
+    <view class="season-text">
+      {{seasonData.name}} · {{seasonData.theme}}
+    </view>
+
+    <view
+      class="season-switch"
+      bindtap="toggleSeasonPanel"
+    >
+      四季
+    </view>
+
+  </view>
+
+  <view
+    wx:if="{{showSeasonPanel}}"
+    class="season-panel"
+  >
+    <view
+      wx:for="{{seasonOptions}}"
+      wx:key="key"
+      class="season-chip {{seasonKey === item.key ? 'season-chip-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="changeSeason"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <view class="season-intro">
+    <view class="intro-seal">
+      令
+    </view>
+
+    <view class="intro-main">
+      <view class="intro-title">
+        {{seasonData.theme}}
+      </view>
+
+      <view class="intro-desc">
+        {{seasonData.desc}}
+      </view>
+    </view>
+  </view>
+
+  <view class="network-frame">
+
+    <view class="frame-corner corner-lt"></view>
+    <view class="frame-corner corner-rt"></view>
+    <view class="frame-corner corner-lb"></view>
+    <view class="frame-corner corner-rb"></view>
+
+    <view class="network-stage {{graphChanging ? 'network-switching' : ''}}">
+
+      <view
+        wx:for="{{displayEdges}}"
+        wx:key="id"
+        class="edge-line {{item.weak ? 'edge-weak' : ''}}"
+        style="left: {{item.left}}%; top: {{item.top}}%; width: {{item.width}}%; transform: rotate({{item.angle}}deg);"
+      ></view>
+
+      <view
+        wx:for="{{displayEdges}}"
+        wx:key="id"
+        class="edge-label {{item.weak ? 'label-weak' : ''}}"
+        style="left: {{item.labelLeft}}%; top: {{item.labelTop}}%;"
+      >
+        {{item.label}}
+      </view>
+
+      <view
+        wx:for="{{displayNodes}}"
+        wx:key="id"
+        class="node node-{{item.role}} node-{{item.category}} color-{{item.color}} {{selectedId === item.id ? 'node-selected' : ''}}"
+        style="left: {{item.x}}%; top: {{item.y}}%;"
+        data-id="{{item.id}}"
+        bindtap="selectNode"
+      >
+        <view class="node-ripple"></view>
+        <view class="node-ring"></view>
+
+        <view class="node-core">
+          <view class="node-name">
+            {{item.name}}
+          </view>
+        </view>
+
+        <view
+          wx:if="{{item.badge}}"
+          class="node-badge"
+        >
+          {{item.badge}}
+        </view>
+      </view>
+
+    </view>
+
+  </view>
+
+  <view class="legend-bar">
+    <view class="legend-item">
+      <view class="legend-dot legend-main"></view>
+      <view>主节点</view>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot legend-herb"></view>
+      <view>食材</view>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot legend-state"></view>
+      <view>体感</view>
+    </view>
+    <view class="legend-item">
+      <view class="legend-line"></view>
+      <view>适配关系</view>
+    </view>
+  </view>
+
+  <view class="info-card {{graphChanging ? 'info-changing' : ''}}">
+
+    <view class="scroll-stick stick-top"></view>
+
+    <view class="info-head">
+
+      <view class="info-art">
+
+<image
+  wx:if="{{selectedNode.image}}"
+  class="herb-img"
+  src="{{selectedNode.image}}"
+  mode="aspectFill"
+  binderror="onHerbImageError"
+></image>
+
+<block wx:else>
+  <view class="art-bg"></view>
+  <view class="art-leaf leaf-one"></view>
+  <view class="art-leaf leaf-two"></view>
+  <view class="art-leaf leaf-three"></view>
+</block>
+
+<view class="art-seal">
+  {{selectedNode.name}}
+</view>
+
+</view>
+
+      <view class="info-main">
+        <view class="info-title-row">
+          <view class="info-title">
+            {{selectedNode.name}}
+          </view>
+
+          <view class="info-badge">
+            {{selectedNode.badge}}
+          </view>
+        </view>
+
+        <view class="nature-text">
+          {{selectedNode.nature}}
+        </view>
+
+        <view class="brief-text">
+          {{selectedNode.brief}}
+        </view>
+      </view>
+
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">
+        功效
+      </view>
+
+      <view class="tag-wrap">
+        <view
+          wx:for="{{selectedNode.effects}}"
+          wx:key="*this"
+          class="info-tag"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">
+        适宜体感
+      </view>
+
+      <view class="tag-wrap">
+        <view
+          wx:for="{{selectedNode.fits}}"
+          wx:key="*this"
+          class="info-tag fit-tag"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="caution-text">
+      {{selectedNode.cautions}}
+    </view>
+
+  </view>
+
+</view>

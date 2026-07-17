@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "AI 食养查询",
+  "navigationBarBackgroundColor": "#f5eddf",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f5eddf",
+  "enablePullDownRefresh": false
+}

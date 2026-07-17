@@ -1,0 +1,477 @@
+<view class="page">
+
+<image
+  class="page-background"
+  src="/images/index/home-bg.jpg"
+  mode="aspectFill"
+  fade-in="{{false}}"
+></image>
+
+<view class="page-background-mask"></view>
+
+<view class="hero">
+
+  <view class="brand-wrap">
+
+    <view class="brand-title">
+      膳安录
+    </view>
+
+    <!-- 原“今日宜养生”位置改为天气 -->
+    <view
+      class="weather-line"
+      bindtap="refreshDailyContent"
+    >
+
+      <text class="weather-text">
+        {{isLoading ? '天气更新中…' : weatherDisplay}}
+      </text>
+
+    </view>
+
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+
+    <view class="search-left">
+
+      <view class="search-icon-box">
+        <view class="search-icon-circle"></view>
+        <view class="search-icon-handle"></view>
+      </view>
+
+      <input
+        class="search-input"
+        value="{{searchKeyword}}"
+        placeholder="搜索药材、食谱、功效等"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+
+    </view>
+
+    <view
+      class="search-button"
+      bindtap="onSearchTap"
+    >
+      搜索
+    </view>
+
+    </view>
+
+</view>
+
+<!-- 首页滚动区域 -->
+<scroll-view
+  class="content"
+  scroll-y="{{true}}"
+  show-scrollbar="{{false}}"
+  enhanced="{{true}}"
+>
+
+  <!-- 今日推荐 -->
+  <view class="section-card recommend-card">
+
+    <swiper
+      class="recommend-swiper"
+      indicator-dots="{{bannerList.length > 1}}"
+      indicator-color="rgba(255,255,255,0.42)"
+      indicator-active-color="#e5c678"
+      autoplay="{{bannerList.length > 1}}"
+      interval="3500"
+      duration="500"
+      circular="{{bannerList.length > 1}}"
+    >
+
+      <block
+        wx:for="{{bannerList}}"
+        wx:for-item="banner"
+        wx:for-index="bannerIndex"
+        wx:key="id"
+      >
+
+        <swiper-item>
+
+          <view
+            class="banner-item"
+            data-id="{{banner.id}}"
+            bindtap="showRecipeDetail"
+          >
+
+            <image
+              wx:if="{{banner.image}}"
+              class="banner-image"
+              src="{{banner.image}}"
+              mode="aspectFill"
+              fade-in="{{false}}"
+              data-index="{{bannerIndex}}"
+              binderror="onBannerImageError"
+              bindload="onBannerImageLoad"
+            ></image>
+
+            <!-- 推荐食谱图片未完成时的占位 -->
+            <view
+              wx:else
+              class="banner-image banner-placeholder"
+            >
+
+              <view class="banner-placeholder-inner">
+
+                <view class="banner-placeholder-title">
+                  {{banner.title}}
+                </view>
+
+                <view class="banner-placeholder-text">
+                  食谱图片制作中
+                </view>
+
+              </view>
+
+            </view>
+
+            <view class="banner-mask"></view>
+
+            <view class="banner-content">
+
+              <view class="banner-tag">
+                <view class="banner-tag-icon">✿</view>
+
+                <view class="banner-tag-text">
+                  今日推荐
+                </view>
+              </view>
+
+              <view class="banner-title">
+                {{banner.title}}
+              </view>
+
+              <view class="banner-desc">
+                {{banner.desc}}
+              </view>
+
+              <view class="banner-tags">
+
+                <block
+                  wx:for="{{banner.tags}}"
+                  wx:for-item="tag"
+                  wx:key="*this"
+                >
+
+                <view class="mini-tag">
+                  <view class="mini-tag-text">
+                    {{tag}}
+                  </view>
+                </view>
+
+                </block>
+
+              </view>
+
+            </view>
+
+          </view>
+
+        </swiper-item>
+
+      </block>
+
+    </swiper>
+
+  </view>
+
+  <!-- 我的体质状态 -->
+  <view class="section-card status-card">
+
+    <view class="aligned-header">
+
+      <view class="aligned-header-left">
+
+        <view class="aligned-header-icon">
+          ✿
+        </view>
+
+        <view class="aligned-header-title">
+          我的体质状态
+        </view>
+
+        <view class="aligned-header-line"></view>
+
+      </view>
+
+      <view
+        class="aligned-header-action"
+        bindtap="goProfile"
+      >
+
+      <view class="aligned-header-action-text">
+        {{profileCompleted ? '修改档案' : '去完善'}}
+      </view>
+
+        <view class="aligned-header-arrow">
+          ›
+        </view>
+
+      </view>
+
+      </view>
+
+    <view class="status-grid">
+
+      <block
+        wx:for="{{statusList}}"
+        wx:for-item="status"
+        wx:key="key"
+      >
+
+        <view class="status-item">
+
+          <view class="status-label">
+            {{status.label}}
+          </view>
+
+          <view class="status-value">
+            {{status.value}}
+          </view>
+
+        </view>
+
+      </block>
+
+    </view>
+
+  </view>
+
+  <!-- 食养记录与本草图鉴 -->
+  <view class="feature-row">
+
+    <!-- 食养记录 -->
+    <view
+      class="feature-card feature-record"
+      bindtap="goRecord"
+    >
+
+      <image
+        class="feature-image"
+        src="/images/food-record.jpg"
+        mode="aspectFill"
+        fade-in="{{false}}"
+      ></image>
+
+      <view class="feature-mask"></view>
+
+      <view class="feature-content">
+
+        <view class="feature-title">
+          食养记录
+        </view>
+
+        <view class="feature-desc">
+          记录每日食养点滴
+        </view>
+
+        <view class="feature-arrow">
+          ›
+        </view>
+
+      </view>
+
+    </view>
+
+    <!-- 本草图鉴 -->
+    <view
+      class="feature-card feature-herb"
+      bindtap="goHerbBook"
+    >
+
+      <image
+        class="feature-image"
+        src="/images/herb-book.jpg"
+        mode="aspectFill"
+        fade-in="{{false}}"
+      ></image>
+
+      <view class="feature-mask"></view>
+
+      <view class="feature-content">
+
+        <view class="feature-title">
+          本草图鉴
+        </view>
+
+        <view class="feature-desc">
+          探索本草知识宝库
+        </view>
+
+        <view class="feature-arrow">
+          ›
+        </view>
+
+      </view>
+
+    </view>
+
+  </view>
+
+  <!-- 四时安养 -->
+  <view class="section-card season-section">
+
+    <view class="aligned-header">
+
+      <view class="aligned-header-left">
+
+        <view class="aligned-header-icon">
+          ✿
+        </view>
+
+        <view class="aligned-header-title">
+          四时安养
+        </view>
+
+        <view class="aligned-header-line"></view>
+
+      </view>
+
+      <view
+        class="aligned-header-action"
+        bindtap="showAllSeasons"
+      >
+
+        <view class="aligned-header-action-text">
+          查看全部
+        </view>
+
+        <view class="aligned-header-arrow">
+          ›
+        </view>
+
+      </view>
+
+    </view>
+
+    <view class="season-grid">
+
+      <block
+        wx:for="{{seasonList}}"
+        wx:for-item="season"
+        wx:for-index="seasonIndex"
+        wx:key="id"
+      >
+
+        <view
+          class="season-card season-{{season.key}} {{seasonIndex === seasonList.length - 1 ? 'season-last' : ''}}"
+          data-season="{{season.key}}"
+          bindtap="openSeason"
+        >
+
+          <image
+            class="season-image"
+            src="{{season.image}}"
+            mode="aspectFill"
+            fade-in="{{false}}"
+          ></image>
+
+          <view class="season-mask"></view>
+
+          <view class="season-content">
+
+            <view class="season-heading">
+
+              <text class="season-name">
+                {{season.name}}
+              </text>
+
+              <text class="season-sub">
+                {{season.sub}}
+              </text>
+
+            </view>
+
+            <view class="season-desc">
+
+              <text class="season-desc-line">
+                {{season.descLine1}}
+              </text>
+
+              <text class="season-desc-line">
+                {{season.descLine2}}
+              </text>
+
+            </view>
+
+          </view>
+
+        </view>
+
+      </block>
+
+    </view>
+
+  </view>
+
+  <!-- 今日食养小贴士 -->
+  <view class="section-card tip-card">
+
+    <view class="aligned-header">
+
+      <view class="aligned-header-left">
+
+        <view class="aligned-header-icon">
+          ✿
+        </view>
+
+        <view class="aligned-header-title">
+          今日食养小贴士
+        </view>
+
+        <view class="aligned-header-line"></view>
+
+      </view>
+
+      <view
+        class="aligned-header-action"
+        bindtap="refreshTip"
+      >
+
+        <view class="aligned-header-action-text">
+          换一换
+        </view>
+
+        <view class="aligned-header-refresh">
+          ⟳
+        </view>
+
+      </view>
+
+      </view>
+
+    <view
+      wx:if="{{currentTip}}"
+      class="tip-body"
+    >
+
+      <view class="tip-text-wrap">
+
+        <view class="tip-text">
+          {{currentTip.content}}
+        </view>
+
+        <!-- source中已经带有书名号 -->
+        <view class="tip-source">
+          ——{{currentTip.source}}
+        </view>
+
+      </view>
+
+
+    </view>
+
+  </view>
+
+  <view class="bottom-space"></view>
+
+</scroll-view>
+
+</view>

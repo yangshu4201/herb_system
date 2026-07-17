@@ -1,0 +1,436 @@
+<view class="mine-page">
+
+<view class="paper-bg"></view>
+
+<view class="ink-mountain mountain-one"></view>
+<view class="ink-mountain mountain-two"></view>
+<view class="ink-mountain mountain-three"></view>
+
+<view class="cloud cloud-one"></view>
+<view class="cloud cloud-two"></view>
+
+<view class="bamboo-wrap">
+  <view class="bamboo-stem"></view>
+  <view class="bamboo-leaf leaf-1"></view>
+  <view class="bamboo-leaf leaf-2"></view>
+  <view class="bamboo-leaf leaf-3"></view>
+</view>
+
+<scroll-view
+  class="mine-scroll"
+  scroll-y="{{true}}"
+  show-scrollbar="{{false}}"
+>
+
+  <view class="page-head">
+    <view class="title-side-line"></view>
+    <view class="page-title">
+      我的
+    </view>
+    <view class="title-side-line"></view>
+  </view>
+
+  <view class="profile-scroll-card">
+
+    <view class="scroll-stick stick-left"></view>
+    <view class="scroll-stick stick-right"></view>
+
+    <view class="seal-corner">
+      膳
+    </view>
+
+    <button
+      class="avatar-btn"
+      open-type="chooseAvatar"
+      bindchooseavatar="onChooseAvatarQuick"
+    >
+      <image
+        wx:if="{{userInfo.avatarUrl}}"
+        class="avatar-img"
+        src="{{userInfo.avatarUrl}}"
+        mode="aspectFill"
+      ></image>
+
+      <view
+        wx:else
+        class="avatar-default"
+      >
+        <view class="avatar-word">
+          膳
+        </view>
+        <view class="avatar-moon"></view>
+        <view class="avatar-cloud avatar-cloud-a"></view>
+        <view class="avatar-cloud avatar-cloud-b"></view>
+      </view>
+    </button>
+
+    <view class="profile-info">
+
+      <view
+        class="name-row"
+        bindtap="openUserInfoSetting"
+      >
+        <view class="user-name">
+          {{userInfo.nickName}}
+        </view>
+
+        <view class="name-edit">
+          编辑
+        </view>
+      </view>
+
+      <view class="profile-state {{profileCompleted ? 'state-done' : 'state-wait'}}">
+        {{profileCompleted ? '体质档案已完善' : '体质档案待完善'}}
+      </view>
+
+    </view>
+
+    <view
+      class="profile-btn-fixed"
+      bindtap="goProfile"
+    >
+      {{profileCompleted ? '查看档案' : '完善档案'}}
+    </view>
+
+  </view>
+
+  <view class="data-plate">
+
+    <view class="plate-item">
+      <view class="plate-mark green-mark">
+        体
+      </view>
+      <view class="plate-value">
+        {{constitutionText}}
+      </view>
+      <view class="plate-label">
+        当前体质
+      </view>
+    </view>
+
+    <view class="plate-divider"></view>
+
+    <view class="plate-item">
+      <view class="plate-mark brown-mark">
+        状
+      </view>
+      <view class="plate-value">
+        {{symptomText}}
+      </view>
+      <view class="plate-label">
+        近期状态
+      </view>
+    </view>
+
+    <view class="plate-divider"></view>
+
+    <view class="plate-item">
+      <view class="plate-mark gold-mark">
+        记
+      </view>
+      <view class="plate-value number">
+        {{recordCount}}
+      </view>
+      <view class="plate-label">
+        食养记录
+      </view>
+    </view>
+
+  </view>
+
+  <view class="section-card">
+
+    <view class="section-title-row">
+      <view class="section-deco"></view>
+      <view class="section-title">
+        常用功能
+      </view>
+      <view class="section-deco"></view>
+    </view>
+
+    <view class="function-grid">
+
+      <view
+        class="function-item"
+        bindtap="goProfile"
+      >
+        <view class="ancient-icon paper-icon">
+          <view class="paper-main"></view>
+          <view class="paper-line line-a"></view>
+          <view class="paper-line line-b"></view>
+          <view class="paper-red-seal"></view>
+        </view>
+        <view class="function-name">
+          体质档案
+        </view>
+      </view>
+
+      <view
+        class="function-item"
+        bindtap="goRecord"
+      >
+        <view class="ancient-icon book-icon">
+          <view class="book-cover"></view>
+          <view class="book-page-line"></view>
+          <view class="book-tie"></view>
+        </view>
+        <view class="function-name">
+          食养记录
+        </view>
+      </view>
+
+      <view
+        class="function-item"
+        bindtap="goAudit"
+      >
+        <view class="ancient-icon audit-icon">
+          <view class="audit-scroll"></view>
+          <view class="audit-lens"></view>
+          <view class="audit-handle"></view>
+        </view>
+        <view class="function-name">
+          药方审查
+        </view>
+      </view>
+
+      <view
+        class="function-item"
+        bindtap="goRecommend"
+      >
+        <view class="ancient-icon bowl-icon">
+          <view class="bowl-steam steam-a"></view>
+          <view class="bowl-steam steam-b"></view>
+          <view class="bowl-body"></view>
+        </view>
+        <view class="function-name">
+          膳食推荐
+        </view>
+      </view>
+
+      <view
+        class="function-item"
+        bindtap="goHerbBook"
+      >
+        <view class="ancient-icon herb-icon">
+          <view class="herb-book"></view>
+          <view class="herb-leaf leaf-left"></view>
+          <view class="herb-leaf leaf-right"></view>
+        </view>
+        <view class="function-name">
+          本草图鉴
+        </view>
+      </view>
+
+    </view>
+
+  </view>
+
+  <view class="section-card service-card">
+
+    <view class="section-title-row">
+      <view class="section-deco"></view>
+      <view class="section-title">
+        更多服务
+      </view>
+      <view class="section-deco"></view>
+    </view>
+
+    <view
+      class="service-item"
+      bindtap="openSetting"
+    >
+      <view class="service-left">
+        <view class="service-seal">
+          设
+        </view>
+        <view class="service-text">
+          设置
+        </view>
+      </view>
+      <view class="service-arrow">
+        ›
+      </view>
+    </view>
+
+    <button
+      class="service-item service-button"
+      open-type="feedback"
+    >
+      <view class="service-left">
+        <view class="service-seal">
+          书
+        </view>
+        <view class="service-text">
+          意见反馈
+        </view>
+      </view>
+      <view class="service-arrow">
+        ›
+      </view>
+    </button>
+
+    <view
+      class="service-item"
+      bindtap="openAbout"
+    >
+      <view class="service-left">
+        <view class="service-seal">
+          问
+        </view>
+        <view class="service-text">
+          关于我们
+        </view>
+      </view>
+      <view class="service-arrow">
+        ›
+      </view>
+    </view>
+
+    <view
+      class="service-item no-border"
+      bindtap="openHelp"
+    >
+      <view class="service-left">
+        <view class="service-seal">
+          助
+        </view>
+        <view class="service-text">
+          帮助中心
+        </view>
+      </view>
+      <view class="service-arrow">
+        ›
+      </view>
+    </view>
+
+  </view>
+
+  <view class="bottom-space"></view>
+
+</scroll-view>
+
+<view
+  wx:if="{{showSettingPanel}}"
+  class="setting-mask"
+  catchtap="closeSettingPanel"
+></view>
+
+<view
+  wx:if="{{showSettingPanel}}"
+  class="setting-panel"
+>
+
+  <view class="setting-top">
+    <view class="setting-title">
+      设置
+    </view>
+    <view
+      class="setting-close"
+      bindtap="closeSettingPanel"
+    >
+      ×
+    </view>
+  </view>
+
+  <view class="setting-block">
+
+    <view class="setting-block-title">
+      个人信息
+    </view>
+
+    <view class="setting-user-row">
+
+      <button
+        class="setting-avatar-btn"
+        open-type="chooseAvatar"
+        bindchooseavatar="onChooseAvatar"
+      >
+        <image
+          wx:if="{{userInfoDraft.avatarUrl}}"
+          class="setting-avatar-img"
+          src="{{userInfoDraft.avatarUrl}}"
+          mode="aspectFill"
+        ></image>
+
+        <view
+          wx:else
+          class="setting-avatar-default"
+        >
+          膳
+        </view>
+      </button>
+
+      <view class="setting-user-main">
+
+        <view class="setting-label">
+          昵称
+        </view>
+
+        <input
+          class="nickname-input"
+          type="nickname"
+          value="{{userInfoDraft.nickName}}"
+          placeholder="请输入昵称"
+          placeholder-class="nickname-placeholder"
+          bindinput="onNicknameInput"
+        />
+
+      </view>
+
+    </view>
+
+  </view>
+
+  <view class="setting-block">
+
+    <view class="setting-block-title">
+      位置信息
+    </view>
+
+    <view class="location-row">
+
+      <view class="location-info">
+        <view class="location-desc">
+          {{locationAuthorized ? '系统定位权限已开启，可用于天气和食养推荐' : '系统定位权限未开启，可进入权限管理进行设置'}}
+        </view>
+
+        <view
+          wx:if="{{locationInfo && locationAuthorized}}"
+          class="location-time"
+        >
+          最近更新：{{locationInfo.updateTime}}
+        </view>
+      </view>
+
+      <view
+        class="location-manage-only"
+        bindtap="openSystemLocationSetting"
+      >
+        权限管理
+      </view>
+
+    </view>
+
+  </view>
+
+  <view class="setting-actions">
+
+    <view
+      class="cancel-btn"
+      bindtap="closeSettingPanel"
+    >
+      取消
+    </view>
+
+    <view
+      class="save-btn"
+      bindtap="savePersonalSetting"
+    >
+      保存
+    </view>
+
+  </view>
+
+</view>
+
+</view>

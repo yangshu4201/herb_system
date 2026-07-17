@@ -1,0 +1,1772 @@
+page {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  color: #3f4b42;
+  background: #f5eddf;
+
+  font-family:
+    "Songti SC",
+    "STSong",
+    "SimSun",
+    serif;
+}
+
+view,
+text,
+input,
+image,
+scroll-view,
+swiper,
+swiper-item {
+  box-sizing: border-box;
+}
+
+.page {
+  position: relative;
+
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: #f5eddf;
+}
+
+/* ========================================
+   页面背景
+   ======================================== */
+
+.page-background {
+  position: absolute;
+  z-index: 0;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.page-background-mask {
+  position: absolute;
+  z-index: 1;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  background:
+    linear-gradient(
+      rgba(248, 241, 229, 0.5),
+      rgba(248, 241, 229, 0.68)
+    );
+
+  pointer-events: none;
+}
+
+.hero,
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ========================================
+   顶部品牌区域
+   ======================================== */
+
+.hero {
+  flex-shrink: 0;
+
+  padding:
+    calc(env(safe-area-inset-top) + 55rpx)
+    28rpx
+    18rpx;
+}
+
+.brand-wrap {
+  min-height: 100rpx;
+}
+
+/*
+ * 膳安录使用行书。
+ * 不再使用普通楷体。
+ */
+.brand-title {
+  margin-top: 15rpx;
+
+  font-family:
+    "STXingkai",
+    "Xingkai SC",
+    "华文行楷",
+    "FZShuTi",
+    "方正舒体",
+    "STKaiti",
+    "KaiTi",
+    cursive;
+
+  font-size: 75rpx;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 3rpx;
+
+  color: #174f3a;
+
+  text-shadow:
+    0 2rpx 2rpx
+    rgba(42, 70, 52, 0.12);
+}
+
+/* 原“今日宜养生”位置显示天气 */
+
+.weather-line {
+  display: flex;
+  align-items: center;
+
+  min-height: 20rpx;
+  margin-top: -25rpx;
+
+  color: #526d5a;
+
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+}
+
+.weather-icon {
+  flex-shrink: 0;
+
+  margin-right: 5rpx;
+
+  font-size: 20rpx;
+  line-height: 1;
+
+  color: #b88a39;
+}
+
+.weather-text {
+  overflow: hidden;
+
+  font-size: 23rpx;
+  line-height: 1.4;
+  letter-spacing: 2rpx;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========================================
+   搜索框
+   ======================================== */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 74rpx;
+
+  padding:
+    7rpx
+    8rpx
+    7rpx
+    21rpx;
+
+  margin-top: 19rpx;
+
+  background:
+    rgba(
+      255,
+      252,
+      246,
+      0.94
+    );
+
+  border:
+    1rpx solid
+    rgba(
+      188,
+      161,
+      119,
+      0.5
+    );
+
+  border-radius: 42rpx;
+
+  box-shadow:
+    0 5rpx 16rpx
+    rgba(
+      101,
+      77,
+      44,
+      0.06
+    );
+}
+
+.search-left {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 60rpx;
+  align-items: center;
+}
+
+/*
+ * 放大搜索符号，并让它与输入文字居中对齐。
+ */
+ .search-left {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 60rpx;
+  align-items: center;
+}
+
+.search-icon-box {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 32rpx;
+  height: 32rpx;
+
+  margin-right: 13rpx;
+}
+
+.search-icon-circle {
+  position: absolute;
+
+  top: 2rpx;
+  left: 2rpx;
+
+  width: 18rpx;
+  height: 18rpx;
+
+  border: 3rpx solid #a48d6d;
+  border-radius: 50%;
+}
+
+.search-icon-handle {
+  position: absolute;
+
+  top: 21rpx;
+  left: 20rpx;
+
+  width: 11rpx;
+  height: 3rpx;
+
+  background: #a48d6d;
+  border-radius: 3rpx;
+
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 58rpx;
+
+  padding: 0;
+
+  font-size: 23rpx;
+  line-height: 58rpx;
+
+  color: #59625b;
+}
+
+/* ========================================
+   主体滚动区域
+   ======================================== */
+
+.content {
+  flex: 1;
+  height: 0;
+
+  padding:
+    0
+    20rpx
+    24rpx;
+}
+
+/* 通用卡片 */
+
+.section-card {
+  margin-bottom: 18rpx;
+  overflow: hidden;
+
+  background:
+    rgba(
+      255,
+      251,
+      244,
+      0.9
+    );
+
+  border:
+    1rpx solid
+    rgba(
+      202,
+      180,
+      145,
+      0.48
+    );
+
+  border-radius: 22rpx;
+
+  box-shadow:
+    0 6rpx 19rpx
+    rgba(
+      99,
+      77,
+      45,
+      0.055
+    );
+}
+
+/* ========================================
+   通用栏目标题
+   ======================================== */
+
+   .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    height: 56rpx;
+    padding: 16rpx 20rpx 8rpx;
+  }
+  
+  .section-title-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+  }
+  
+  .section-icon {
+    flex-shrink: 0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 24rpx;
+    height: 24rpx;
+    margin-right: 8rpx;
+  
+    font-size: 20rpx;
+    line-height: 24rpx;
+    color: #b88a39;
+  }
+  
+  .section-title {
+    flex-shrink: 0;
+  
+    display: flex;
+    align-items: center;
+  
+    height: 32rpx;
+  
+    font-family:
+      "STKaiti",
+      "Kaiti SC",
+      "KaiTi",
+      serif;
+    font-size: 29rpx;
+    line-height: 32rpx;
+    letter-spacing: 2rpx;
+    color: #224e39;
+  }
+  
+  .section-line {
+    flex-shrink: 0;
+  
+    width: 38rpx;
+    height: 2rpx;
+    margin-left: 12rpx;
+  
+    background: #b49b75;
+    border-radius: 2rpx;
+  }
+  
+  .section-more {
+    flex-shrink: 0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  
+    height: 32rpx;
+  
+    font-size: 21rpx;
+    line-height: 32rpx;
+    color: #a38762;
+  }
+  
+  .more-arrow {
+    margin-left: 4rpx;
+  
+    font-size: 24rpx;
+    line-height: 1;
+    transform: translateY(-1rpx);
+  }
+
+/* ========================================
+   今日推荐
+   ======================================== */
+
+.recommend-card {
+  padding: 0;
+}
+
+.recommend-swiper {
+  width: 100%;
+  height: 305rpx;
+}
+
+.banner-item {
+  position: relative;
+
+  width: 100%;
+  height: 305rpx;
+
+  overflow: hidden;
+
+  background: #24513d;
+}
+
+.banner-image {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 72%;
+  height: 100%;
+}
+
+.banner-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 68% 35%,
+      rgba(
+        255,
+        252,
+        241,
+        0.96
+      ),
+      rgba(
+        226,
+        221,
+        201,
+        0.93
+      )
+    );
+}
+
+.banner-placeholder-inner {
+  width: 72%;
+
+  padding:
+    18rpx
+    14rpx;
+
+  border:
+    1rpx solid
+    rgba(
+      133,
+      111,
+      76,
+      0.17
+    );
+
+  border-radius: 15rpx;
+
+  background:
+    rgba(
+      250,
+      244,
+      230,
+      0.9
+    );
+
+  text-align: center;
+}
+
+.banner-placeholder-title {
+  color: #4b6c5b;
+
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+
+  font-size: 25rpx;
+  line-height: 1.4;
+}
+
+.banner-placeholder-text {
+  margin-top: 8rpx;
+
+  color: #a09481;
+  font-size: 15rpx;
+}
+
+.banner-mask {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      #20513b 0%,
+      rgba(
+        32,
+        81,
+        59,
+        0.98
+      ) 34%,
+      rgba(
+        32,
+        81,
+        59,
+        0.73
+      ) 56%,
+      rgba(
+        32,
+        81,
+        59,
+        0.1
+      ) 87%,
+      rgba(
+        32,
+        81,
+        59,
+        0
+      ) 100%
+    );
+}
+
+/*
+ * 减少推荐区域顶部留白。
+ */
+ .banner-content {
+  position: relative;
+  z-index: 2;
+
+  width: 59%;
+  height: 100%;
+
+  padding: 22rpx 12rpx 18rpx 24rpx;
+}
+
+/*
+ * 缩小“今日推荐”外围椭圆。
+ */
+ .banner-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 34rpx;
+  padding: 0 12rpx;
+
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+  font-size: 20rpx;
+  line-height: 1;
+  letter-spacing: 1rpx;
+
+  color: #dfc17a;
+  border: 1rpx solid rgba(225, 193, 111, 0.72);
+  border-radius: 18rpx;
+  box-sizing: border-box;
+}
+
+.banner-tag-icon {
+  margin-right: 5rpx;
+  font-size: 50rpx;
+  line-height: 1;
+}
+
+.banner-title {
+  margin-top: 14rpx;
+
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+  font-size: 32rpx;
+  line-height: 1.3;
+  letter-spacing: 2rpx;
+  color: #fff8ec;
+}
+
+.banner-desc {
+  display: -webkit-box;
+  overflow: hidden;
+
+  margin-top: 12rpx;
+
+  font-size: 19rpx;
+  line-height: 1.55;
+  color: rgba(248, 241, 227, 0.92);
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.banner-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  margin-top: 16rpx;
+}
+
+/*
+ * 缩小功效标签外围椭圆。
+ */
+ .mini-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 30rpx;
+  padding: 0 10rpx;
+  margin-right: 8rpx;
+  margin-bottom: 6rpx;
+
+  font-size: 20rpx;
+  line-height: 1;
+  color: #efe3cf;
+
+  border: 1rpx solid rgba(225, 208, 177, 0.55);
+  border-radius: 15rpx;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   我的体质状态
+   ======================================== */
+
+.status-card {
+  padding-bottom: 16rpx;
+}
+
+/*
+ * 固定四列，防止体质状态卡片错位。
+ */
+.status-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 10rpx;
+
+  padding:
+    8rpx
+    15rpx
+    1rpx;
+}
+
+.status-item {
+  display: flex;
+  min-width: 0;
+  min-height: 91rpx;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    10rpx
+    4rpx;
+
+  margin: 0;
+
+  text-align: center;
+
+  background:
+    rgba(
+      249,
+      244,
+      234,
+      0.94
+    );
+
+  border:
+    1rpx solid
+    rgba(
+      220,
+      204,
+      178,
+      0.7
+    );
+
+  border-radius: 14rpx;
+}
+
+.status-label {
+  width: 100%;
+
+  margin-bottom: 8rpx;
+
+  overflow: hidden;
+
+  font-size: 17rpx;
+  line-height: 1.2;
+
+  color: #8c806f;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * 缩小状态值外围椭圆。
+ */
+ .status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10rpx;
+
+  padding: 10rpx 15rpx 4rpx;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  height: 92rpx;
+  padding: 10rpx 6rpx;
+
+  text-align: center;
+
+  background: rgba(249, 244, 234, 0.94);
+  border: 1rpx solid rgba(220, 204, 178, 0.72);
+  border-radius: 14rpx;
+}
+
+.status-label {
+  margin-bottom: 8rpx;
+
+  font-size: 18rpx;
+  line-height: 1.2;
+  color: #8c806f;
+}
+
+.status-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 28rpx;
+  padding: 0 10rpx;
+
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+  font-size: 16rpx;
+  line-height: 1;
+  color: #40694c;
+
+  background: #edf2e8;
+  border-radius: 14rpx;
+}
+
+/* ========================================
+   食养记录与本草图鉴
+   ======================================== */
+
+.feature-row {
+  display: flex;
+
+  margin-bottom: 18rpx;
+}
+
+.feature-card {
+  position: relative;
+
+  flex: 1;
+  min-width: 0;
+  height: 176rpx;
+
+  overflow: hidden;
+
+  background:
+    rgba(
+      249,
+      243,
+      233,
+      0.92
+    );
+
+  border:
+    1rpx solid
+    rgba(
+      204,
+      181,
+      143,
+      0.5
+    );
+
+  border-radius: 21rpx;
+
+  box-shadow:
+    0 6rpx 18rpx
+    rgba(
+      100,
+      77,
+      44,
+      0.055
+    );
+}
+
+.feature-record {
+  margin-right: 12rpx;
+}
+
+.feature-image {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0.98;
+}
+
+.feature-mask {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(
+        253,
+        248,
+        238,
+        0.94
+      ) 0%,
+      rgba(
+        253,
+        248,
+        238,
+        0.82
+      ) 29%,
+      rgba(
+        253,
+        248,
+        238,
+        0.43
+      ) 52%,
+      rgba(
+        253,
+        248,
+        238,
+        0.08
+      ) 76%,
+      rgba(
+        253,
+        248,
+        238,
+        0
+      ) 100%
+    );
+}
+
+.feature-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  width: 58%;
+  height: 100%;
+  flex-direction: column;
+
+  padding:
+    19rpx
+    4rpx
+    15rpx
+    18rpx;
+}
+
+.feature-title {
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+
+  font-size: 28rpx;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 2rpx;
+
+  color: #194f39;
+}
+
+.feature-desc {
+  margin-top: 8rpx;
+
+  font-size: 18rpx;
+  line-height: 1.45;
+
+  color: #776a59;
+}
+
+.feature-arrow {
+  display: flex;
+
+  width: 32rpx;
+  height: 32rpx;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-top: auto;
+
+  font-size: 21rpx;
+  line-height: 1;
+
+  color: #fff7e7;
+  background: #c59950;
+
+  border-radius: 50%;
+}
+
+/* ========================================
+   四时安养
+   ======================================== */
+
+.season-section {
+  padding-bottom: 14rpx;
+}
+
+.season-grid {
+  display: flex;
+
+  padding:
+    7rpx
+    10rpx
+    2rpx;
+}
+
+.season-card {
+  position: relative;
+
+  flex: 1;
+  min-width: 0;
+  height: 174rpx;
+
+  margin-right: 8rpx;
+
+  overflow: hidden;
+
+  background: #f6f1e7;
+
+  border:
+    1rpx solid
+    rgba(
+      210,
+      191,
+      162,
+      0.62
+    );
+
+  border-radius: 16rpx;
+}
+
+.season-card.season-last {
+  margin-right: 0;
+}
+
+.season-image {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0.97;
+}
+
+.season-mask {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(
+        250,
+        247,
+        238,
+        0.78
+      ) 0%,
+      rgba(
+        250,
+        247,
+        238,
+        0.59
+      ) 35%,
+      rgba(
+        250,
+        247,
+        238,
+        0.24
+      ) 63%,
+      rgba(
+        250,
+        247,
+        238,
+        0.02
+      ) 100%
+    );
+}
+
+.season-content {
+  position: relative;
+  z-index: 2;
+
+  height: 100%;
+
+  padding:
+    13rpx
+    7rpx
+    8rpx;
+
+  transform:
+    translateY(-8rpx);
+}
+
+.season-heading {
+  display: flex;
+  align-items: flex-end;
+
+  width: 100%;
+
+  white-space: nowrap;
+}
+
+.season-name {
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+
+  font-size: 33rpx;
+  font-weight: 400;
+  line-height: 1;
+
+  color: #46683f;
+}
+
+.season-sub {
+  margin-left: 5rpx;
+  margin-bottom: 2rpx;
+
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+
+  font-size: 16rpx;
+  font-weight: 400;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  color: #596257;
+}
+
+.season-desc {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 11rpx;
+}
+
+.season-desc-line {
+  display: block;
+
+  font-size: 15rpx;
+  line-height: 1.6;
+
+  white-space: nowrap;
+
+  color: #615d54;
+}
+
+/* 春 */
+
+.season-spring {
+  background: #edf3e7;
+}
+
+.season-spring .season-name,
+.season-spring .season-sub {
+  color: #496d40;
+}
+
+.season-spring .season-mask {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(
+        244,
+        248,
+        238,
+        0.78
+      ) 0%,
+      rgba(
+        244,
+        248,
+        238,
+        0.58
+      ) 36%,
+      rgba(
+        244,
+        248,
+        238,
+        0.22
+      ) 64%,
+      rgba(
+        244,
+        248,
+        238,
+        0.01
+      ) 100%
+    );
+}
+
+/* 夏 */
+
+.season-summer {
+  background: #f8eae4;
+}
+
+.season-summer .season-name,
+.season-summer .season-sub {
+  color: #b45b40;
+}
+
+.season-summer .season-mask {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(
+        252,
+        242,
+        238,
+        0.78
+      ) 0%,
+      rgba(
+        252,
+        242,
+        238,
+        0.58
+      ) 36%,
+      rgba(
+        252,
+        242,
+        238,
+        0.22
+      ) 64%,
+      rgba(
+        252,
+        242,
+        238,
+        0.01
+      ) 100%
+    );
+}
+
+/* 秋 */
+
+.season-autumn {
+  background: #f8eedc;
+}
+
+.season-autumn .season-name,
+.season-autumn .season-sub {
+  color: #b77c25;
+}
+
+.season-autumn .season-mask {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(
+        253,
+        246,
+        234,
+        0.78
+      ) 0%,
+      rgba(
+        253,
+        246,
+        234,
+        0.58
+      ) 36%,
+      rgba(
+        253,
+        246,
+        234,
+        0.22
+      ) 64%,
+      rgba(
+        253,
+        246,
+        234,
+        0.01
+      ) 100%
+    );
+}
+
+/* 冬 */
+
+.season-winter {
+  background: #edf0f2;
+}
+
+.season-winter .season-name,
+.season-winter .season-sub {
+  color: #456b88;
+}
+
+.season-winter .season-mask {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(
+        245,
+        247,
+        248,
+        0.78
+      ) 0%,
+      rgba(
+        245,
+        247,
+        248,
+        0.58
+      ) 36%,
+      rgba(
+        245,
+        247,
+        248,
+        0.22
+      ) 64%,
+      rgba(
+        245,
+        247,
+        248,
+        0.01
+      ) 100%
+    );
+}
+
+/* ========================================
+   今日食养小贴士
+   ======================================== */
+
+.tip-card {
+  padding-bottom: 13rpx;
+}
+
+.refresh-icon {
+  margin-left: 6rpx;
+
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.tip-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  padding:
+    7rpx
+    20rpx
+    20rpx;
+}
+
+.tip-text-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.tip-text {
+  font-size: 20rpx;
+  line-height: 1.8;
+
+  color: #5e564c;
+}
+
+.tip-source {
+  margin-top: 9rpx;
+
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    serif;
+
+  font-size: 18rpx;
+  line-height: 1.4;
+  text-align: center;
+
+  color: #89745b;
+}
+
+.tip-image {
+  flex-shrink: 0;
+
+  width: 110rpx;
+  height: 80rpx;
+
+  margin-left: 10rpx;
+
+  opacity: 0.9;
+}
+
+.bottom-space {
+  height:
+    calc(
+      30rpx +
+      env(safe-area-inset-bottom)
+    );
+}
+/* ========================================
+   栏目标题绝对统一对齐
+   ======================================== */
+
+   .aligned-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  
+    width: 100% !important;
+    height: 66rpx !important;
+  
+    padding: 0 20rpx !important;
+  }
+  
+  .aligned-header-left {
+    display: flex !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    height: 66rpx !important;
+  
+    align-items: center !important;
+  }
+  
+  .aligned-header-icon {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+  
+    width: 24rpx !important;
+    height: 32rpx !important;
+  
+    margin-right: 9rpx !important;
+    padding-top: 2rpx !important;
+  
+    font-size: 20rpx !important;
+    line-height: 1 !important;
+  
+    color: #b88a39 !important;
+  }
+  
+  .aligned-header-title {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+  
+    height: 34rpx !important;
+  
+    padding-top: 2rpx !important;
+  
+    font-family:
+      "STKaiti",
+      "Kaiti SC",
+      "KaiTi",
+      serif !important;
+  
+    font-size: 29rpx !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 2rpx !important;
+  
+    color: #224e39 !important;
+  }
+  
+  .aligned-header-line {
+    flex-shrink: 0 !important;
+  
+    width: 38rpx !important;
+    height: 2rpx !important;
+  
+    margin-left: 13rpx !important;
+  
+    background: #b49b75 !important;
+    border-radius: 2rpx !important;
+  
+    /*
+     * 字体的视觉中心比盒子中心偏下，
+     * 横线因此主动下移。
+     */
+    transform: translateY(4rpx) !important;
+  }
+  
+  .aligned-header-action {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+  
+    height: 66rpx !important;
+  
+    margin-left: 16rpx !important;
+  
+    transform: translateY(2rpx) !important;
+  }
+  
+  .aligned-header-action-text {
+    display: flex !important;
+    align-items: center !important;
+  
+    height: 32rpx !important;
+  
+    font-size: 20rpx !important;
+    line-height: 1 !important;
+  
+    color: #987e5e !important;
+  }
+  
+  .aligned-header-arrow {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  
+    width: 20rpx !important;
+    height: 32rpx !important;
+  
+    margin-left: 4rpx !important;
+  
+    font-size: 27rpx !important;
+    line-height: 1 !important;
+  
+    color: #987e5e !important;
+  
+    transform: translateY(-1rpx) !important;
+  }
+  
+  .aligned-header-refresh {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  
+    width: 25rpx !important;
+    height: 32rpx !important;
+  
+    margin-left: 6rpx !important;
+  
+    font-size: 21rpx !important;
+    line-height: 1 !important;
+  
+    color: #987e5e !important;
+  }
+  /* 今日推荐小标签：字紧贴椭圆但不裁切 */
+
+.banner-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: auto !important;
+  min-width: 0 !important;
+  height: 35rpx !important;
+  min-height: 30rpx !important;
+
+  padding: 0 8rpx !important;
+  margin: 0 !important;
+
+  font-size: 15rpx !important;
+  line-height: 30rpx !important;
+  letter-spacing: 1rpx !important;
+
+  color: #dfc17a !important;
+
+  border:
+    1rpx solid
+    rgba(225, 193, 111, 0.68) !important;
+
+  border-radius: 15rpx !important;
+}
+
+.banner-tag-icon {
+  margin-right: 3rpx !important;
+
+  font-size: 12rpx !important;
+  line-height: 1 !important;
+}
+
+/* 减少推荐内容顶部空白 */
+
+.banner-content {
+  padding:
+    17rpx
+    10rpx
+    16rpx
+    24rpx !important;
+}
+
+.banner-title {
+  margin-top: 15rpx !important;
+}
+
+.banner-desc {
+  margin-top: 10rpx !important;
+}
+
+.banner-tags {
+  margin-top: 14rpx !important;
+}
+/* ========================================
+   栏目标题绝对统一对齐
+   ======================================== */
+
+   .aligned-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  
+    width: 100% !important;
+    height: 66rpx !important;
+  
+    padding: 0 20rpx !important;
+  }
+  
+  .aligned-header-left {
+    display: flex !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    height: 66rpx !important;
+  
+    align-items: center !important;
+  }
+  
+  .aligned-header-icon {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+  
+    width: 24rpx !important;
+    height: 32rpx !important;
+  
+    margin-right: 9rpx !important;
+    padding-top: 2rpx !important;
+  
+    font-size: 20rpx !important;
+    line-height: 1 !important;
+  
+    color: #b88a39 !important;
+  }
+  
+  .aligned-header-title {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+  
+    height: 34rpx !important;
+  
+    padding-top: 2rpx !important;
+  
+    font-family:
+      "STKaiti",
+      "Kaiti SC",
+      "KaiTi",
+      serif !important;
+  
+    font-size: 29rpx !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 2rpx !important;
+  
+    color: #224e39 !important;
+  }
+  
+  .aligned-header-line {
+    flex-shrink: 0 !important;
+  
+    width: 38rpx !important;
+    height: 2rpx !important;
+  
+    margin-left: 13rpx !important;
+  
+    background: #b49b75 !important;
+    border-radius: 2rpx !important;
+  
+    /*
+     * 字体的视觉中心比盒子中心偏下，
+     * 横线因此主动下移。
+     */
+    transform: translateY(4rpx) !important;
+  }
+  
+  .aligned-header-action {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+  
+    height: 66rpx !important;
+  
+    margin-left: 16rpx !important;
+  
+    transform: translateY(2rpx) !important;
+  }
+  
+  .aligned-header-action-text {
+    display: flex !important;
+    align-items: center !important;
+  
+    height: 32rpx !important;
+  
+    font-size: 20rpx !important;
+    line-height: 1 !important;
+  
+    color: #987e5e !important;
+  }
+  
+  .aligned-header-arrow {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  
+    width: 20rpx !important;
+    height: 32rpx !important;
+  
+    margin-left: 4rpx !important;
+  
+    font-size: 27rpx !important;
+    line-height: 1 !important;
+  
+    color: #987e5e !important;
+  
+    transform: translateY(-1rpx) !important;
+  }
+  
+  .aligned-header-refresh {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  
+    width: 25rpx !important;
+    height: 32rpx !important;
+  
+    margin-left: 6rpx !important;
+  
+    font-size: 21rpx !important;
+    line-height: 1 !important;
+  
+    color: #987e5e !important;
+  }
+  .banner-tag-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    height: 30rpx;
+  
+    font-family:
+      "STKaiti",
+      "KaiTi",
+      serif;
+  
+    font-size: 28rpx;
+    line-height: 1;
+    letter-spacing: 1rpx;
+  
+    color: #dfc17a;
+  
+    transform: translateY(-2rpx);
+  }
+  .search-button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  
+    min-width: 108rpx;
+    height: 58rpx;
+    padding: 0 22rpx;
+  
+    border-radius: 31rpx;
+  
+    background: #2f6f52;
+    color: #fffdf7;
+  
+    font-family:
+      "STKaiti",
+      "KaiTi",
+      serif;
+  
+    font-size: 25rpx;
+    line-height: 1;
+    letter-spacing: 2rpx;
+  
+    box-shadow:
+      0 4rpx 10rpx
+      rgba(47, 111, 82, 0.18);
+  }

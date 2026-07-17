@@ -1,0 +1,908 @@
+page {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  color: #4d554e;
+  background: #f5eddf;
+
+  font-family:
+    "Songti SC",
+    "STSong",
+    "SimSun",
+    serif;
+}
+
+view,
+text,
+input,
+image,
+scroll-view {
+  box-sizing: border-box;
+}
+
+.page {
+  position: relative;
+
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+.page-background {
+  position: absolute;
+  z-index: 0;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+.page-mask {
+  position: absolute;
+  z-index: 1;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  background:
+    linear-gradient(
+      rgba(248, 242, 231, 0.7),
+      rgba(245, 237, 223, 0.9)
+    );
+}
+
+.search-panel,
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* 搜索区 */
+
+.search-panel {
+  flex-shrink: 0;
+
+  padding:
+    20rpx
+    24rpx
+    16rpx;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+
+  height: 76rpx;
+
+  padding:
+    8rpx
+    8rpx
+    8rpx
+    22rpx;
+
+  background:
+    rgba(255, 252, 246, 0.96);
+
+  border:
+    1rpx solid
+    rgba(188, 161, 119, 0.48);
+
+  border-radius: 40rpx;
+
+  box-shadow:
+    0 6rpx 18rpx
+    rgba(85, 66, 40, 0.07);
+}
+
+.search-icon-box {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 32rpx;
+  height: 32rpx;
+
+  margin-right: 14rpx;
+}
+
+.search-icon-circle {
+  position: absolute;
+
+  top: 2rpx;
+  left: 2rpx;
+
+  width: 18rpx;
+  height: 18rpx;
+
+  border: 3rpx solid #9c8668;
+  border-radius: 50%;
+}
+
+.search-icon-handle {
+  position: absolute;
+
+  top: 21rpx;
+  left: 20rpx;
+
+  width: 11rpx;
+  height: 3rpx;
+
+  background: #9c8668;
+  border-radius: 3rpx;
+
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 56rpx;
+
+  padding: 0;
+
+  font-size: 23rpx;
+  color: #556059;
+}
+
+.search-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 108rpx;
+  height: 58rpx;
+
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+
+  color: #fffdf7;
+
+  background:
+    linear-gradient(
+      180deg,
+      #39775a,
+      #245b43
+    );
+
+  border-radius: 30rpx;
+}
+
+/* 滚动区域 */
+
+.content {
+  flex: 1;
+  height: 0;
+
+  padding:
+    0
+    22rpx
+    30rpx;
+}
+
+/* 加载 */
+
+.loading-card,
+.error-card {
+  display: flex;
+
+  min-height: 420rpx;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50rpx 34rpx;
+
+  background:
+    rgba(255, 251, 244, 0.93);
+
+  border:
+    1rpx solid
+    rgba(202, 180, 145, 0.5);
+
+  border-radius: 24rpx;
+
+  box-shadow:
+    0 8rpx 24rpx
+    rgba(82, 62, 36, 0.06);
+}
+
+.loading-flower {
+  font-size: 48rpx;
+  color: #bb8c3f;
+
+  animation:
+    flowerRotate
+    2.3s
+    linear
+    infinite;
+}
+
+@keyframes flowerRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-title {
+  margin-top: 27rpx;
+
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+
+  font-size: 34rpx;
+  color: #245b43;
+}
+
+.loading-query {
+  margin-top: 18rpx;
+
+  font-size: 24rpx;
+  color: #8b7354;
+}
+
+.loading-dots {
+  display: flex;
+
+  margin-top: 28rpx;
+}
+
+.loading-dot {
+  width: 10rpx;
+  height: 10rpx;
+
+  margin: 0 6rpx;
+
+  background: #5c866d;
+  border-radius: 50%;
+
+  animation:
+    dotJump
+    1.2s
+    ease-in-out
+    infinite;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes dotJump {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-8rpx);
+  }
+}
+
+.loading-tip {
+  margin-top: 25rpx;
+
+  font-size: 19rpx;
+  color: #998a76;
+}
+
+/* 错误 */
+
+.error-symbol {
+  display: flex;
+
+  width: 78rpx;
+  height: 78rpx;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 42rpx;
+
+  color: #a16c52;
+  background: #f3e6dc;
+
+  border-radius: 50%;
+}
+
+.error-title {
+  margin-top: 26rpx;
+
+  font-size: 31rpx;
+  color: #5e4c40;
+}
+
+.error-message {
+  margin-top: 17rpx;
+
+  font-size: 21rpx;
+  line-height: 1.7;
+  text-align: center;
+
+  color: #8c7b6d;
+}
+
+.retry-button {
+  display: flex;
+
+  min-width: 190rpx;
+  height: 62rpx;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 34rpx;
+
+  font-size: 23rpx;
+
+  color: #fffdf7;
+  background: #2e694e;
+
+  border-radius: 32rpx;
+}
+
+/* 主结果卡 */
+
+.hero-card {
+  padding:
+    25rpx
+    25rpx
+    29rpx;
+
+  margin-bottom: 18rpx;
+
+  color: #f8f1e3;
+
+  background:
+    linear-gradient(
+      145deg,
+      #326e52,
+      #1f523b
+    );
+
+  border:
+    1rpx solid
+    rgba(208, 182, 118, 0.38);
+
+  border-radius: 24rpx;
+
+  box-shadow:
+    0 9rpx 25rpx
+    rgba(34, 74, 54, 0.16);
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-badge,
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 34rpx;
+
+  padding:
+    0
+    12rpx;
+
+  font-size: 16rpx;
+  line-height: 1;
+
+  border-radius: 18rpx;
+}
+
+.ai-badge {
+  color: #efd18a;
+
+  border:
+    1rpx solid
+    rgba(239, 209, 138, 0.6);
+}
+
+.category-badge {
+  color:
+    rgba(255, 250, 239, 0.88);
+
+  background:
+    rgba(255, 255, 255, 0.1);
+}
+
+.result-title {
+  margin-top: 23rpx;
+
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+
+  font-size: 41rpx;
+  line-height: 1.35;
+  letter-spacing: 2rpx;
+}
+
+.result-summary {
+  margin-top: 17rpx;
+
+  font-size: 22rpx;
+  line-height: 1.85;
+
+  color:
+    rgba(250, 244, 232, 0.92);
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  margin-top: 20rpx;
+}
+
+.keyword-tag {
+  margin:
+    0
+    8rpx
+    8rpx
+    0;
+
+  padding:
+    7rpx
+    12rpx;
+
+  font-size: 16rpx;
+
+  color: #e9dbc1;
+
+  border:
+    1rpx solid
+    rgba(235, 219, 190, 0.42);
+
+  border-radius: 16rpx;
+}
+
+/* 通用结果卡 */
+
+.result-card {
+  padding:
+    21rpx
+    21rpx
+    23rpx;
+
+  margin-bottom: 18rpx;
+
+  background:
+    rgba(255, 251, 244, 0.93);
+
+  border:
+    1rpx solid
+    rgba(204, 181, 143, 0.48);
+
+  border-radius: 22rpx;
+
+  box-shadow:
+    0 6rpx 19rpx
+    rgba(91, 69, 40, 0.055);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+
+  height: 42rpx;
+
+  margin-bottom: 18rpx;
+}
+
+.card-mark {
+  display: flex;
+  flex-shrink: 0;
+
+  width: 38rpx;
+  height: 38rpx;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 11rpx;
+
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+
+  font-size: 21rpx;
+
+  color: #f9f2e4;
+  background: #4d765c;
+
+  border-radius: 50%;
+}
+
+.card-title {
+  flex-shrink: 0;
+
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+
+  font-size: 29rpx;
+  line-height: 1;
+
+  color: #28533e;
+}
+
+.card-line {
+  width: 45rpx;
+  height: 1rpx;
+
+  margin-left: 13rpx;
+
+  background: #b49b75;
+}
+
+/* 功效 */
+
+.benefit-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 11rpx;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+
+  min-height: 68rpx;
+
+  padding:
+    12rpx
+    14rpx;
+
+  background: #f0f3e9;
+
+  border:
+    1rpx solid
+    rgba(182, 198, 168, 0.46);
+
+  border-radius: 15rpx;
+}
+
+.benefit-dot {
+  flex-shrink: 0;
+
+  margin-right: 9rpx;
+
+  font-size: 16rpx;
+  color: #b78b42;
+}
+
+.benefit-text {
+  font-size: 19rpx;
+  line-height: 1.45;
+
+  color: #536653;
+}
+
+/* 适宜标签 */
+
+.suitable-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.suitable-tag {
+  padding:
+    9rpx
+    15rpx;
+
+  margin:
+    0
+    9rpx
+    9rpx
+    0;
+
+  font-size: 18rpx;
+
+  color: #536f5a;
+  background: #eef2e8;
+
+  border:
+    1rpx solid
+    rgba(163, 185, 154, 0.45);
+
+  border-radius: 18rpx;
+}
+
+/* 食材 */
+
+.ingredient-list {
+  overflow: hidden;
+
+  border:
+    1rpx solid
+    rgba(215, 198, 171, 0.62);
+
+  border-radius: 15rpx;
+}
+
+.ingredient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 62rpx;
+
+  padding:
+    12rpx
+    17rpx;
+
+  background:
+    rgba(250, 246, 237, 0.78);
+
+  border-bottom:
+    1rpx solid
+    rgba(220, 205, 182, 0.48);
+}
+
+.ingredient-row:last-child {
+  border-bottom: none;
+}
+
+.ingredient-name {
+  font-size: 20rpx;
+  color: #5c584f;
+}
+
+.ingredient-amount {
+  font-size: 19rpx;
+  color: #8b7658;
+}
+
+/* 步骤 */
+
+.step-item {
+  display: flex;
+
+  margin-bottom: 18rpx;
+}
+
+.step-item:last-child {
+  margin-bottom: 0;
+}
+
+.step-number {
+  display: flex;
+  flex-shrink: 0;
+
+  width: 38rpx;
+  height: 38rpx;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 12rpx;
+
+  font-size: 18rpx;
+
+  color: #fffaf0;
+  background: #b68b48;
+
+  border-radius: 50%;
+}
+
+.step-text {
+  flex: 1;
+
+  padding-top: 3rpx;
+
+  font-size: 20rpx;
+  line-height: 1.7;
+
+  color: #615b51;
+}
+
+/* 推荐 */
+
+.recommendation-item {
+  padding:
+    15rpx
+    16rpx;
+
+  margin-bottom: 11rpx;
+
+  background:
+    linear-gradient(
+      90deg,
+      #f1f4eb,
+      #f9f5eb
+    );
+
+  border-left:
+    5rpx solid
+    #66846c;
+
+  border-radius: 10rpx;
+}
+
+.recommendation-item:last-child {
+  margin-bottom: 0;
+}
+
+.recommendation-title {
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+
+  font-size: 24rpx;
+  color: #365d46;
+}
+
+.recommendation-description {
+  margin-top: 8rpx;
+
+  font-size: 19rpx;
+  line-height: 1.65;
+
+  color: #756c5f;
+}
+
+/* 注意事项 */
+
+.caution-card {
+  background:
+    rgba(253, 247, 239, 0.95);
+
+  border-color:
+    rgba(194, 149, 111, 0.45);
+}
+
+.caution-mark {
+  background: #a36b50;
+}
+
+.caution-title {
+  color: #82513f;
+}
+
+.caution-line {
+  background: #bd9075;
+}
+
+.caution-item {
+  display: flex;
+
+  margin-bottom: 14rpx;
+}
+
+.caution-item:last-child {
+  margin-bottom: 0;
+}
+
+.caution-dot {
+  flex-shrink: 0;
+
+  width: 9rpx;
+  height: 9rpx;
+
+  margin:
+    11rpx
+    12rpx
+    0
+    2rpx;
+
+  background: #b4795d;
+
+  border-radius: 50%;
+}
+
+.caution-text {
+  flex: 1;
+
+  font-size: 19rpx;
+  line-height: 1.7;
+
+  color: #745e52;
+}
+
+/* 提示 */
+
+.notice-card {
+  padding:
+    20rpx
+    22rpx;
+
+  margin-bottom: 18rpx;
+
+  background:
+    rgba(242, 237, 222, 0.94);
+
+  border:
+    1rpx dashed
+    rgba(170, 142, 99, 0.58);
+
+  border-radius: 18rpx;
+}
+
+.notice-title {
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+
+  font-size: 23rpx;
+  color: #816a49;
+}
+
+.notice-text {
+  margin-top: 9rpx;
+
+  font-size: 18rpx;
+  line-height: 1.65;
+
+  color: #817566;
+}
+
+.copy-button {
+  display: flex;
+
+  height: 68rpx;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 16rpx;
+
+  font-size: 23rpx;
+  letter-spacing: 2rpx;
+
+  color: #fffdf7;
+
+  background:
+    linear-gradient(
+      180deg,
+      #39775a,
+      #245b43
+    );
+
+  border-radius: 35rpx;
+
+  box-shadow:
+    0 6rpx 14rpx
+    rgba(46, 105, 78, 0.16);
+}
+
+.bottom-space {
+  height:
+    calc(
+      30rpx +
+      env(safe-area-inset-bottom)
+    );
+}

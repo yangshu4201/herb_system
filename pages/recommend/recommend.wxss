@@ -1,0 +1,1882 @@
+page {
+  min-height: 100%;
+  background: #f5ecdd;
+  color: #214b37;
+}
+
+button {
+  padding: 0;
+  line-height: normal;
+}
+
+button::after {
+  border: none;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #f2e7d5 0,
+      #faf5eb 420rpx,
+      #f5eee3 100%
+    );
+}
+
+.page-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+}
+
+.page-mask {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(250, 244, 233, 0.46),
+      rgba(255, 253, 248, 0.72) 420rpx,
+      rgba(247, 241, 232, 0.9)
+    );
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  padding:
+    calc(env(safe-area-inset-top) + 24rpx)
+    28rpx
+    calc(env(safe-area-inset-bottom) + 170rpx);
+}
+
+/* 品牌 */
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 112rpx;
+  padding: 0 9rpx 16rpx;
+}
+
+.brand-line {
+  display: flex;
+  align-items: center;
+}
+
+.brand-name {
+  font-family:
+    "STXingkai",
+    "Xingkai SC",
+    "华文行楷",
+    "FZShuTi",
+    "方正舒体",
+    cursive;
+  font-size: 48rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  color: #214f3b;
+}
+
+.brand-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36rpx;
+  height: 43rpx;
+  margin-left: 9rpx;
+  border: 2rpx solid #ad5945;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #ad5945;
+}
+
+.brand-subtitle {
+  margin-top: 5rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+  color: #7d755f;
+}
+
+.season-badge {
+  display: flex;
+  align-items: center;
+  min-width: 126rpx;
+  padding: 12rpx 16rpx;
+  border: 1rpx solid rgba(178, 139, 77, 0.34);
+  border-radius: 999rpx;
+  background: rgba(255, 251, 241, 0.69);
+}
+
+.season-leaf {
+  position: relative;
+  width: 35rpx;
+  height: 31rpx;
+  margin-right: 8rpx;
+}
+
+.season-leaf-main {
+  position: absolute;
+  top: 1rpx;
+  left: 1rpx;
+  width: 23rpx;
+  height: 16rpx;
+  border: 2rpx solid #648167;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-18deg);
+}
+
+.season-leaf-stem {
+  position: absolute;
+  left: 20rpx;
+  bottom: 2rpx;
+  width: 2rpx;
+  height: 22rpx;
+  border-radius: 999rpx;
+  background: #648167;
+  transform: rotate(34deg);
+  transform-origin: bottom;
+}
+
+.season-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.season-main {
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #385f49;
+}
+
+.season-term {
+  margin-top: 2rpx;
+  font-size: 17rpx;
+  color: #8b7658;
+}
+
+/* 通用宣纸卡 */
+.paper-card {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1rpx solid rgba(169, 137, 88, 0.19);
+  border-radius: 22rpx;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(254, 251, 244, 0.93),
+      rgba(248, 242, 232, 0.86)
+    );
+  box-shadow:
+    0 7rpx 20rpx
+    rgba(88, 68, 42, 0.055);
+}
+
+.paper-card::before,
+.paper-card::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 62rpx;
+  height: 1rpx;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(196, 151, 73, 0),
+      rgba(196, 151, 73, 0.58),
+      rgba(196, 151, 73, 0)
+    );
+}
+
+.paper-card::before {
+  top: 11rpx;
+  left: 24rpx;
+}
+
+.paper-card::after {
+  right: 24rpx;
+  bottom: 11rpx;
+}
+
+/* 两张依据卡 */
+.context-grid {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.context-card {
+  flex: 1;
+  min-width: 0;
+  min-height: 166rpx;
+  padding: 22rpx 20rpx 20rpx;
+}
+
+.context-heading {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.context-heading-main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.context-title {
+  display: block;
+  min-width: 0;
+  margin-left: 9rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 25rpx;
+  font-weight: 600;
+  line-height: 31rpx;
+  color: #294f3c;
+  white-space: nowrap;
+}
+
+.context-link {
+  flex-shrink: 0;
+  margin-left: 8rpx;
+  padding: 7rpx 0 7rpx 7rpx;
+  font-size: 19rpx;
+  line-height: 31rpx;
+  color: #67806b;
+  white-space: nowrap;
+}
+
+.person-mark {
+  position: relative;
+  flex-shrink: 0;
+  width: 31rpx;
+  height: 31rpx;
+}
+
+.person-head {
+  position: absolute;
+  top: 0;
+  left: 10rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border: 3rpx solid #b78a45;
+  border-radius: 50%;
+}
+
+.person-body {
+  position: absolute;
+  left: 4rpx;
+  bottom: 0;
+  width: 22rpx;
+  height: 14rpx;
+  border: 3rpx solid #b78a45;
+  border-bottom: none;
+  border-radius: 15rpx 15rpx 0 0;
+}
+
+.scroll-mark {
+  position: relative;
+  flex-shrink: 0;
+  width: 31rpx;
+  height: 31rpx;
+}
+
+.scroll-sheet {
+  position: absolute;
+  top: 5rpx;
+  left: 6rpx;
+  width: 19rpx;
+  height: 21rpx;
+  border: 2rpx solid #b78a45;
+  background: rgba(255, 248, 233, 0.62);
+}
+
+.scroll-top,
+.scroll-bottom {
+  position: absolute;
+  left: 3rpx;
+  width: 25rpx;
+  height: 5rpx;
+  border: 2rpx solid #b78a45;
+  border-radius: 999rpx;
+  background: #f8ecd8;
+}
+
+.scroll-top {
+  top: 1rpx;
+}
+
+.scroll-bottom {
+  bottom: 1rpx;
+}
+
+.mini-tags {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 18rpx;
+}
+
+.mini-tag {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 8rpx 12rpx;
+  border: 1rpx solid rgba(181, 146, 91, 0.35);
+  border-radius: 999rpx;
+  background: rgba(255, 250, 240, 0.78);
+  font-size: 18rpx;
+  color: #4f7158;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.plan-mini {
+  position: relative;
+  z-index: 2;
+  margin-top: 17rpx;
+}
+
+.plan-mini-name {
+  overflow: hidden;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #3a6149;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.plan-mini-herbs {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 7rpx;
+  font-size: 18rpx;
+  line-height: 1.45;
+  color: #827b68;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.context-empty {
+  position: relative;
+  z-index: 2;
+  margin-top: 22rpx;
+  font-size: 19rpx;
+  color: #978f7d;
+}
+
+/* 推荐摘要 */
+.summary-card {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+  padding: 21rpx 22rpx;
+}
+
+.summary-mark {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49rpx;
+  height: 49rpx;
+  margin-right: 14rpx;
+  border: 1rpx solid rgba(167, 102, 73, 0.55);
+  border-radius: 10rpx;
+  transform: rotate(3deg);
+}
+
+.summary-mark-core {
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 24rpx;
+  color: #a95e4a;
+}
+
+.summary-copy {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.summary-title {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #315842;
+}
+
+.summary-text {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  line-height: 1.65;
+  color: #756f60;
+}
+
+/* 初始空状态 */
+.empty-card {
+  min-height: 460rpx;
+  margin-bottom: 18rpx;
+  padding: 50rpx 40rpx 40rpx;
+  text-align: center;
+}
+
+.empty-illustration {
+  position: relative;
+  z-index: 2;
+  width: 230rpx;
+  height: 190rpx;
+  margin: 0 auto;
+}
+
+.empty-pot {
+  position: absolute;
+  left: 51rpx;
+  bottom: 30rpx;
+  width: 128rpx;
+  height: 73rpx;
+  border: 4rpx solid #57745e;
+  border-top: none;
+  border-radius: 0 0 52rpx 52rpx;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(234, 239, 226, 0.72),
+      rgba(207, 220, 198, 0.73)
+    );
+}
+
+.empty-lid {
+  position: absolute;
+  left: 49rpx;
+  bottom: 101rpx;
+  width: 132rpx;
+  height: 32rpx;
+  border: 4rpx solid #57745e;
+  border-bottom: none;
+  border-radius: 70rpx 70rpx 0 0;
+  background: rgba(229, 235, 217, 0.76);
+}
+
+.empty-lid-handle {
+  position: absolute;
+  top: -19rpx;
+  left: 48rpx;
+  width: 28rpx;
+  height: 19rpx;
+  border: 4rpx solid #57745e;
+  border-bottom: none;
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.empty-pot-foot {
+  position: absolute;
+  bottom: -12rpx;
+  width: 22rpx;
+  height: 12rpx;
+  border-radius: 0 0 9rpx 9rpx;
+  background: #57745e;
+}
+
+.foot-left {
+  left: 20rpx;
+}
+
+.foot-right {
+  right: 20rpx;
+}
+
+.empty-steam {
+  position: absolute;
+  width: 23rpx;
+  height: 63rpx;
+  border-left: 4rpx solid rgba(105, 128, 101, 0.55);
+  border-radius: 50%;
+}
+
+.steam-left {
+  top: 4rpx;
+  left: 86rpx;
+  transform: rotate(-10deg);
+}
+
+.steam-right {
+  top: 0;
+  left: 128rpx;
+  transform: rotate(12deg);
+}
+
+.empty-herb {
+  position: absolute;
+  width: 30rpx;
+  height: 16rpx;
+  border: 3rpx solid #85936e;
+  border-radius: 100% 0 100% 0;
+}
+
+.herb-a {
+  right: 11rpx;
+  bottom: 23rpx;
+  transform: rotate(-23deg);
+}
+
+.herb-b {
+  right: 35rpx;
+  bottom: 7rpx;
+  transform: rotate(19deg);
+}
+
+.herb-c {
+  left: 18rpx;
+  bottom: 15rpx;
+  transform: rotate(-53deg);
+}
+
+.empty-title {
+  position: relative;
+  z-index: 2;
+  margin-top: 2rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 31rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: #315842;
+}
+
+.empty-desc {
+  position: relative;
+  z-index: 2;
+  max-width: 530rpx;
+  margin: 14rpx auto 0;
+  font-size: 21rpx;
+  line-height: 1.75;
+  color: #827b69;
+}
+
+/* 首次加载 */
+.loading-card {
+  min-height: 460rpx;
+  margin-bottom: 18rpx;
+  padding: 52rpx 40rpx 42rpx;
+  text-align: center;
+}
+
+.loading-pot {
+  position: relative;
+  z-index: 2;
+  width: 220rpx;
+  height: 176rpx;
+  margin: 0 auto;
+}
+
+.loading-pot-body {
+  position: absolute;
+  left: 52rpx;
+  bottom: 25rpx;
+  width: 116rpx;
+  height: 69rpx;
+  border: 4rpx solid #4d7059;
+  border-top: none;
+  border-radius: 0 0 48rpx 48rpx;
+  background: rgba(211, 225, 204, 0.72);
+}
+
+.loading-pot-lid {
+  position: absolute;
+  left: 48rpx;
+  bottom: 92rpx;
+  width: 124rpx;
+  height: 31rpx;
+  border: 4rpx solid #4d7059;
+  border-bottom: none;
+  border-radius: 66rpx 66rpx 0 0;
+  background: rgba(225, 235, 215, 0.82);
+}
+
+.loading-pot-knob {
+  position: absolute;
+  top: -17rpx;
+  left: 46rpx;
+  width: 25rpx;
+  height: 17rpx;
+  border: 4rpx solid #4d7059;
+  border-bottom: none;
+  border-radius: 14rpx 14rpx 0 0;
+}
+
+.loading-pot-handle {
+  position: absolute;
+  top: 9rpx;
+  width: 25rpx;
+  height: 28rpx;
+  border: 4rpx solid #4d7059;
+  border-radius: 50%;
+}
+
+.handle-left {
+  left: -25rpx;
+  border-right: none;
+}
+
+.handle-right {
+  right: -25rpx;
+  border-left: none;
+}
+
+.loading-steam {
+  position: absolute;
+  width: 20rpx;
+  height: 58rpx;
+  border-left: 4rpx solid rgba(93, 124, 96, 0.52);
+  border-radius: 50%;
+  animation:
+    steamFloat 1.8s ease-in-out infinite;
+}
+
+.steam-one {
+  top: 3rpx;
+  left: 75rpx;
+}
+
+.steam-two {
+  top: -4rpx;
+  left: 108rpx;
+  animation-delay: 0.34s;
+}
+
+.steam-three {
+  top: 5rpx;
+  left: 140rpx;
+  animation-delay: 0.68s;
+}
+
+.loading-title {
+  position: relative;
+  z-index: 2;
+  margin-top: 6rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #315842;
+}
+
+.loading-dots {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 9rpx;
+  margin-top: 15rpx;
+}
+
+.loading-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #b58b49;
+  animation:
+    dotPulse 1.3s ease-in-out infinite;
+}
+
+.dot-two {
+  animation-delay: 0.18s;
+}
+
+.dot-three {
+  animation-delay: 0.36s;
+}
+
+.loading-desc {
+  position: relative;
+  z-index: 2;
+  margin-top: 14rpx;
+  font-size: 20rpx;
+  color: #8a826f;
+}
+
+/* 药膳卡 */
+.recipe-card {
+  margin-bottom: 18rpx;
+}
+
+.recipe-image-wrap {
+  position: relative;
+  z-index: 2;
+  height: 410rpx;
+  overflow: hidden;
+  background: #d9ddcf;
+}
+
+.recipe-image {
+  width: 100%;
+  height: 100%;
+}
+
+.recipe-image-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      145deg,
+      #e2e5d4,
+      #cbd6c5
+    );
+}
+
+.fallback-bowl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210rpx;
+  height: 90rpx;
+  border: 4rpx solid #53705a;
+  border-top: none;
+  border-radius: 0 0 100rpx 100rpx;
+  transform: translate(-50%, -34%);
+  background: rgba(243, 240, 224, 0.74);
+}
+
+.fallback-bowl-rim {
+  position: absolute;
+  top: -13rpx;
+  left: -5rpx;
+  width: 212rpx;
+  height: 24rpx;
+  border: 4rpx solid #53705a;
+  border-radius: 50%;
+  background: #dde3d2;
+}
+
+.fallback-food {
+  position: absolute;
+  top: 4rpx;
+  border-radius: 50%;
+}
+
+.food-one {
+  left: 44rpx;
+  width: 40rpx;
+  height: 25rpx;
+  background: #b59762;
+}
+
+.food-two {
+  left: 87rpx;
+  width: 44rpx;
+  height: 29rpx;
+  background: #d6ca9a;
+}
+
+.food-three {
+  right: 38rpx;
+  width: 34rpx;
+  height: 22rpx;
+  background: #a96954;
+}
+
+.fallback-steam {
+  position: absolute;
+  top: 92rpx;
+  width: 25rpx;
+  height: 85rpx;
+  border-left: 4rpx solid rgba(81, 111, 87, 0.54);
+  border-radius: 50%;
+}
+
+.fallback-steam-one {
+  left: 45%;
+  transform: rotate(-10deg);
+}
+
+.fallback-steam-two {
+  left: 55%;
+  transform: rotate(11deg);
+}
+
+.fallback-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 38rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #536c59;
+}
+
+.recipe-image-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(24, 43, 30, 0.03) 32%,
+      rgba(25, 47, 34, 0.77) 100%
+    );
+}
+
+.recipe-origin-badge {
+  position: absolute;
+  top: 22rpx;
+  left: 22rpx;
+  padding: 10rpx 17rpx;
+  border: 1rpx solid rgba(255, 245, 216, 0.66);
+  border-radius: 999rpx;
+  background: rgba(38, 70, 50, 0.7);
+  font-size: 19rpx;
+  letter-spacing: 2rpx;
+  color: #fff6df;
+  backdrop-filter: blur(5px);
+}
+
+.recipe-image-title {
+  position: absolute;
+  left: 25rpx;
+  right: 25rpx;
+  bottom: 26rpx;
+  color: #fffaf0;
+}
+
+.recipe-title {
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 39rpx;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 1rpx;
+  text-shadow:
+    0 2rpx 8rpx
+    rgba(22, 40, 29, 0.36);
+}
+
+.recipe-subtitle {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+  color: rgba(255, 249, 233, 0.88);
+}
+
+.recipe-body {
+  position: relative;
+  z-index: 2;
+  padding: 25rpx 24rpx 22rpx;
+}
+
+.match-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.match-label {
+  flex-shrink: 0;
+  padding-top: 7rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #8e6942;
+}
+
+.match-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9rpx;
+  margin-left: 14rpx;
+}
+
+.match-chip {
+  padding: 7rpx 13rpx;
+  border: 1rpx solid rgba(174, 129, 65, 0.37);
+  border-radius: 999rpx;
+  background: rgba(245, 234, 210, 0.66);
+  font-size: 18rpx;
+  color: #5f6f4e;
+}
+
+.recipe-meta-grid {
+  display: flex;
+  align-items: stretch;
+  margin-top: 24rpx;
+  padding: 20rpx 5rpx;
+  border-top: 1rpx solid rgba(146, 126, 91, 0.13);
+  border-bottom: 1rpx solid rgba(146, 126, 91, 0.13);
+}
+
+.recipe-meta {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.meta-name {
+  font-size: 17rpx;
+  color: #9a917e;
+}
+
+.meta-value {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 7rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #3c604a;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.meta-divider {
+  width: 1rpx;
+  margin: 0 12rpx;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(178, 147, 99, 0),
+      rgba(178, 147, 99, 0.35),
+      rgba(178, 147, 99, 0)
+    );
+}
+
+.reason-box {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 20rpx;
+  padding: 19rpx 20rpx;
+  border-radius: 16rpx;
+  background: rgba(229, 237, 224, 0.65);
+}
+
+.reason-leaf {
+  position: relative;
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 46rpx;
+  margin-right: 11rpx;
+}
+
+.reason-leaf-one,
+.reason-leaf-two {
+  position: absolute;
+  width: 22rpx;
+  height: 12rpx;
+  border: 2rpx solid #6e8868;
+  border-radius: 100% 0 100% 0;
+}
+
+.reason-leaf-one {
+  top: 3rpx;
+  left: 2rpx;
+  transform: rotate(-25deg);
+}
+
+.reason-leaf-two {
+  top: 20rpx;
+  right: 1rpx;
+  transform: rotate(15deg);
+}
+
+.reason-stem {
+  position: absolute;
+  left: 22rpx;
+  top: 5rpx;
+  width: 2rpx;
+  height: 35rpx;
+  background: #6e8868;
+  transform: rotate(27deg);
+}
+
+.reason-copy {
+  flex: 1;
+}
+
+.reason-title {
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #3f624b;
+}
+
+.reason-text {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  line-height: 1.65;
+  color: #6e7568;
+}
+
+.detail-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding: 3rpx 4rpx 2rpx;
+}
+
+.detail-entry-title {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #315842;
+}
+
+.detail-entry-desc {
+  margin-top: 5rpx;
+  font-size: 18rpx;
+  color: #918874;
+}
+
+.detail-arrow {
+  position: relative;
+  width: 42rpx;
+  height: 42rpx;
+  border: 1rpx solid rgba(170, 132, 74, 0.38);
+  border-radius: 50%;
+}
+
+.detail-arrow-line {
+  position: absolute;
+  top: 14rpx;
+  left: 13rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 3rpx solid #927044;
+  border-right: 3rpx solid #927044;
+  transform: rotate(45deg);
+}
+
+.record-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding: 19rpx 20rpx;
+  border: 1rpx solid rgba(49, 88, 66, 0.2);
+  border-radius: 17rpx;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(232, 240, 226, 0.78),
+      rgba(250, 246, 236, 0.82)
+    );
+}
+
+.record-entry-title {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #315842;
+}
+
+.record-entry-desc {
+  margin-top: 5rpx;
+  font-size: 18rpx;
+  color: #827966;
+}
+
+.record-entry-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48rpx;
+  height: 52rpx;
+  margin-left: 18rpx;
+  border: 2rpx solid #a95745;
+  border-radius: 7rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 25rpx;
+  color: #a95745;
+}
+
+/* 换一膳时内联状态 */
+.regenerate-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 17rpx;
+  padding: 17rpx 20rpx;
+  border: 1rpx solid rgba(164, 137, 91, 0.22);
+  border-radius: 17rpx;
+  background: rgba(247, 241, 229, 0.88);
+}
+
+.regenerate-pot {
+  position: relative;
+  flex-shrink: 0;
+  width: 62rpx;
+  height: 58rpx;
+  margin-right: 14rpx;
+}
+
+.regenerate-body {
+  position: absolute;
+  left: 11rpx;
+  bottom: 3rpx;
+  width: 40rpx;
+  height: 24rpx;
+  border: 3rpx solid #56735d;
+  border-top: none;
+  border-radius: 0 0 20rpx 20rpx;
+}
+
+.regenerate-lid {
+  position: absolute;
+  left: 10rpx;
+  bottom: 27rpx;
+  width: 42rpx;
+  height: 12rpx;
+  border: 3rpx solid #56735d;
+  border-bottom: none;
+  border-radius: 25rpx 25rpx 0 0;
+}
+
+.regenerate-steam {
+  position: absolute;
+  top: 0;
+  left: 30rpx;
+  width: 14rpx;
+  height: 22rpx;
+  border-left: 3rpx solid rgba(86, 115, 93, 0.58);
+  border-radius: 50%;
+  animation:
+    steamFloat 1.5s ease-in-out infinite;
+}
+
+.regenerate-copy {
+  flex: 1;
+}
+
+.regenerate-title {
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #375b45;
+}
+
+.regenerate-desc {
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  color: #867f6e;
+}
+
+/* 错误 */
+.error-note {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 17rpx;
+  padding: 17rpx 19rpx;
+  border: 1rpx solid rgba(171, 92, 69, 0.25);
+  border-radius: 16rpx;
+  background: rgba(249, 236, 228, 0.82);
+}
+
+.error-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35rpx;
+  height: 39rpx;
+  margin-right: 12rpx;
+  border: 2rpx solid #ae654e;
+  border-radius: 5rpx;
+  font-size: 19rpx;
+  color: #ae654e;
+}
+
+.error-copy {
+  flex: 1;
+  padding-top: 3rpx;
+  font-size: 20rpx;
+  line-height: 1.55;
+  color: #8f5d4d;
+}
+
+/* 唯一主按钮 */
+.generate-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 92rpx;
+  overflow: hidden;
+  border-radius: 20rpx;
+  background:
+    linear-gradient(
+      135deg,
+      #315a43,
+      #52745a
+    );
+  box-shadow:
+    0 10rpx 22rpx
+    rgba(48, 84, 63, 0.2);
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 29rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  color: #fff8e9;
+}
+
+.generate-button-loading {
+  opacity: 0.76;
+}
+
+.generate-button[disabled] {
+  color: #fff8e9;
+  background:
+    linear-gradient(
+      135deg,
+      #647868,
+      #798b77
+    );
+}
+
+.button-ornament {
+  position: relative;
+  width: 55rpx;
+  height: 36rpx;
+  margin: 0 20rpx;
+  opacity: 0.72;
+}
+
+.ornament-right {
+  transform: scaleX(-1);
+}
+
+.ornament-leaf {
+  position: absolute;
+  width: 22rpx;
+  height: 11rpx;
+  border: 2rpx solid #ecd7a6;
+  border-radius: 100% 0 100% 0;
+}
+
+.ornament-left .leaf-one,
+.ornament-right .leaf-one {
+  top: 2rpx;
+  left: 5rpx;
+  transform: rotate(-25deg);
+}
+
+.ornament-left .leaf-two,
+.ornament-right .leaf-two {
+  right: 3rpx;
+  bottom: 2rpx;
+  transform: rotate(17deg);
+}
+
+.ornament-stem {
+  position: absolute;
+  left: 27rpx;
+  top: 2rpx;
+  width: 2rpx;
+  height: 31rpx;
+  background: #ecd7a6;
+  transform: rotate(30deg);
+}
+
+.page-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 17rpx;
+  font-size: 18rpx;
+  color: #8a816e;
+}
+
+.page-tip-line {
+  width: 50rpx;
+  height: 1rpx;
+  margin: 0 13rpx;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(173, 137, 81, 0),
+      rgba(173, 137, 81, 0.45)
+    );
+}
+
+.page-tip-line:last-child {
+  transform: scaleX(-1);
+}
+
+.disclaimer {
+  margin: 16rpx 18rpx 0;
+  text-align: center;
+  font-size: 17rpx;
+  line-height: 1.6;
+  color: #9b9281;
+}
+
+/* 详情弹层 */
+.detail-mask {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(26, 42, 31, 0.53);
+}
+
+.detail-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  height: 88vh;
+  overflow: hidden;
+  border-radius: 30rpx 30rpx 0 0;
+  background:
+    linear-gradient(
+      180deg,
+      #fbf6eb,
+      #f5eddf
+    );
+  box-shadow:
+    0 -16rpx 38rpx
+    rgba(25, 42, 31, 0.18);
+}
+
+.sheet-handle {
+  width: 76rpx;
+  height: 7rpx;
+  margin: 13rpx auto 5rpx;
+  border-radius: 999rpx;
+  background: rgba(89, 103, 85, 0.27);
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13rpx 28rpx 20rpx;
+}
+
+.sheet-kicker {
+  font-size: 18rpx;
+  letter-spacing: 2rpx;
+  color: #9a784a;
+}
+
+.sheet-title {
+  max-width: 560rpx;
+  margin-top: 6rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 33rpx;
+  font-weight: 600;
+  color: #2b543d;
+}
+
+.sheet-close {
+  position: relative;
+  flex-shrink: 0;
+  width: 52rpx;
+  height: 52rpx;
+  border: 1rpx solid rgba(134, 112, 77, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 251, 242, 0.62);
+}
+
+.close-line {
+  position: absolute;
+  top: 24rpx;
+  left: 14rpx;
+  width: 24rpx;
+  height: 2rpx;
+  background: #6b715f;
+}
+
+.close-line-one {
+  transform: rotate(45deg);
+}
+
+.close-line-two {
+  transform: rotate(-45deg);
+}
+
+.detail-scroll {
+  box-sizing: border-box;
+  height: calc(88vh - 103rpx);
+  padding: 0 28rpx;
+}
+
+.sheet-image {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 20rpx;
+  background: #d8ddcf;
+}
+
+.sheet-effect-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+
+.sheet-effect {
+  padding: 8rpx 14rpx;
+  border: 1rpx solid rgba(171, 132, 70, 0.34);
+  border-radius: 999rpx;
+  background: rgba(248, 238, 215, 0.66);
+  font-size: 18rpx;
+  color: #6e654c;
+}
+
+.detail-section {
+  margin-top: 28rpx;
+}
+
+.detail-section-heading {
+  display: flex;
+  align-items: center;
+}
+
+.heading-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43rpx;
+  height: 47rpx;
+  margin-right: 12rpx;
+  border: 2rpx solid #aa654e;
+  border-radius: 6rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 22rpx;
+  color: #aa654e;
+}
+
+.heading-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #315842;
+}
+
+.heading-subtitle {
+  margin-top: 2rpx;
+  font-size: 15rpx;
+  letter-spacing: 1rpx;
+  color: #aaa18f;
+}
+
+.ingredient-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+  margin-top: 17rpx;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58rpx;
+  padding: 0 16rpx;
+  border: 1rpx solid rgba(161, 134, 91, 0.19);
+  border-radius: 13rpx;
+  background: rgba(255, 251, 243, 0.68);
+}
+
+.ingredient-name {
+  overflow: hidden;
+  font-size: 20rpx;
+  color: #45664f;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ingredient-amount {
+  flex-shrink: 0;
+  margin-left: 10rpx;
+  font-size: 18rpx;
+  color: #998064;
+}
+
+.step-list {
+  margin-top: 17rpx;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15rpx;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 13rpx;
+  border: 1rpx solid rgba(167, 132, 77, 0.38);
+  border-radius: 50%;
+  background: rgba(247, 238, 217, 0.7);
+  font-size: 18rpx;
+  color: #8a6c43;
+}
+
+.step-text {
+  flex: 1;
+  padding-top: 4rpx;
+  font-size: 21rpx;
+  line-height: 1.65;
+  color: #5f685c;
+}
+
+.caution-box {
+  margin-top: 27rpx;
+  padding: 21rpx 20rpx;
+  border: 1rpx solid rgba(171, 91, 68, 0.21);
+  border-radius: 17rpx;
+  background: rgba(249, 237, 228, 0.72);
+}
+
+.caution-heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+  color: #8d5e4d;
+}
+
+.caution-heading-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.caution-title {
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #8d5e4d;
+}
+
+.caution-subtitle {
+  margin-top: 3rpx;
+  font-size: 14rpx;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 1rpx;
+  color: #b29585;
+}
+
+.caution-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32rpx;
+  height: 36rpx;
+  margin-right: 9rpx;
+  border: 2rpx solid #ad654f;
+  border-radius: 5rpx;
+  font-size: 17rpx;
+  color: #ad654f;
+}
+
+.caution-item {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 9rpx;
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: #7e675b;
+}
+
+.caution-dot {
+  flex-shrink: 0;
+  width: 7rpx;
+  height: 7rpx;
+  margin: 12rpx 10rpx 0 0;
+  border-radius: 50%;
+  background: #b0755e;
+}
+
+.sheet-bottom-space {
+  height:
+    calc(
+      env(safe-area-inset-bottom)
+      + 55rpx
+    );
+}
+
+.record-mask {
+  position: fixed;
+  z-index: 55;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(26, 42, 31, 0.47);
+}
+
+.record-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 82vh;
+  overflow: hidden;
+  padding:
+    0
+    28rpx
+    calc(env(safe-area-inset-bottom) + 28rpx);
+  border-radius: 30rpx 30rpx 0 0;
+  background:
+    linear-gradient(
+      180deg,
+      #fbf6eb,
+      #f5eddf
+    );
+  box-shadow:
+    0 -16rpx 38rpx
+    rgba(25, 42, 31, 0.18);
+}
+
+.record-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 0 18rpx;
+}
+
+.record-sheet-kicker {
+  font-size: 18rpx;
+  letter-spacing: 2rpx;
+  color: #9a784a;
+}
+
+.record-sheet-title {
+  margin-top: 6rpx;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2b543d;
+}
+
+.record-recipe-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx;
+  border: 1rpx solid rgba(161, 134, 91, 0.18);
+  border-radius: 17rpx;
+  background: rgba(255, 251, 243, 0.72);
+}
+
+.record-recipe-image {
+  width: 110rpx;
+  height: 86rpx;
+  flex-shrink: 0;
+  border-radius: 10rpx;
+  background: #d8ddcf;
+}
+
+.record-recipe-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 31rpx;
+  color: #57745e;
+}
+
+.record-recipe-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+}
+
+.record-recipe-title {
+  overflow: hidden;
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2b543d;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.record-recipe-desc {
+  overflow: hidden;
+  margin-top: 7rpx;
+  font-size: 19rpx;
+  color: #8a806d;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.record-form {
+  margin-top: 18rpx;
+}
+
+.record-field {
+  margin-top: 19rpx;
+}
+
+.record-field-title {
+  position: relative;
+  padding-left: 18rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #3a5d47;
+}
+
+.record-field-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4rpx;
+  width: 5rpx;
+  height: 25rpx;
+  border-radius: 999rpx;
+  background: #a95745;
+}
+
+.record-segment {
+  display: flex;
+  overflow: hidden;
+  margin-top: 12rpx;
+  border: 1rpx solid rgba(175, 139, 88, 0.35);
+  border-radius: 12rpx;
+  background: rgba(255, 250, 240, 0.62);
+}
+
+.record-segment-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 62rpx;
+  font-size: 24rpx;
+  color: #6f6656;
+}
+
+.record-segment-active {
+  background:
+    linear-gradient(
+      135deg,
+      #315a43,
+      #52745a
+    );
+  color: #fff8e8;
+}
+
+.record-note {
+  box-sizing: border-box;
+  width: 100%;
+  height: 92rpx;
+  margin-top: 20rpx;
+  padding: 17rpx 18rpx;
+  border: 1rpx solid rgba(175, 139, 88, 0.28);
+  border-radius: 13rpx;
+  background: rgba(255, 250, 240, 0.72);
+  font-size: 22rpx;
+  line-height: 1.45;
+  color: #4e5d50;
+}
+
+.record-note-placeholder {
+  color: #aaa18f;
+}
+
+.record-save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 82rpx;
+  margin-top: 22rpx;
+  border-radius: 999rpx;
+  background:
+    linear-gradient(
+      135deg,
+      #315a43,
+      #52745a
+    );
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+  color: #fff8e8;
+  box-shadow:
+    0 10rpx 22rpx
+    rgba(48, 84, 63, 0.2);
+}
+
+@keyframes steamFloat {
+  0% {
+    opacity: 0.28;
+    transform:
+      translateY(8rpx)
+      scale(0.93);
+  }
+
+  50% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translateY(-18rpx)
+      scale(1.08);
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}

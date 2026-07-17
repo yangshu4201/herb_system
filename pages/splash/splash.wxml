@@ -1,0 +1,18 @@
+<view class="splash-page">
+
+<image
+  class="splash-image"
+  src="/images/splash.jpg"
+  mode="aspectFill"
+  fade-in="{{false}}"
+/>
+
+<view
+  class="skip-button"
+  bindtap="skipSplash"
+>
+  <text class="skip-text">跳过</text>
+  <text class="countdown-text">{{countdown}}</text>
+</view>
+
+</view>

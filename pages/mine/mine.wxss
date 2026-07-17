@@ -1,0 +1,1367 @@
+.mine-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #f3e7d1;
+}
+
+.paper-bg {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 16% 8%, rgba(255, 255, 255, 0.65), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(205, 174, 112, 0.22), transparent 34%),
+    radial-gradient(circle at 30% 78%, rgba(99, 126, 91, 0.10), transparent 32%),
+    linear-gradient(180deg, #f8efdc 0%, #f1e2c7 55%, #ead4ae 100%);
+}
+
+.paper-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(121, 91, 54, 0.035) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(121, 91, 54, 0.025) 1rpx, transparent 1rpx);
+  background-size: 34rpx 34rpx;
+  opacity: 0.65;
+}
+
+.ink-mountain {
+  position: fixed;
+  z-index: 1;
+  border-radius: 50%;
+  background: rgba(50, 83, 64, 0.10);
+  filter: blur(1rpx);
+}
+
+.mountain-one {
+  left: -160rpx;
+  top: 170rpx;
+  width: 520rpx;
+  height: 210rpx;
+  transform: rotate(-8deg);
+}
+
+.mountain-two {
+  right: -190rpx;
+  top: 300rpx;
+  width: 560rpx;
+  height: 240rpx;
+  transform: rotate(10deg);
+}
+
+.mountain-three {
+  left: 120rpx;
+  bottom: 30rpx;
+  width: 640rpx;
+  height: 230rpx;
+  background: rgba(74, 93, 72, 0.07);
+}
+
+.cloud {
+  position: fixed;
+  z-index: 1;
+  width: 220rpx;
+  height: 70rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid rgba(129, 103, 64, 0.15);
+  opacity: 0.55;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 2rpx solid rgba(129, 103, 64, 0.15);
+  background: rgba(248, 239, 220, 0.28);
+}
+
+.cloud::before {
+  left: 38rpx;
+  top: -28rpx;
+  width: 82rpx;
+  height: 82rpx;
+}
+
+.cloud::after {
+  right: 36rpx;
+  top: -18rpx;
+  width: 66rpx;
+  height: 66rpx;
+}
+
+.cloud-one {
+  left: -74rpx;
+  top: 88rpx;
+}
+
+.cloud-two {
+  right: -92rpx;
+  top: 520rpx;
+  transform: scale(0.82);
+}
+
+.bamboo-wrap {
+  position: fixed;
+  right: 12rpx;
+  top: 52rpx;
+  width: 210rpx;
+  height: 210rpx;
+  z-index: 1;
+  opacity: 0.42;
+}
+
+.bamboo-stem {
+  position: absolute;
+  right: 68rpx;
+  top: 0;
+  width: 12rpx;
+  height: 220rpx;
+  border-radius: 999rpx;
+  background: rgba(43, 91, 63, 0.46);
+  transform: rotate(16deg);
+}
+
+.bamboo-leaf {
+  position: absolute;
+  width: 92rpx;
+  height: 24rpx;
+  border-radius: 100% 0 100% 0;
+  background: rgba(43, 91, 63, 0.48);
+}
+
+.leaf-1 {
+  right: 82rpx;
+  top: 50rpx;
+  transform: rotate(-28deg);
+}
+
+.leaf-2 {
+  right: 12rpx;
+  top: 86rpx;
+  transform: rotate(18deg);
+}
+
+.leaf-3 {
+  right: 92rpx;
+  top: 126rpx;
+  transform: rotate(-18deg);
+}
+
+.mine-scroll {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 92rpx 32rpx 0;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 34rpx;
+}
+
+.page-title {
+  margin: 0 22rpx;
+  color: #1f5a43;
+  font-size: 58rpx;
+  font-weight: 700;
+  letter-spacing: 10rpx;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.title-side-line {
+  width: 96rpx;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(135, 102, 56, 0.58), transparent);
+}
+
+.profile-scroll-card {
+  position: relative;
+  min-height: 184rpx;
+  padding: 34rpx 28rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border-radius: 30rpx;
+  background:
+    linear-gradient(90deg, rgba(129, 86, 45, 0.08), transparent 11%, transparent 89%, rgba(129, 86, 45, 0.08)),
+    linear-gradient(135deg, rgba(255, 252, 242, 0.98), rgba(245, 229, 197, 0.96));
+  border: 2rpx solid rgba(173, 133, 73, 0.42);
+  box-shadow:
+    0 18rpx 36rpx rgba(91, 61, 30, 0.14),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.78);
+  overflow: hidden;
+}
+
+.scroll-stick {
+  position: absolute;
+  top: 18rpx;
+  width: 14rpx;
+  height: calc(100% - 36rpx);
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #a97945, #6c4325);
+  box-shadow: inset 2rpx 0 3rpx rgba(255, 255, 255, 0.28);
+}
+
+.stick-left {
+  left: 14rpx;
+}
+
+.stick-right {
+  right: 14rpx;
+}
+
+.seal-corner {
+  position: absolute;
+  right: 40rpx;
+  bottom: 22rpx;
+  width: 58rpx;
+  height: 58rpx;
+  line-height: 58rpx;
+  text-align: center;
+  border: 3rpx solid rgba(151, 54, 45, 0.8);
+  color: rgba(151, 54, 45, 0.82);
+  font-size: 30rpx;
+  font-weight: 700;
+  transform: rotate(-8deg);
+  font-family: "STKaiti", "KaiTi", serif;
+  opacity: 0.75;
+}
+
+.avatar-btn {
+  position: relative;
+  z-index: 2;
+  width: 132rpx;
+  height: 132rpx;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  overflow: visible;
+  line-height: normal;
+  flex-shrink: 0;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-img {
+  width: 132rpx;
+  height: 132rpx;
+  display: block;
+  border-radius: 50%;
+  border: 4rpx solid rgba(176, 132, 65, 0.75);
+  box-sizing: border-box;
+}
+
+.avatar-default {
+  position: relative;
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4rpx solid rgba(176, 132, 65, 0.75);
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #244f3c, #6e865c);
+}
+
+.avatar-word {
+  position: absolute;
+  left: 0;
+  top: 20rpx;
+  width: 100%;
+  text-align: center;
+  color: #fff3cf;
+  font-size: 62rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+  z-index: 3;
+}
+
+.avatar-moon {
+  position: absolute;
+  right: 22rpx;
+  top: 20rpx;
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  background: rgba(231, 194, 96, 0.92);
+}
+
+.avatar-cloud {
+  position: absolute;
+  height: 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 243, 207, 0.42);
+}
+
+.avatar-cloud-a {
+  left: 18rpx;
+  bottom: 36rpx;
+  width: 76rpx;
+}
+
+.avatar-cloud-b {
+  right: 14rpx;
+  bottom: 24rpx;
+  width: 54rpx;
+}
+
+.profile-info {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+}
+
+.user-name {
+  max-width: 250rpx;
+  color: #2f2b22;
+  font-size: 38rpx;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name-edit {
+  margin-left: 14rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  color: #8c6a32;
+  background: rgba(174, 134, 68, 0.13);
+  font-size: 22rpx;
+}
+
+.profile-state {
+  display: inline-block;
+  margin-top: 16rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+}
+
+.state-done {
+  color: #235b41;
+  background: rgba(43, 107, 77, 0.13);
+}
+
+.state-wait {
+  color: #9a6325;
+  background: rgba(174, 118, 45, 0.14);
+}
+
+.profile-btn-fixed {
+  position: relative;
+  z-index: 5;
+  display: block;
+  width: 172rpx;
+  height: 62rpx;
+  line-height: 62rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #1f5a43, #2d7354);
+  color: #fffaf0;
+  font-size: 25rpx;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8rpx 18rpx rgba(31, 90, 67, 0.28);
+}
+
+.data-plate {
+  margin-top: 24rpx;
+  min-height: 160rpx;
+  padding: 28rpx 14rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border-radius: 32rpx;
+  background:
+    linear-gradient(135deg, rgba(255, 252, 242, 0.96), rgba(244, 228, 198, 0.94));
+  border: 2rpx solid rgba(173, 133, 73, 0.34);
+  box-shadow: 0 14rpx 30rpx rgba(91, 61, 30, 0.11);
+}
+
+.plate-item {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.plate-mark {
+  width: 58rpx;
+  height: 58rpx;
+  line-height: 58rpx;
+  margin: 0 auto 12rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 25rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.green-mark {
+  color: #245b42;
+  background: rgba(43, 107, 77, 0.13);
+}
+
+.brown-mark {
+  color: #83552b;
+  background: rgba(135, 87, 44, 0.13);
+}
+
+.gold-mark {
+  color: #8c6a32;
+  background: rgba(178, 137, 62, 0.15);
+}
+
+.plate-value {
+  padding: 0 8rpx;
+  color: #2f2b22;
+  font-size: 28rpx;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plate-value.number {
+  color: #1f5a43;
+  font-size: 36rpx;
+}
+
+.plate-label {
+  margin-top: 8rpx;
+  color: #8a7d68;
+  font-size: 23rpx;
+}
+
+.plate-divider {
+  width: 1rpx;
+  height: 82rpx;
+  background: linear-gradient(180deg, transparent, rgba(139, 102, 56, 0.34), transparent);
+}
+
+.section-card {
+  margin-top: 24rpx;
+  padding: 30rpx 26rpx 28rpx;
+  box-sizing: border-box;
+  border-radius: 32rpx;
+  background:
+    linear-gradient(135deg, rgba(255, 252, 242, 0.97), rgba(244, 228, 198, 0.94));
+  border: 2rpx solid rgba(173, 133, 73, 0.34);
+  box-shadow: 0 14rpx 30rpx rgba(91, 61, 30, 0.11);
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26rpx;
+}
+
+.section-title {
+  margin: 0 18rpx;
+  color: #2f2b22;
+  font-size: 31rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.section-deco {
+  width: 76rpx;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(151, 111, 57, 0.48), transparent);
+}
+
+.function-grid {
+  display: flex;
+  justify-content: space-between;
+}
+
+.function-item {
+  width: 19%;
+  text-align: center;
+}
+
+.ancient-icon {
+  position: relative;
+  width: 112rpx;
+  height: 112rpx;
+  margin: 0 auto;
+  border-radius: 28rpx;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.65), transparent 28%),
+    linear-gradient(135deg, #f5e5c7, #e7cfa5);
+  border: 2rpx solid rgba(165, 122, 58, 0.38);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.74);
+  overflow: hidden;
+}
+
+.function-name {
+  margin-top: 16rpx;
+  color: #332e25;
+  font-size: 26rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 五个功能图标 */
+.paper-main {
+  position: absolute;
+  left: 32rpx;
+  top: 22rpx;
+  width: 50rpx;
+  height: 68rpx;
+  border-radius: 8rpx;
+  background: #fff7e5;
+  border: 3rpx solid #738b5d;
+}
+
+.paper-line {
+  position: absolute;
+  left: 45rpx;
+  width: 28rpx;
+  height: 4rpx;
+  border-radius: 999rpx;
+  background: #b48b4b;
+  z-index: 2;
+}
+
+.line-a {
+  top: 45rpx;
+}
+
+.line-b {
+  top: 60rpx;
+}
+
+.paper-red-seal {
+  position: absolute;
+  left: 62rpx;
+  top: 70rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #9a3e34;
+  z-index: 2;
+}
+
+.book-cover {
+  position: absolute;
+  left: 32rpx;
+  top: 24rpx;
+  width: 54rpx;
+  height: 66rpx;
+  border-radius: 8rpx;
+  background: #48685c;
+  border: 3rpx solid #2d4e43;
+}
+
+.book-page-line {
+  position: absolute;
+  left: 60rpx;
+  top: 27rpx;
+  width: 3rpx;
+  height: 62rpx;
+  background: rgba(255, 243, 207, 0.58);
+}
+
+.book-tie {
+  position: absolute;
+  left: 42rpx;
+  top: 50rpx;
+  width: 36rpx;
+  height: 4rpx;
+  border-radius: 999rpx;
+  background: #d7b36b;
+}
+
+.audit-scroll {
+  position: absolute;
+  left: 28rpx;
+  top: 26rpx;
+  width: 50rpx;
+  height: 62rpx;
+  border-radius: 10rpx;
+  background: #fff6df;
+  border: 3rpx solid #a77c43;
+}
+
+.audit-lens {
+  position: absolute;
+  right: 22rpx;
+  top: 42rpx;
+  width: 30rpx;
+  height: 30rpx;
+  border: 5rpx solid #2f6048;
+  border-radius: 50%;
+}
+
+.audit-handle {
+  position: absolute;
+  right: 20rpx;
+  top: 72rpx;
+  width: 28rpx;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: #2f6048;
+  transform: rotate(45deg);
+}
+
+.bowl-steam {
+  position: absolute;
+  top: 23rpx;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: rgba(112, 80, 48, 0.48);
+}
+
+.steam-a {
+  left: 44rpx;
+  transform: rotate(-12deg);
+}
+
+.steam-b {
+  left: 64rpx;
+  transform: rotate(14deg);
+}
+
+.bowl-body {
+  position: absolute;
+  left: 25rpx;
+  top: 58rpx;
+  width: 66rpx;
+  height: 32rpx;
+  border-radius: 0 0 38rpx 38rpx;
+  background: #738b5d;
+}
+
+.bowl-body::before {
+  content: "";
+  position: absolute;
+  left: -5rpx;
+  top: -9rpx;
+  width: 76rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #fff6df;
+  border: 3rpx solid #738b5d;
+}
+
+.herb-book {
+  position: absolute;
+  left: 34rpx;
+  top: 24rpx;
+  width: 48rpx;
+  height: 68rpx;
+  border-radius: 7rpx;
+  background: #42695e;
+  border: 3rpx solid #294a40;
+}
+
+.herb-leaf {
+  position: absolute;
+  width: 30rpx;
+  height: 15rpx;
+  border-radius: 100% 0 100% 0;
+  background: #7e9a65;
+}
+
+.leaf-left {
+  left: 25rpx;
+  top: 46rpx;
+  transform: rotate(-36deg);
+}
+
+.leaf-right {
+  right: 24rpx;
+  top: 58rpx;
+  transform: rotate(24deg);
+}
+
+.service-card {
+  margin-bottom: 24rpx;
+}
+
+.service-item {
+  width: 100%;
+  height: 92rpx;
+  padding: 0 4rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1rpx dashed rgba(139, 102, 56, 0.26);
+}
+
+.service-button {
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  line-height: normal;
+  text-align: left;
+}
+
+.service-button::after {
+  border: none;
+}
+
+.no-border {
+  border-bottom: none;
+}
+
+.service-left {
+  display: flex;
+  align-items: center;
+}
+
+.service-seal {
+  width: 54rpx;
+  height: 54rpx;
+  line-height: 54rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  color: #8c3e32;
+  border: 2rpx solid rgba(140, 62, 50, 0.58);
+  font-size: 25rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.service-text {
+  margin-left: 22rpx;
+  color: #332e25;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.service-arrow {
+  color: #8a6a36;
+  font-size: 46rpx;
+}
+
+.setting-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(38, 29, 18, 0.36);
+}
+
+.setting-panel {
+  position: fixed;
+  left: 34rpx;
+  right: 34rpx;
+  bottom: 42rpx;
+  z-index: 999;
+  padding: 34rpx 30rpx 30rpx;
+  box-sizing: border-box;
+  border-radius: 34rpx;
+  background:
+    linear-gradient(135deg, rgba(255, 252, 242, 0.98), rgba(243, 225, 190, 0.98));
+  border: 2rpx solid rgba(173, 133, 73, 0.42);
+  box-shadow: 0 20rpx 46rpx rgba(61, 42, 23, 0.24);
+}
+
+.setting-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.setting-title {
+  color: #1f5a43;
+  font-size: 38rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.setting-close {
+  width: 54rpx;
+  height: 54rpx;
+  line-height: 50rpx;
+  text-align: center;
+  border-radius: 50%;
+  color: #8a6a36;
+  background: rgba(139, 102, 56, 0.12);
+  font-size: 40rpx;
+}
+
+.setting-block {
+  margin-top: 26rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 248, 234, 0.74);
+  border: 1rpx solid rgba(184, 144, 78, 0.26);
+}
+
+.setting-block-title {
+  margin-bottom: 20rpx;
+  color: #2f2b22;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.setting-user-row {
+  display: flex;
+  align-items: center;
+}
+
+.setting-avatar-btn {
+  width: 108rpx;
+  height: 108rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: transparent;
+  overflow: hidden;
+  line-height: normal;
+}
+
+.setting-avatar-btn::after {
+  border: none;
+}
+
+.setting-avatar-img {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  display: block;
+}
+
+.setting-avatar-default {
+  width: 108rpx;
+  height: 108rpx;
+  line-height: 108rpx;
+  text-align: center;
+  border-radius: 50%;
+  color: #fff3cf;
+  background: linear-gradient(145deg, #244f3c, #6e865c);
+  font-size: 46rpx;
+  font-weight: 700;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+.setting-user-main {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.setting-label {
+  margin-bottom: 12rpx;
+  color: #8a7d68;
+  font-size: 24rpx;
+}
+
+.nickname-input {
+  width: 100%;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  border-radius: 18rpx;
+  background: #fff8e8;
+  color: #2f2b22;
+  font-size: 28rpx;
+}
+
+.nickname-placeholder {
+  color: #b7a78d;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.location-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.location-desc {
+  color: #756b5d;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.location-time {
+  margin-top: 8rpx;
+  color: #9a7238;
+  font-size: 22rpx;
+}
+
+.location-manage-only {
+  margin-left: 18rpx;
+  width: 132rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  color: #fffaf0;
+  background: #1f5a43;
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.setting-actions {
+  display: flex;
+  gap: 22rpx;
+  margin-top: 30rpx;
+}
+
+.cancel-btn,
+.save-btn {
+  flex: 1;
+  height: 74rpx;
+  line-height: 74rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  color: #715f48;
+  background: rgba(139, 102, 56, 0.13);
+}
+
+.save-btn {
+  color: #fffaf0;
+  background: linear-gradient(135deg, #1f5a43, #2d7354);
+  box-shadow: 0 8rpx 18rpx rgba(31, 90, 67, 0.24);
+}
+
+.bottom-space {
+  height: 130rpx;
+}
+
+.seal-corner {
+  display: none !important;
+}
+
+.scroll-stick {
+  display: none !important;
+}
+
+/* 1. 整个页面最底层背景：必须是 #f5eddf */
+page,
+.mine-page,
+.page,
+.mine-container,
+.mine-wrapper,
+.mine-content,
+.content,
+.container,
+.scroll-view,
+.scroll-container,
+.scroll-content,
+.main-content,
+.mine-body,
+.body,
+.wrapper {
+  background: #f5eddf !important;
+  background-color: #f5eddf !important;
+  background-image: none !important;
+}
+
+/* 2. 顶部导航区域也统一为 #f5eddf */
+.nav-bar,
+.custom-nav,
+.mine-header,
+.header,
+.profile-header,
+.top-area,
+.nav-placeholder,
+.status-bar {
+  background: #f5eddf !important;
+  background-color: #f5eddf !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* 3. 所有模块外层、功能框外部区域：必须是 #f5eddf */
+.profile-section,
+.data-section,
+.function-section,
+.function-wrap,
+.function-area,
+.function-block,
+.function-grid,
+.function-list,
+.function-list-wrap,
+.function-grid-wrap,
+.service-section,
+.service-section-wrap,
+.service-wrap,
+.service-area,
+.service-block,
+.service-list,
+.service-list-wrap,
+.setting-section,
+.setting-wrap,
+.setting-list,
+.panel-section,
+.panel-wrap,
+.panel-list,
+.module-section,
+.section-wrap,
+.mine-section,
+.card-section,
+.banner-wrap,
+.banner-section,
+.banner-list {
+  background: #f5eddf !important;
+  background-color: #f5eddf !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* 4. 标题行外部，也不能出现深棕底 */
+.section-header,
+.module-header,
+.function-header,
+.service-header,
+.setting-header,
+.title-row,
+.section-title-row,
+.module-title-row,
+.function-title-row,
+.service-title-row {
+  background: #f5eddf !important;
+  background-color: #f5eddf !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* 5. 个人信息大卡片：参考截图浅米白卡片 */
+.profile-card,
+.profile-scroll-card,
+.user-card,
+.mine-user-card {
+  background:
+    linear-gradient(135deg, #fffaf1 0%, #fbf2e5 100%) !important;
+  background-color: #fffaf1 !important;
+  border: 2rpx solid rgba(194, 160, 104, 0.22) !important;
+  border-radius: 28rpx !important;
+  box-shadow: 0 8rpx 22rpx rgba(116, 84, 42, 0.08) !important;
+  color: #315846 !important;
+}
+
+/* 6. 数据卡、常用功能、更多服务的大功能框 */
+.data-plate,
+.data-card,
+.stat-card,
+.health-card,
+.function-card,
+.grid-card,
+.menu-card,
+.feature-card,
+.service-card,
+.setting-card,
+.panel-card,
+.location-card,
+.permission-card,
+.record-card,
+.info-card,
+.section-card,
+.list-card {
+  background:
+    linear-gradient(135deg, #fffaf1 0%, #fbf2e5 100%) !important;
+  background-color: #fffaf1 !important;
+  background-image:
+    linear-gradient(135deg, #fffaf1 0%, #fbf2e5 100%) !important;
+  border: 2rpx solid rgba(194, 160, 104, 0.20) !important;
+  border-radius: 24rpx !important;
+  box-shadow: 0 8rpx 20rpx rgba(116, 84, 42, 0.075) !important;
+}
+
+/* 7. 常用功能、更多服务里面的每个小功能项 */
+.function-item,
+.grid-item,
+.menu-item,
+.service-item,
+.setting-item,
+.panel-item,
+.list-item,
+.card-item {
+  background:
+    linear-gradient(135deg, #fffaf1 0%, #f8efe1 100%) !important;
+  background-color: #fffaf1 !important;
+  background-image:
+    linear-gradient(135deg, #fffaf1 0%, #f8efe1 100%) !important;
+  border: 2rpx solid rgba(194, 160, 104, 0.18) !important;
+  border-radius: 22rpx !important;
+  box-shadow: 0 6rpx 16rpx rgba(116, 84, 42, 0.06) !important;
+}
+
+/* 8. 卡片内部不要再有深色底 */
+.profile-inner,
+.card-inner,
+.panel-inner,
+.service-inner,
+.setting-inner,
+.function-inner,
+.item-inner,
+.inner-card {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* 9. 隐藏所有深色背景图、山水、遮罩、卷轴棕色条 */
+.bg-layer,
+.page-bg,
+.ink-bg,
+.ink-mountain,
+.mountain-layer,
+.cloud-layer,
+.bamboo-layer,
+.decor-layer,
+.mine-bg,
+.bg-decoration,
+.bg-image,
+.background-image,
+.ink-decoration,
+.dark-mask,
+.deep-bg,
+.mask-layer,
+.shadow-layer,
+.bg-mask,
+.mine-mask,
+.scroll-stick,
+.seal-corner,
+.stick-left,
+.stick-right,
+.stick-bottom,
+.dark-line,
+.deep-line,
+.vertical-stick,
+.red-seal,
+.corner-seal {
+  display: none !important;
+  opacity: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* 10. 页面标题、模块标题：墨绿色 */
+.mine-title,
+.nav-title,
+.page-title,
+.header-title,
+.section-title,
+.module-title,
+.function-section-title,
+.service-section-title,
+.function-title-main,
+.service-title-main {
+  color: #2c604b !important;
+  background: transparent !important;
+  background-image: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+/* 11. 主文字颜色 */
+.user-name,
+.profile-name,
+.nickname,
+.profile-main,
+.function-title,
+.grid-title,
+.menu-title,
+.feature-title,
+.service-title,
+.setting-title,
+.panel-title,
+.item-title,
+.location-title {
+  color: #315846 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+
+/* 12. 副文字颜色 */
+.profile-sub,
+.user-sub,
+.profile-meta,
+.mine-meta,
+.location-desc,
+.setting-desc,
+.function-desc,
+.grid-desc,
+.menu-desc,
+.feature-desc,
+.service-desc,
+.panel-desc,
+.item-desc,
+.update-time,
+.time-text {
+  color: #8b7a5d !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+
+/* 13. 图标：浅金底 + 墨绿图标，贴近前三页 */
+.function-icon,
+.grid-icon,
+.menu-icon,
+.feature-icon,
+.service-icon,
+.setting-icon,
+.panel-icon,
+.icon-wrap {
+  background: rgba(204, 166, 99, 0.18) !important;
+  background-color: rgba(204, 166, 99, 0.18) !important;
+  background-image: none !important;
+  color: #2c604b !important;
+  box-shadow: none !important;
+}
+
+/* 14. 按钮：保留深绿色点缀 */
+.profile-btn-fixed,
+.profile-action,
+.mine-profile-btn,
+.location-manage-only,
+.action-btn,
+.primary-btn {
+  background: #2c604b !important;
+  background-color: #2c604b !important;
+  background-image: none !important;
+  color: #fffaf0 !important;
+  border: none !important;
+  box-shadow: 0 6rpx 14rpx rgba(44, 96, 75, 0.16) !important;
+}
+
+/* 15. 分割线：浅金棕 */
+.divider,
+.line,
+.section-line,
+.item-line {
+  background: rgba(194, 160, 104, 0.16) !important;
+}
+
+/* 16. 箭头颜色 */
+.arrow,
+.right-arrow,
+.more-arrow {
+  color: #b08a52 !important;
+  opacity: 0.7 !important;
+}
+/* ===== 我的页字体统一改为楷体 ===== */
+
+page,
+.mine-page,
+.mine-page view,
+.mine-page text,
+.mine-page button,
+.mine-page input,
+.mine-page textarea,
+.mine-page navigator,
+.mine-container,
+.mine-container view,
+.mine-container text,
+.mine-container button,
+.mine-container input,
+.mine-container textarea,
+.mine-container navigator {
+  font-family: "KaiTi", "STKaiti", "楷体", "楷体_GB2312", serif !important;
+}
+
+/* 顶部标题 */
+.mine-title,
+.nav-title,
+.page-title,
+.header-title {
+  font-family: "KaiTi", "STKaiti", "楷体", "楷体_GB2312", serif !important;
+  font-weight: 700 !important;
+}
+
+/* 用户信息文字 */
+.user-name,
+.profile-name,
+.nickname,
+.profile-main,
+.profile-sub,
+.user-sub,
+.profile-meta,
+.mine-meta {
+  font-family: "KaiTi", "STKaiti", "楷体", "楷体_GB2312", serif !important;
+}
+
+/* 常用功能、更多服务标题 */
+.section-title,
+.module-title,
+.function-section-title,
+.service-section-title,
+.function-title-main,
+.service-title-main {
+  font-family: "KaiTi", "STKaiti", "楷体", "楷体_GB2312", serif !important;
+  font-weight: 700 !important;
+}
+
+/* 功能卡片文字 */
+.function-title,
+.grid-title,
+.menu-title,
+.feature-title,
+.service-title,
+.setting-title,
+.panel-title,
+.item-title,
+.location-title {
+  font-family: "KaiTi", "STKaiti", "楷体", "楷体_GB2312", serif !important;
+  font-weight: 600 !important;
+}
+
+/* 副标题、描述、时间 */
+.function-desc,
+.grid-desc,
+.menu-desc,
+.feature-desc,
+service-desc,
+.setting-desc,
+.panel-desc,
+.item-desc,
+.location-desc,
+.update-time,
+.time-text {
+  font-family: "KaiTi", "STKaiti", "楷体", "楷体_GB2312", serif !important;
+}
+
+/* 按钮文字 */
+.profile-btn-fixed,
+.profile-action,
+.mine-profile-btn,
+.location-manage-only,
+.action-btn,
+.primary-btn {
+  font-family: "KaiTi", "STKaiti", "楷体", "楷体_GB2312", serif !important;
+  font-weight: 600 !important;
+}

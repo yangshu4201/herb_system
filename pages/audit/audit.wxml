@@ -1,0 +1,639 @@
+<view class="page theme-{{auditTheme.key}}">
+  <image
+    class="page-background"
+    src="/images/index/home-bg.jpg"
+    mode="aspectFill"
+  />
+
+  <view class="page-mask"></view>
+
+  <view class="content">
+    <!-- 品牌 -->
+    <view class="brand-row">
+      <view class="brand-name">
+        膳安录
+      </view>
+
+      <view class="brand-seal">
+        查
+      </view>
+    </view>
+
+    <!-- 当前体质 -->
+    <view class="paper-card profile-card">
+      <view class="profile-heading">
+        <view class="profile-person">
+          <view class="profile-person-head"></view>
+          <view class="profile-person-body"></view>
+        </view>
+
+        <view class="profile-title">
+          当前体质
+        </view>
+
+        <view
+          class="profile-action"
+          bindtap="goProfile"
+        >
+          {{profileCompleted ? '修改档案' : '去完善'}}
+          <text class="profile-arrow">›</text>
+        </view>
+      </view>
+
+      <view
+        wx:if="{{profileTags.length}}"
+        class="profile-tags"
+      >
+        <view
+          wx:for="{{profileTags}}"
+          wx:key="*this"
+          class="profile-tag"
+        >
+          <view class="mini-herb-leaf"></view>
+          <text>{{item}}</text>
+        </view>
+      </view>
+
+      <view
+        wx:else
+        class="profile-empty"
+      >
+        完善档案后，药方审查将结合体质、症状和饮食禁忌进行分析
+      </view>
+
+      <!-- 本草枝装饰 -->
+      <view class="profile-herb">
+        <view class="profile-herb-stem"></view>
+        <view class="profile-herb-leaf herb-leaf-1"></view>
+        <view class="profile-herb-leaf herb-leaf-2"></view>
+        <view class="profile-herb-leaf herb-leaf-3"></view>
+        <view class="profile-herb-berry herb-berry-1"></view>
+        <view class="profile-herb-berry herb-berry-2"></view>
+      </view>
+    </view>
+
+    <!-- 三种录入方式 -->
+    <view class="paper-card input-card">
+      <view class="mode-tabs">
+        <view
+          class="mode-tab {{mode === 'camera' ? 'mode-tab-active' : ''}}"
+          data-mode="camera"
+          bindtap="switchMode"
+        >
+          <view class="tab-camera">
+            <view class="tab-camera-top"></view>
+            <view class="tab-camera-body">
+              <view class="tab-camera-lens"></view>
+            </view>
+          </view>
+
+          <view class="mode-label">
+            拍照识方
+          </view>
+        </view>
+
+        <view
+          class="mode-tab {{mode === 'manual' ? 'mode-tab-active' : ''}}"
+          data-mode="manual"
+          bindtap="switchMode"
+        >
+          <view class="tab-brush">
+            <view class="brush-handle"></view>
+            <view class="brush-tip"></view>
+          </view>
+
+          <view class="mode-label">
+            手动录入
+          </view>
+        </view>
+
+        <view
+          class="mode-tab {{mode === 'album' ? 'mode-tab-active' : ''}}"
+          data-mode="album"
+          bindtap="switchMode"
+        >
+          <view class="tab-scroll">
+            <view class="scroll-paper"></view>
+            <view class="scroll-top"></view>
+            <view class="scroll-bottom"></view>
+          </view>
+
+          <view class="mode-label">
+            上传图片
+          </view>
+        </view>
+      </view>
+
+      <view
+        wx:if="{{imagePath}}"
+        class="image-preview-row"
+      >
+        <image
+          class="image-preview"
+          src="{{imagePath}}"
+          mode="aspectFill"
+          bindtap="previewImage"
+        />
+
+        <view class="image-preview-copy">
+          <view class="image-preview-title">
+            药方图片已识别
+          </view>
+
+          <view class="image-preview-desc">
+            可在下方继续修改识别文字，再点击开始审查
+          </view>
+        </view>
+
+        <view
+          class="image-reset"
+          bindtap="reselectImage"
+        >
+          重选
+        </view>
+      </view>
+
+      <view
+        wx:if="{{ocrLoading || ocrStatusText}}"
+        class="inline-status {{ocrLoading ? 'inline-status-running' : ''}}"
+      >
+        <view class="inline-status-icon">
+          <view
+            wx:if="{{ocrLoading}}"
+            class="status-spinner"
+          ></view>
+
+          <view
+            wx:else
+            class="status-herb-mark"
+          >
+            药
+          </view>
+        </view>
+
+        <view class="inline-status-text">
+          {{ocrStatusText}}
+        </view>
+      </view>
+
+      <!-- 无论选择哪种方式，文本框始终保留，OCR 后也能继续修改 -->
+      <view class="prescription-box">
+        <textarea
+          class="prescription-textarea"
+          value="{{prescriptionText}}"
+          maxlength="500"
+          placeholder="手动输入或识别药方，例如：黄芪 15g、党参 12g、山药 20g"
+          placeholder-class="textarea-placeholder"
+          bindinput="onPrescriptionInput"
+        />
+
+        <view class="textarea-count">
+          {{textCount}}/500
+        </view>
+
+        <!-- 中药材切片与红枣装饰 -->
+        <view class="prescription-herbs">
+          <view class="root-slice root-slice-1"></view>
+          <view class="root-slice root-slice-2"></view>
+          <view class="root-stick root-stick-1"></view>
+          <view class="root-stick root-stick-2"></view>
+          <view class="red-date red-date-1"></view>
+          <view class="red-date red-date-2"></view>
+          <view class="red-date red-date-3"></view>
+        </view>
+      </view>
+
+      <button
+        class="audit-button {{auditLoading ? 'audit-button-loading' : ''}}"
+        disabled="{{auditLoading || ocrLoading}}"
+        bindtap="startAudit"
+      >
+        {{auditLoading ? '正在审查' : '开始审查'}}
+      </button>
+
+      <view
+        wx:if="{{auditLoading}}"
+        class="audit-process"
+      >
+        <view class="audit-process-dots">
+          <view class="process-dot dot-one"></view>
+          <view class="process-dot dot-two"></view>
+          <view class="process-dot dot-three"></view>
+        </view>
+
+        <view class="audit-process-text">
+          正在结合药方配伍、个人体质与检索证据进行审查
+        </view>
+      </view>
+    </view>
+
+    <!-- 审查结果 -->
+    <view
+      wx:if="{{hasResult}}"
+      id="auditResultSection"
+      class="result-section"
+    >
+      <view class="paper-card result-card">
+        <view class="section-heading">
+          <view class="gold-ruyi">
+            <view class="ruyi-core"></view>
+          </view>
+
+          <view class="section-title">
+            审查结果
+          </view>
+
+          <view class="section-gold-line"></view>
+        </view>
+
+        <view class="result-board">
+          <!-- 左侧结论 -->
+          <view class="result-status {{resultView.statusClass}}">
+            <view class="medicine-gourd">
+              <view class="gourd-mouth"></view>
+              <view class="gourd-neck"></view>
+              <view class="gourd-upper"></view>
+              <view class="gourd-lower"></view>
+              <view class="gourd-mark">✓</view>
+            </view>
+
+            <view class="status-title">
+              {{resultView.statusText}}
+            </view>
+
+            <view class="status-desc">
+              {{resultView.statusDesc}}
+            </view>
+          </view>
+
+          <!-- 中间评分 -->
+          <view class="score-wrap">
+            <view
+              class="score-circle"
+              style="{{resultView.progressStyle}}"
+            >
+              <view class="score-circle-inner">
+                <view class="score-number">
+                  {{resultView.score}}
+                </view>
+
+                <view class="score-label">
+                  安全评分
+                </view>
+              </view>
+            </view>
+
+            <view class="score-gold-dot score-dot-left"></view>
+            <view class="score-gold-dot score-dot-right"></view>
+          </view>
+
+          <!-- 右侧简明结论 -->
+          <view class="result-brief">
+            <view
+              wx:for="{{resultView.briefLines}}"
+              wx:key="*this"
+              class="brief-item"
+            >
+              <view class="brief-herb">
+                <view class="brief-herb-stem"></view>
+                <view class="brief-herb-leaf"></view>
+              </view>
+
+              <view class="brief-text">
+                {{item}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 风险提示 -->
+      <view class="paper-card risk-card">
+        <view class="section-heading">
+          <view class="gold-ruyi">
+            <view class="ruyi-core"></view>
+          </view>
+
+          <view class="section-title">
+            风险提示
+          </view>
+
+          <view class="section-gold-line"></view>
+        </view>
+
+        <view class="risk-grid">
+          <!-- 药葫芦：风险项 -->
+          <view class="risk-item">
+            <view class="risk-tcm-icon">
+              <view class="mini-gourd">
+                <view class="mini-gourd-top"></view>
+                <view class="mini-gourd-bottom"></view>
+              </view>
+            </view>
+
+            <view class="risk-copy">
+              <view class="risk-title">
+                风险项目
+              </view>
+
+              <view class="risk-value">
+                {{resultView.findingCount}} 项需关注
+              </view>
+            </view>
+          </view>
+
+          <!-- 药臼：体质 -->
+          <view class="risk-item">
+            <view class="risk-tcm-icon">
+              <view class="mortar-icon">
+                <view class="mortar-stick"></view>
+                <view class="mortar-bowl"></view>
+              </view>
+            </view>
+
+            <view class="risk-copy">
+              <view class="risk-title">
+                体质参考
+              </view>
+
+              <view class="risk-value">
+                {{profileDisplay.constitution}}
+              </view>
+            </view>
+          </view>
+
+          <!-- 处方笺：提醒 -->
+          <view class="risk-item risk-item-wide">
+            <view class="risk-tcm-icon">
+              <view class="prescription-scroll">
+                <view class="prescription-line line-1"></view>
+                <view class="prescription-line line-2"></view>
+                <view class="prescription-seal">审</view>
+              </view>
+            </view>
+
+            <view class="risk-copy">
+              <view class="risk-title">
+                用方提醒
+              </view>
+
+              <view class="risk-value risk-value-wrap">
+                {{auditTheme.riskHint}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view
+          wx:if="{{resultView.compactFindings.length}}"
+          class="compact-findings"
+        >
+          <view
+            wx:for="{{resultView.compactFindings}}"
+            wx:key="id"
+            class="compact-finding"
+          >
+            <view class="finding-herb-seal">
+              药
+            </view>
+
+            <view class="compact-finding-main">
+              {{item.conclusion}}
+            </view>
+
+            <view class="severity-pill {{item.severityClass}}">
+              {{item.severityText}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 配伍分析 -->
+      <view class="paper-card analysis-card">
+        <image
+          class="analysis-mountain"
+          src="/images/index/home-bg.jpg"
+          mode="aspectFill"
+        />
+
+        <view class="section-heading">
+          <view class="gold-ruyi">
+            <view class="ruyi-core"></view>
+          </view>
+
+          <view class="section-title">
+            配伍分析
+          </view>
+
+          <view class="section-gold-line"></view>
+        </view>
+
+        <view class="analysis-board">
+          <view class="analysis-left">
+            <view
+              wx:for="{{analysisData.rows}}"
+              wx:key="key"
+              class="analysis-row"
+            >
+              <view class="analysis-herb-medallion">
+                {{item.icon}}
+              </view>
+
+              <view class="analysis-row-label">
+                {{item.label}}
+              </view>
+
+              <view class="analysis-row-value">
+                {{item.value}}
+              </view>
+            </view>
+
+            <view
+              wx:if="{{analysisData.herbNames.length}}"
+              class="herb-chip-list"
+            >
+              <view
+                wx:for="{{analysisData.herbNames}}"
+                wx:key="*this"
+                class="herb-chip"
+              >
+                <view class="chip-leaf"></view>
+                {{item}}
+              </view>
+            </view>
+          </view>
+
+          <view class="analysis-divider"></view>
+
+          <!-- 根据药方动态变化的本草配伍图 -->
+          <view class="theme-graph">
+            <view class="theme-graph-ring"></view>
+
+            <view class="theme-link theme-link-top"></view>
+            <view class="theme-link theme-link-left"></view>
+            <view class="theme-link theme-link-right"></view>
+
+            <view class="theme-node theme-node-top">
+              {{auditTheme.graphNodes[0]}}
+            </view>
+
+            <view class="theme-node theme-node-left">
+              {{auditTheme.graphNodes[1]}}
+            </view>
+
+            <view class="theme-node theme-node-right">
+              {{auditTheme.graphNodes[2]}}
+            </view>
+
+            <view class="theme-center">
+              <view class="theme-center-herb">
+                <view class="center-herb-stem"></view>
+                <view class="center-herb-leaf center-leaf-left"></view>
+                <view class="center-herb-leaf center-leaf-right"></view>
+              </view>
+
+              <view class="theme-center-label">
+                {{auditTheme.label}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 调理建议 -->
+      <view class="paper-card advice-card">
+        <view class="section-heading">
+          <view class="gold-ruyi">
+            <view class="ruyi-core"></view>
+          </view>
+
+          <view class="section-title">
+            调理建议
+          </view>
+
+          <view class="section-gold-line"></view>
+        </view>
+
+        <view class="advice-grid">
+          <view
+            wx:for="{{auditTheme.advice}}"
+            wx:key="title"
+            class="advice-item"
+          >
+            <view class="advice-tcm-icon">
+              <!-- 第一项：药膳盅 -->
+              <view
+                wx:if="{{index === 0}}"
+                class="medicinal-bowl"
+              >
+                <view class="bowl-steam steam-1"></view>
+                <view class="bowl-steam steam-2"></view>
+                <view class="bowl-rim"></view>
+                <view class="bowl-body"></view>
+              </view>
+
+              <!-- 第二项：煎药壶 -->
+              <view
+                wx:elif="{{index === 1}}"
+                class="decoction-pot"
+              >
+                <view class="pot-lid"></view>
+                <view class="pot-body"></view>
+                <view class="pot-handle"></view>
+                <view class="pot-spout"></view>
+              </view>
+
+              <!-- 第三项：本草枝 -->
+              <view
+                wx:else
+                class="herbal-sprig"
+              >
+                <view class="sprig-stem"></view>
+                <view class="sprig-leaf sprig-leaf-a"></view>
+                <view class="sprig-leaf sprig-leaf-b"></view>
+                <view class="sprig-leaf sprig-leaf-c"></view>
+              </view>
+            </view>
+
+            <view class="advice-copy">
+              <view class="advice-title">
+                {{item.title}}
+              </view>
+
+              <view class="advice-desc">
+                {{item.desc}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 体质参考 -->
+      <view class="paper-card profile-reference-card">
+        <view class="section-heading">
+          <view class="gold-ruyi">
+            <view class="ruyi-core"></view>
+          </view>
+
+          <view class="section-title">
+            体质参考
+          </view>
+
+          <view class="section-gold-line"></view>
+        </view>
+
+        <view class="reference-grid">
+          <view class="reference-item">
+            <view class="reference-label">
+              主要体质
+            </view>
+
+            <view class="reference-value">
+              {{profileDisplay.constitution}}
+            </view>
+          </view>
+
+          <view class="reference-item">
+            <view class="reference-label">
+              当前状态
+            </view>
+
+            <view class="reference-value">
+              {{profileDisplay.symptoms}}
+            </view>
+          </view>
+
+          <view class="reference-item">
+            <view class="reference-label">
+              饮食偏好
+            </view>
+
+            <view class="reference-value">
+              {{profileDisplay.preferences}}
+            </view>
+          </view>
+        </view>
+
+        <view class="medical-note">
+          审查结果仅用于安全提示与日常食养参考，不能替代医生或药师的专业判断。
+        </view>
+      </view>
+
+      <view class="bottom-actions">
+        <button
+          class="secondary-button"
+          bindtap="resetAudit"
+        >
+          重新审查
+        </button>
+
+        <button
+          class="primary-button"
+          bindtap="saveToMyPlans"
+        >
+          {{saved ? '已保存到我的方案' : '保存到我的方案'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
